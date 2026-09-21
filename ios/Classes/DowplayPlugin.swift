@@ -2,8 +2,25 @@ import Flutter
 import UIKit
 
 public class DowplayPlugin: NSObject, FlutterPlugin {
-    let flutterViewController: UIViewController = (UIApplication.shared.delegate?.window??.rootViewController)!;
+    // let flutterViewController: UIViewController = (UIApplication.shared.delegate?.window??.rootViewController)!;
     
+        /// The view controller to present the player over.
+    ///
+    /// 🔴 Computed, not stored. It used to be a stored property force-unwrapping
+    /// `UIApplication.shared.delegate?.window??.rootViewController`, which runs
+    /// the moment the plugin is created - during launch. Under the UIScene
+    /// lifecycle the window belongs to the scene, not to the app delegate, so
+    /// that read is nil and the `!` terminates the process before the app draws
+    /// anything. Resolving it here defers the lookup to the moment a player is
+    /// actually opened, which is the only moment it is needed.
+    private var flutterViewController: UIViewController? {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow }?
+            .rootViewController
+    }
+
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "dowplay", binaryMessenger: registrar.messenger())
         let instance = DowplayPlugin()
@@ -92,7 +109,12 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
                     media.append(mediaItem)
                     
                 }
-                let playerResult : [[String:Any]] = await MediaManager.default.openMediaPlayer(usingMediaList: media,playMediaIndex: playingIndex,usingSettings: hostAppSettings, forViewController: flutterViewController, myArgs: args as? [String : Any], myMediaGroup: media_group, myInfo:info)
+                guard let controller = flutterViewController else {
+                    result(false)
+                    return
+                }
+                let playerResult : [[String:Any]] = await MediaManager.default.openMediaPlayer(usingMediaList: media, playMediaIndex: playingIndex, usingSettings: hostAppSettings, forViewController: controller, myArgs: args as? [String : Any], myMediaGroup: media_group, myInfo: info)
+
                  result(playerResult)
 
             }
@@ -131,7 +153,11 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
                     let mediaItem = Media(title: title,subTitle: sub_title, urlToPlay: url,downloadURL:downloadUrl,keeId: media_id,type: mediaType, startAt: start_at,info: myArgs)
                 media.append(mediaItem)
                 
-                let playerResult : [[String:Any]] = await MediaManager.default.openMediaPlayer(usingMediaList: media,usingSettings: hostAppSettings, forViewController: flutterViewController)
+                guard let controller = flutterViewController else {
+                    result(false)
+                    return
+                }
+                let playerResult : [[String:Any]] = await MediaManager.default.openMediaPlayer(usingMediaList: media, usingSettings: hostAppSettings, forViewController: controller)
                 result(playerResult)
             }
            
