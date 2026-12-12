@@ -8,7 +8,7 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-class RetrofitBuildRequest {
+class WatchTimeReporter {
 
     fun createRequestForAddWatching(url:String,profileId:String,mediaType: String,
                       mediaId: String,

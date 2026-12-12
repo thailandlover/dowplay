@@ -1144,7 +1144,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
             if (mediaType == movie) {
                 //movie
                 //Log.d("Bom this is time: ", (player?.currentPosition?.div(1000)).toString())
-                RetrofitBuildRequest().createRequestForAddWatching(
+                WatchTimeReporter().createRequestForAddWatching(
                     movieMedia?.apiBaseUrl.toString(),
                     movieMedia?.profileId.toString(),
                     movie,
@@ -1157,7 +1157,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 )
             } else if (mediaType == series) {
                 //episode
-                RetrofitBuildRequest().createRequestForAddWatching(
+                WatchTimeReporter().createRequestForAddWatching(
                     episodeMedia?.apiBaseUrl.toString(),
                     episodeMedia?.profileId.toString(),
                     "episode",

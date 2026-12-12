@@ -6,7 +6,7 @@
 
 class LocalConfig {
   /// Base URL the plugin posts watch time to (`<apiBaseUrl>/mobile/v4/watching/add`).
-  /// No trailing slash: Android appends "/" itself (RetrofitBuildRequest.kt:23).
+  /// No trailing slash: Android appends "/" itself (WatchTimeReporter.kt:23).
   static const String apiBaseUrl = 'https://example.invalid';
 
   static const String accessToken = 'PUT_ACCESS_TOKEN_HERE';
