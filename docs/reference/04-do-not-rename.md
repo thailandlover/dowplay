@@ -101,7 +101,7 @@ Root: `Documents/DownloadCache` (`ios/Classes/Managers/FilesManager.swift:22-24`
 | `<sig>/<taskId>.keeresume` | resume data | `ios/Classes/Managers/FilesManager.swift:367` |
 
 - `<sig>` = `"<userID>_<profileID>"` (`ios/Classes/Data Models/HostAppSettings.swift:27-29`).
-- `movies` / `series` come from `MediaType.version_3_value` (`ios/Classes/MeidaManager.swift:166-173`).
+- `movies` / `series` come from `MediaType.version_3_value` (`ios/Classes/MediaManager.swift:166-173`).
 - `taskId` = `"<mediaId>_<movies|series>_<sig>"` (`ios/Classes/Managers/DownloadManager.swift:107`).
 
 UserDefaults (`.standard`):
@@ -120,11 +120,11 @@ Codable keys written to disk (changing a property name or raw value breaks decod
 - `DownloadedMedia`: `mediaId`, `mediaURL`, `mediaType`, `name`, `tempPath`, `group`, `data`, `progress`, `mediaRetrivalType`, `retrivalStatus` (`ios/Classes/Data Models/DownloadedMedia.swift:73-84`).
 - `MediaGroup`: `showId`, `seasonId`, `episodeId`, `seasonName`, `showName`, `data` (`ios/Classes/Data Models/MediaGroup.swift:13-20`).
 - `Info`: `name`, `id`, `data` (`ios/Classes/Managers/FilesManager.swift:597`).
-- Raw values: `MediaType` `"movie"`/`"series"` (`ios/Classes/MeidaManager.swift:153-155`), `MediaRetrivalType` (`ios/Classes/Data Models/DownloadedMedia.swift:10-15`).
+- Raw values: `MediaType` `"movie"`/`"series"` (`ios/Classes/MediaManager.swift:153-155`), `MediaRetrivalType` (`ios/Classes/Data Models/DownloadedMedia.swift:10-15`).
 
 ## 8. iOS names resolved at runtime
 
-- Nib names passed as strings: `"VideoPlayerViewController"` (`ios/Classes/MeidaManager.swift:39`, `:72`), `"VideoPlayerSettingsViewController"` (`ios/Classes/Player/VideoPlayerViewController.swift:149`).
+- Nib names passed as strings: `"VideoPlayerViewController"` (`ios/Classes/MediaManager.swift:39`, `:72`), `"VideoPlayerSettingsViewController"` (`ios/Classes/Player/VideoPlayerViewController.swift:149`).
 - `NibLoadable` uses the class name as the nib name (`ios/Classes/Player/Supportive/UIExtensions.swift:129`): `SettingsGroup`, `SettingsOptionView`.
 - The xibs in `ios/Assets/` name their classes (`customClass`) and outlets/actions by Swift name. Renaming a class, outlet or `@IBAction` needs the matching xib edit.
 - NotificationCenter names `"downloadTask_media"` and `"downloadTask_media_<taskId>"` (`DownloadManager.swift:757`, `:759`). INFERENCE: a host app could observe them.
@@ -132,5 +132,5 @@ Codable keys written to disk (changing a property name or raw value breaks decod
 ## 9. Server
 
 - Path `mobile/v4/watching/add`; form fields `profile_id`, `media_type`, `media_id`, `duration`, `time`.
-- `media_type` sent for an episode is `"episode"` (Android `CustomPlayerActivity.kt:1163`, iOS `version_4_value` in `MeidaManager.swift:157-164`).
+- `media_type` sent for an episode is `"episode"` (Android `CustomPlayerActivity.kt:1163`, iOS `version_4_value` in `MediaManager.swift:157-164`).
 - Default fallback URLs on iOS (`NetworkOperationsManager.swift:24`, `:46`).

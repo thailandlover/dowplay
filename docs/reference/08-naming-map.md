@@ -63,20 +63,39 @@ Rules:
 | --- | --- | --- |
 | `DowplayPlugin` | `pubspec.yaml:28` | BOUNDARY |
 | `DownloadManager`, `.backgroundCompletionHandler`, `.shared`, `.saveDownloadStatus()` | host AppDelegate | PUBLIC |
-| `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MeidaManager.swift:39`) |
+| `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MediaManager.swift:39`) |
 | `KeeUser` | `Data Models/KeeUser.swift:11` | `public` type, but its properties and memberwise init are internal (`KeeUser.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |
 | `HostAppSettings.KeeUser` property, `KeeUser:` init label | `HostAppSettings.swift:12` | INTERNAL |
 | `Media.keeId` | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
-| `MediaManager` (file `MeidaManager.swift`) | | `public`; no host use found in the example. File name is INTERNAL. |
+| `MediaManager` (file `MediaManager.swift`, was `MeidaManager.swift`, batch 1.4) | | `public`; no host use found in the example. File name is INTERNAL, but see the iOS file rule below. |
 | `NetworkOperationsManager` (was `NetworkOperatinosManager`, batch 1.1), `DownloadManagerError` (was `DonwloadManagerError`, batch 1.3; old name kept as a deprecated `typealias`) | | INTERNAL / `public` enum |
 | `SettingsGroup`, `SettingsOptionView`, `VideoPlayerSettingsViewController`, `SSBadgeButton`, `DebugLabel` | xib `customClass` | INTERNAL, but the xib must be edited with it (see [04](04-do-not-rename.md#8-ios-names-resolved-at-runtime)) |
-| `MediaType` case values `"movie"`, `"series"`; `version_3_value` `"movies"`/`"series"`; `version_4_value` `"movie"`/`"episode"` | `MeidaManager.swift:153-173` | BOUNDARY |
+| `MediaType` case values `"movie"`, `"series"`; `version_3_value` `"movies"`/`"series"`; `version_4_value` `"movie"`/`"episode"` | `MediaManager.swift:153-173` | BOUNDARY |
 | `MediaRetrivalType` raw values | `DownloadedMedia.swift:10-15` | BOUNDARY |
 | `MediaGroup` property names `showId`, `seasonId`, `episodeId`, `seasonName`, `showName` | Codable on disk + result keys | BOUNDARY |
 | File names `*.keetmp`, `*.keeresume`, `*.keeinfo`, `dmList.keeImportant`, `serise.keeinfo`, `seasons.keeinfo` | disk | BOUNDARY |
 | `"Season \(n)"` string | becomes the stored `seasonName` (`ios/Classes/DowplayPlugin.swift:97`, `ios/Classes/DowplayPlugin.swift:307`) | BOUNDARY |
 | Header comments `KeeCustomPlayer`, `UnitOneFramework` | comments | INTERNAL |
 | xib `customModule="KeeCustomPlayer"` | 3 xibs | see [10-open-questions.md](10-open-questions.md) |
+
+## iOS file names (tested 2026-12-12, batch 1.4)
+
+Renaming, adding or removing a Swift file in `ios/Classes` breaks an incremental build on a
+machine that already has `Pods/`: Flutter re-runs `pod install` only when the app's Xcode
+project, `Podfile`, `podhelper.rb` or the pod lock files change
+(`packages/flutter_tools/lib/src/macos/cocoapod_utils.dart:78-98`,
+`packages/flutter_tools/lib/src/macos/cocoapods.dart:327-344` in the Flutter SDK), not when a
+plugin's files change.
+
+| Step | Result |
+| --- | --- |
+| Build, old file name | built |
+| Rename the file, build | `Build input file cannot be found: .../MeidaManager.swift` |
+| `flutter clean`, build | Flutter ran `pod install` itself; built |
+
+No host code changes. The host runs `flutter clean` once after updating dowplay
+(see the release notes in [PLAN.md](PLAN.md#release-notes-for-010)). Android has no such
+step: Gradle compiles every file in the source folder.
 
 ## Practical rule
 

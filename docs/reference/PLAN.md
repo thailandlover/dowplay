@@ -63,6 +63,16 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | 1.1 | iOS `NetworkOperatinosManager` → `NetworkOperationsManager` (class only; the file already had the right name) | 3 in 2 files | iOS tests 35/35; Android offline build; iOS: streamed movie closed, play result as baseline, watch-time request sent | done |
 | 1.2 | Android `RetrofitBuildRequest` → `WatchTimeReporter` (class and file) | 3 in 2 files | Android offline build, installed over the previous build (downloads kept); movie closed with the on-screen back button, play result as baseline, `Watching API: Added` logged as in the baseline; iOS tests 35/35 | done |
 | 1.3 | iOS `DonwloadManagerError` → `DownloadManagerError` (public enum; old name kept as a deprecated `typealias`) | 4 in 2 files | iOS tests; Android offline build; iOS: the list buttons and `get_download_*` (they call the throwing functions): same as the baseline; iOS tests 35/35 | done |
+| 1.4 | iOS file `MeidaManager.swift` → `MediaManager.swift` (the class was already `MediaManager`) | 1 file | Proved the iOS file rule in [08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14): build fails until `flutter clean`, then Flutter runs `pod install` itself and builds; Android offline build; iOS tests 35/35; iOS: episode player opens and returns its result as in the baseline | done |
+
+## Release notes for 0.1.0
+
+What a host app does when it moves to this version. No code change.
+
+1. Update the dowplay `ref` in `pubspec.yaml`.
+2. Run `flutter clean` once. Without it, a machine that already has `ios/Pods/` fails to build
+   with `Build input file cannot be found` ([08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14)).
+   The next `flutter build` / `flutter run` runs `pod install` by itself.
 
 ## Phase 2: Generic public names
 

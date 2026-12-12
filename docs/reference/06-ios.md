@@ -7,7 +7,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 | File | Declares | Role |
 | --- | --- | --- |
 | `DowplayPlugin.swift` | `public class DowplayPlugin` (`I/DowplayPlugin.swift:4`) | Channel entry point and dispatch. Finds the presenter through the key window of `connectedScenes` (:16-22). |
-| `MeidaManager.swift` (file name misspelled) | `public class MediaManager` (:12), `enum MediaAction` (:144), `enum MediaType: String, Codable` (:153) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
+| `MediaManager.swift` (was `MeidaManager.swift`, batch 1.4) | `public class MediaManager` (:12), `enum MediaAction` (:144), `enum MediaType: String, Codable` (:153) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
 | `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `Season` (:195), `MediaSortKey` (:200), `OrderType` (:206), `extension [DownloadedMedia]` (:211) | Download record and list entry. |
 | `Data Models/MediaGroup.swift` | `public struct MediaGroup: Codable` (:11) | Show/season/episode identity; stored in UserDefaults. |
 | `Data Models/HostAppSettings.swift` | `public struct HostAppSettings` (:11) | User, language, API base URL and version. |
@@ -56,7 +56,7 @@ HostAppSettings + KeeUser travel with every call that needs the user.
 
 ## Player
 
-- Loaded from the nib `"VideoPlayerViewController"` in the plugin bundle (`I/MeidaManager.swift:39`).
+- Loaded from the nib `"VideoPlayerViewController"` in the plugin bundle (`I/MediaManager.swift:39`).
 - On close (`viewWillDisappear`, `I/Player/VideoPlayerViewController.swift:438-448`): saves the
   playing info, locks the orientation back to portrait, reports watch time **only when
   streaming** (`localPath == nil`, `I/Player/VideoPlayerViewController.swift:442-444`), and
