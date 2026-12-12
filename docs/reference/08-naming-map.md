@@ -68,7 +68,7 @@ Rules:
 | `HostAppSettings.KeeUser` property, `KeeUser:` init label | `HostAppSettings.swift:12` | INTERNAL |
 | `Media.keeId` | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
 | `MediaManager` (file `MeidaManager.swift`) | | `public`; no host use found in the example. File name is INTERNAL. |
-| `NetworkOperatinosManager`, `DonwloadManagerError` (misspelled) | | INTERNAL / `public` enum |
+| `NetworkOperationsManager` (was `NetworkOperatinosManager`, batch 1.1), `DownloadManagerError` (was `DonwloadManagerError`, batch 1.3; old name kept as a deprecated `typealias`) | | INTERNAL / `public` enum |
 | `SettingsGroup`, `SettingsOptionView`, `VideoPlayerSettingsViewController`, `SSBadgeButton`, `DebugLabel` | xib `customClass` | INTERNAL, but the xib must be edited with it (see [04](04-do-not-rename.md#8-ios-names-resolved-at-runtime)) |
 | `MediaType` case values `"movie"`, `"series"`; `version_3_value` `"movies"`/`"series"`; `version_4_value` `"movie"`/`"episode"` | `MeidaManager.swift:153-173` | BOUNDARY |
 | `MediaRetrivalType` raw values | `DownloadedMedia.swift:10-15` | BOUNDARY |

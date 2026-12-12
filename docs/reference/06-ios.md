@@ -16,7 +16,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 | `Managers/DownloadManager.swift` | `public class DownloadManager: NSObject` (:13), delegate extension (:755), `extension URLSessionTask` (:901) | Background session, tasks, queue (max 3), retry, stall watchdog, list building. |
 | `Managers/FilesManager.swift` | `public class FilesManager` (:11), `struct Info: Codable` (:597) | Every path on disk, state files with `.bak`/`.corrupt`. |
 | `Managers/NetworkOperationsManager.swift` | `class NetworkOperatinosManager` (:11, misspelled), `extension Dictionary` (:85) | Watch-time report. |
-| `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DonwloadManagerError` (:1177), `DebugLabel` (:1188), `DeviceOrientation` (:1230), `UserObject` (:1273) | The player screen. |
+| `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DownloadManagerError` (:1177, was `DonwloadManagerError`, kept as a deprecated `typealias` at :1190), `DebugLabel` (:1192), `DeviceOrientation` (:1234), `UserObject` (:1277) | The player screen. |
 | `Player/VideoPlayerSettingsViewController.swift` | `public class VideoPlayerSettingsViewController` (:11) | Audio / subtitle / speed panel. |
 | `Player/SettingsGroup.swift`, `Player/SettingsOptionView.swift` | `SettingsGroup` (:10), `SettingsOptionView` (:10), `SettingsOption` (:56) | Settings UI, loaded from xibs. |
 | `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:86), `extension Bundle` (:105) | Helpers; `globalPackageBundle = "org.cocoapods.dowplay"` (:5). |

@@ -62,6 +62,7 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | --- | --- | --- | --- | --- |
 | 1.1 | iOS `NetworkOperatinosManager` → `NetworkOperationsManager` (class only; the file already had the right name) | 3 in 2 files | iOS tests 35/35; Android offline build; iOS: streamed movie closed, play result as baseline, watch-time request sent | done |
 | 1.2 | Android `RetrofitBuildRequest` → `WatchTimeReporter` (class and file) | 3 in 2 files | Android offline build, installed over the previous build (downloads kept); movie closed with the on-screen back button, play result as baseline, `Watching API: Added` logged as in the baseline; iOS tests 35/35 | done |
+| 1.3 | iOS `DonwloadManagerError` → `DownloadManagerError` (public enum; old name kept as a deprecated `typealias`) | 4 in 2 files | iOS tests; Android offline build; iOS: the list buttons and `get_download_*` (they call the throwing functions): same as the baseline; iOS tests 35/35 | done |
 
 ## Phase 2: Generic public names
 
