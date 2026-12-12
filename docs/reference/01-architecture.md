@@ -18,7 +18,7 @@ lib/dowplay_method_channel.dart   MethodChannelDowplay   (MethodChannel('dowplay
 │                                   └─► DownloaderDowPlay (download facade)│
 │                                          ├─► DownloadService (PRDownloader)
 │                                          └─► DatabaseHelper (SQLite)     │
-│ CustomPlayerActivity ─► RetrofitBuildRequest ─► ApiService (watch time)  │
+│ CustomPlayerActivity ─► WatchTimeReporter ─► ApiService (watch time)     │
 └─────────────────────────────────────────────────────────────────────────┘
 ┌──────────────────────────────── iOS ───────────────────────────────────┐
 │ DowplayPlugin.swift ── dispatch ──┬─► MediaManager ─► VideoPlayerViewController

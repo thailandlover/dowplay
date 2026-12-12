@@ -46,7 +46,7 @@ Rules:
 | --- | --- | --- |
 | `DowplayPlugin` | `pubspec.yaml:26` | BOUNDARY (plugin registration) |
 | `CustomPlayerActivity`, `DownloadService` | manifest | BOUNDARY |
-| `DownloaderDowPlay`, `DatabaseHelper`, `DownloadManagerSTATUS`, `RetrofitBuildRequest`, `ApiService` | class names | INTERNAL |
+| `DownloaderDowPlay`, `DatabaseHelper`, `DownloadManagerSTATUS`, `WatchTimeReporter` (was `RetrofitBuildRequest`, batch 1.2), `ApiService` | class names | INTERNAL |
 | `MovieMedia`, `EpisodeMedia` and nested `Episode`, `Season`, `TvShow`, `ItemsIds`, `LastWatching`, `NextEpisode` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
 | `@SerializedName("...")` strings | model keys | BOUNDARY |
 | `getAllSeasons`, `getAllEpisodes`, `saveSeasonDataInDB`, `saveEpisodeDataInDB`, ... | functions | INTERNAL |
@@ -62,7 +62,7 @@ Rules:
 | Name | Where | Status |
 | --- | --- | --- |
 | `DowplayPlugin` | `pubspec.yaml:28` | BOUNDARY |
-| `DownloadManager`, `DownloadManager.backgroundCompletionHandler` | host AppDelegate | PUBLIC |
+| `DownloadManager`, `.backgroundCompletionHandler`, `.shared`, `.saveDownloadStatus()` | host AppDelegate | PUBLIC |
 | `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MeidaManager.swift:39`) |
 | `KeeUser` | `Data Models/KeeUser.swift:11` | `public` type, but its properties and memberwise init are internal (`KeeUser.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |
 | `HostAppSettings.KeeUser` property, `KeeUser:` init label | `HostAppSettings.swift:12` | INTERNAL |

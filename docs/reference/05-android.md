@@ -14,7 +14,7 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 | `DownloadManagerStatus.kt` | `DownloadManagerSTATUS` (`A/DownloadManagerStatus.kt:3`) | Status integers. The class name differs from the file name. |
 | `MovieMedia.kt` | `MovieMedia` (`A/MovieMedia.kt:9`) + nested `Info`, `Actor`, `DirectorInfo`, `Tag`, `Watching` | Gson model of the movie payload. `@SerializedName` keys = channel keys. |
 | `EpisodeMedia.kt` | `internal EpisodeMedia` (`A/EpisodeMedia.kt:9`) + nested `Info`, `MediaGroup`, `Episode`, `ItemsIds`, `Season`, `TvShow`, `LastWatching`, `NextEpisode`, ... | Gson model of the episode payload. |
-| `RetrofitBuildRequest.kt` | `RetrofitBuildRequest` (`A/RetrofitBuildRequest.kt:11`) | Builds Retrofit per call, sends watch time. |
+| `WatchTimeReporter.kt` (was `RetrofitBuildRequest.kt`) | `WatchTimeReporter` (`A/WatchTimeReporter.kt:11`) | Builds Retrofit per call, sends watch time. |
 | `ApiService.kt` | `interface ApiService` (`A/ApiService.kt:11`) | Retrofit endpoint. |
 | `MyCrypto.java` | `MyCrypto` (`A/MyCrypto.java:13`) | Dead code (only call is inside a comment, `A/DowplayPlugin.java:121-125`). See [BACKLOG.md](BACKLOG.md). |
 | `EpisodeMedia2.kt`, `MovieMedia2.kt` | nothing | The whole file is a comment. |
@@ -30,7 +30,7 @@ binding class.
 DowplayPlugin ──► CustomPlayerActivity  (Intent "PlayMovieData" / "PlayEpisodeData")
       │                 ├─► DownloaderDowPlay (download button)
       │                 ├─► DatabaseHelper    (is this media downloaded?)
-      │                 └─► RetrofitBuildRequest ─► ApiService
+      │                 └─► WatchTimeReporter ─► ApiService
       └──► DownloaderDowPlay ──► DownloadService (Intent extras) ──► PRDownloader
                     │                    └─► DatabaseHelper
                     └─► DatabaseHelper
@@ -73,9 +73,9 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 
 - Endpoint `@POST("mobile/v4/watching/add")`, `@FormUrlEncoded` (`A/ApiService.kt:12-13`).
 - Headers: `Content-Type`, `Authorization: Bearer <accessToken>`, `Accept-Language`,
-  `Accept-Type: android` (`A/ApiService.kt:15-18`, `A/RetrofitBuildRequest.kt:25-26`).
+  `Accept-Type: android` (`A/ApiService.kt:15-18`, `A/WatchTimeReporter.kt:25-26`).
 - Fields: `profile_id`, `media_type`, `media_id`, `duration`, `time` (`A/ApiService.kt:20-24`).
-- Base URL: `"$url/"` where `url` is the payload `api_base_url` (`A/RetrofitBuildRequest.kt:23`).
+- Base URL: `"$url/"` where `url` is the payload `api_base_url` (`A/WatchTimeReporter.kt:23`).
 - `media_type` is `"movie"` for a movie and the literal `"episode"` for a series
   (`A/CustomPlayerActivity.kt:1148-1170`).
 - The token is the one from `config_downloader`, not the `token` key in the play payload.

@@ -39,8 +39,17 @@ The host `AppDelegate` touches these directly (`example/ios/Runner/AppDelegate.s
 | --- | --- |
 | `DownloadManager.backgroundCompletionHandler` | `ios/Classes/Managers/DownloadManager.swift:15` |
 | `VideoPlayerViewController.orientationLock` | `ios/Classes/Player/VideoPlayerViewController.swift:26` |
+| `DownloadManager.shared` | `ios/Classes/Managers/DownloadManager.swift:14` |
+| `DownloadManager.saveDownloadStatus()` | `ios/Classes/Managers/DownloadManager.swift:366` |
+
+The last two are not in the example. They were found in the main host app in production
+(2026-12-12), whose `AppDelegate` calls `DownloadManager.shared.saveDownloadStatus()`.
 
 The type names `DownloadManager` and `VideoPlayerViewController` are therefore public API too.
+
+Host app check (main host app, 2026-12-12): its Android code references only
+`com.dowplay.dowplay.DowplayPlugin`, from the generated `GeneratedPluginRegistrant`. Its iOS
+code uses `import dowplay` and the four symbols above, nothing else.
 
 ## 5. Android manifest components
 
