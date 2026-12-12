@@ -1174,7 +1174,7 @@ extension String{
 
 
 
-public enum DonwloadManagerError : Error {
+public enum DownloadManagerError : Error {
     case managerIsNotConfiged
     
     var message : String {
@@ -1184,6 +1184,10 @@ public enum DonwloadManagerError : Error {
         }
     }
 }
+
+/// Old misspelled name, kept so host code that used it still compiles.
+@available(*, deprecated, renamed: "DownloadManagerError")
+public typealias DonwloadManagerError = DownloadManagerError
 
 class DebugLabel : UILabel {
     override var text: String?{

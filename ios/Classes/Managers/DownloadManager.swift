@@ -600,7 +600,7 @@ public class DownloadManager: NSObject/*, ObservableObject */{
 
     ///Get all media (downloading, suspended, and downloaded)
     public func getAllMedia() throws -> [DownloadedMedia]{
-        guard configed else {throw DonwloadManagerError.managerIsNotConfiged}
+        guard configed else {throw DownloadManagerError.managerIsNotConfiged}
         var allMedia : [DownloadedMedia] = []
 
         let allTasks = downloadingMedia()
@@ -623,7 +623,7 @@ public class DownloadManager: NSObject/*, ObservableObject */{
     }
 
     public func getAllMedia(ForSerise seriesID: String) throws -> [DownloadedMedia]{
-        guard configed else {throw DonwloadManagerError.managerIsNotConfiged}
+        guard configed else {throw DownloadManagerError.managerIsNotConfiged}
         var allMedia : [DownloadedMedia] = []
         allMedia.append(contentsOf: getDownloadingSeasons(forSerise: seriesID))
 
@@ -637,7 +637,7 @@ public class DownloadManager: NSObject/*, ObservableObject */{
     }
 
     public func getAllEpisodes(forSeason sID: String, atSeriesID id: String)throws -> [DownloadedMedia] {
-        guard configed else {throw DonwloadManagerError.managerIsNotConfiged}
+        guard configed else {throw DownloadManagerError.managerIsNotConfiged}
         var allMedia : [DownloadedMedia] = []
         allMedia.append(contentsOf: getDownloadingEpisodes(inSeason: sID, forSerise: id))
         allMedia.append(contentsOf:FilesManager.shared.getEpisodes(seasonID: sID, atSeriseId: id))
