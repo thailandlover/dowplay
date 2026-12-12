@@ -11,6 +11,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:dowplay/dowplay.dart';
 
+import 'local_config.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -25,8 +27,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final _dowplayPlugin = Dowplay();
 
-  final String accessToken =
-      "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZTdlNzUwYTE2Njc4N2Q3ZGM3OGMxMTRmZGUzYWE4NDczYTlkOGEzYjQxYTIwYWIzZjhjYzhjYjM0NDU3YmQ4ZTk0NjI0MjU5NWI3MGZhYWYiLCJpYXQiOjE2ODI5NjU4OTAuNzk1MjA2LCJuYmYiOjE2ODI5NjU4OTAuNzk1MjEsImV4cCI6MTcxNDU4ODI5MC43ODgyODksInN1YiI6IjI0NTM5NCIsInNjb3BlcyI6W119.lACpnX8ajL8rPq8GfN1tUnOLGSn8nUBAnIXEY2dZCduZ1eoIlrz_g4iTIfjmgF4Mu7vFqPU8DINhifvNifUDP8MjtLqG_j2iAjq9jOf24XnuGy8DEp-qiV5wQJK1xBJE93fiPe38DPUXGfoZws42YjnJT-nSgGgWb2EZCyYqUh4x3V_yLbNtNotpbBxQA55tw53D-ibij357D-V0-ZBhfDQ6YtN066IUVHhC8U33X-Akvdwdb6i_1eI2IwaxWVzPqAp5-Xz77hNtIx1iu7STrAEoerQFiLKO1kGM3lh35VUIN_UQkMo4URwU0QMWlfDDYgrRlDEngdodHmYNbwQYe6iNQmYXAiK4DCMqnOD2OEud3h0MLT7lg-ZWpOLJS-z1ZrOnfU6APxq-zOeS1__tFGrM8rPe6ROl855ZCosCLhAnxbXkuHzB_8XozEwE64QH3KNTRp5LdbCq3QRIDrJ8sWGz-VnAN4N0DcHuXcfi6aQN_itlY7fqsg2EbZzf8O026kyi7EIUWRAfekRCLbXS5Ot_00bEWYWx5T4DO9CO-e7oKWx0bucJptHhAg80bqdY6cK3uQ9Ai_Upk-3qacDi5y_UU4lU8GglLp7xDGFV0dfEAd3mMK93wHeKiKKA5hb3DaEhdDwP8QBne5VVAKKXJPihkglmE_IgtSFd23J6vNw";
+  final String accessToken = LocalConfig.accessToken;
   late Map<String, dynamic> movieObject;
   late MovieMedia movieMedia;
   late DownloadMovie downloadMovie;
@@ -42,12 +43,12 @@ class _MyAppState extends State<MyApp> {
       "description":
           "يتبع The Simpsons أثناء استضافتهم لحفلة Disney Day مع الأصدقاء من جميع أنحاء الخدمة ، وكل شخص موجود في القائمة - باستثناء Homer\r\n\r\n\r\nFollows The Simpsons\" as they host a Disney+ Day party with friends from across the service, everyone is on the list - except Homer.",
       "download_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/The.Simpsons.in.Plusaversary.2021.1080.mp4?md5=QA-5PWsq9OIEaa0EM79p9A&expires=1678670074",
+          LocalConfig.movieUrl,
       "hd_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Klaus.2019.720p.mp4?md5=ipbkWahE7MGcaEAdHHRS8g&expires=1678668998",
+          LocalConfig.movieUrl,
       "trailer_url": null,
       "media_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Klaus.2019.1080p.mp4?md5=shMoxWUw5sX8KK6q-QH16w&expires=1678668998",
+          LocalConfig.movieUrl,
       "duration": "5m",
       "language": "English",
       "translation": "العربية",
@@ -112,9 +113,9 @@ class _MyAppState extends State<MyApp> {
             "في العام 1071، يلتقي الجيشان السلجوقي والبيزنطي في ميدان المعركة ليخوضا مواجهة دامية في هذه اللحظة المفصلية من تاريخ الإمبراطورية البيزنطية.\r\n\r\nThe story of the war, which is the beginning of the history of Turks in Anatolia.",
         "last_media_id": 380988,
         "1080_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Klaus.2019.1080p.mp4?md5=Jr7WQNNScUtlCM1AcjCN2Q&expires=1678754308",
+            LocalConfig.movieUrl,
         "720_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Klaus.2019.720p.mp4?md5=JSkSnlOwvrIqbPwlC8vekA&expires=1678754308",
+            LocalConfig.movieUrl,
         "continue_type": null,
         "next_type": null,
         "next_episode": null
@@ -124,13 +125,13 @@ class _MyAppState extends State<MyApp> {
         title: "The Simpsons in Plusaversary",
         subTitle: "",
         url:
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/The.Simpsons.in.Plusaversary.2021.1080.mp4?md5=QA-5PWsq9OIEaa0EM79p9A&expires=1678670074",
+            LocalConfig.movieUrl,
         mediaId: "377530",
         mediaType: "movie",
-        userId: "245394",
-        profileId: "562674",
+        userId: LocalConfig.userId,
+        profileId: LocalConfig.profileId,
         token: accessToken,
-        apiBaseUrl: "https://v4.kaayapp.com/api",
+        apiBaseUrl: LocalConfig.apiBaseUrl,
         lang: "ar",
         startAt: 3,
         info: movieObject,
@@ -139,11 +140,11 @@ class _MyAppState extends State<MyApp> {
         title: "The Simpsons in Plusaversary",
         subTitle: "",
         url:
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/The.Simpsons.in.Plusaversary.2021.1080.mp4?md5=QA-5PWsq9OIEaa0EM79p9A&expires=1678670074",
+            LocalConfig.movieUrl,
         mediaId: "377530",
         mediaType: "movie",
-        userId: "245394",
-        profileId: "562674",
+        userId: LocalConfig.userId,
+        profileId: LocalConfig.profileId,
         info: movieObject,
     isDownloadEnabled: false);
 
@@ -155,8 +156,8 @@ class _MyAppState extends State<MyApp> {
     bool result;
     try {
       result = await _dowplayPlugin.config({
-            "user_id": "245394",
-            "profile_id": "562674",
+            "user_id": LocalConfig.userId,
+            "profile_id": LocalConfig.profileId,
             "lang": "ar",
             "access_token": accessToken
           }) ??
@@ -179,12 +180,12 @@ class _MyAppState extends State<MyApp> {
           "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
       "duration": "10 min",
       "download_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "hd_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "trailer_url": null,
       "media_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "created_at": "2020-07-01 13:27:14",
       "release_date": "2020-07-01 00:00:00",
       "watching": null
@@ -199,13 +200,12 @@ class _MyAppState extends State<MyApp> {
             "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/01.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[0],
         "hd_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/01.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[0],
         "trailer_url": null,
         "media_url":
-            /*"https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/01.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892"*/
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Klaus.2019.1080pAr.mp4",
+            LocalConfig.episodeUrls[0],
         "created_at": "2020-07-01 13:27:14",
         "release_date": "2020-07-01 00:00:00",
         "watching": {"current_time": "3000", "duration": "1380"}
@@ -218,12 +218,12 @@ class _MyAppState extends State<MyApp> {
             "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[1],
         "hd_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[1],
         "trailer_url": null,
         "media_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[1],
         "created_at": "2020-07-01 13:27:14",
         "release_date": "2020-07-01 00:00:00",
         "watching": {"current_time": "25", "duration": "60"}
@@ -236,12 +236,12 @@ class _MyAppState extends State<MyApp> {
             "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/03.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[2],
         "hd_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Drama/The.Irishman.2019.720p.V1.mp4?md5=ZF34W64FwMoh3vIlOnfNXQ&expires=1685804927",
+            LocalConfig.episodeUrls[2],
         "trailer_url": null,
         "media_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Drama/The.Irishman.2019.720p.V1.mp4?md5=ZF34W64FwMoh3vIlOnfNXQ&expires=1685804927",
+            LocalConfig.episodeUrls[2],
         "created_at": "2020-07-01 13:27:14",
         "release_date": "2020-07-01 00:00:00",
         "watching": null
@@ -254,12 +254,12 @@ class _MyAppState extends State<MyApp> {
             "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/04.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[3],
         "hd_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/04.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[3],
         "trailer_url": null,
         "media_url":
-            "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/04.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+            LocalConfig.episodeUrls[3],
         "created_at": "2020-07-01 13:27:14",
         "release_date": "2020-07-01 00:00:00",
         "watching": {"current_time": "30", "duration": "60"}
@@ -326,10 +326,10 @@ class _MyAppState extends State<MyApp> {
 
     EpisodeMedia media = EpisodeMedia(
         mediaType: "series",
-        userId: "245394",
-        profileId: "562674",
+        userId: LocalConfig.userId,
+        profileId: LocalConfig.profileId,
         token: accessToken,
-        apiBaseUrl: "https://v4.kaayapp.com/api",
+        apiBaseUrl: LocalConfig.apiBaseUrl,
         lang: "ar",
         startAt: 3,
         info: episodeToStart,
@@ -457,12 +457,12 @@ class _MyAppState extends State<MyApp> {
           "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
       "duration": "10 min",
       "download_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "hd_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "trailer_url": null,
       "media_url":
-          "https://s3.eu-central-1.wasabisys.com/bu26032021/m-159n/English/Animation&Family/Tom.and.Jerry.1965/02.mp4?md5=eCp0VmIS_doipZ6lGVxwVg&expires=1678550892",
+          LocalConfig.episodeUrls[1],
       "created_at": "2020-07-01 13:27:14",
       "release_date": "2020-07-01 00:00:00",
       "watching": null
@@ -526,8 +526,8 @@ class _MyAppState extends State<MyApp> {
 
     DownloadEpisode media = DownloadEpisode(
         mediaType: "series",
-        userId: "245394",
-        profileId: "562674",
+        userId: LocalConfig.userId,
+        profileId: LocalConfig.profileId,
         info: episodeToDownload,
         mediaGroup: mediaGroup,
         isDownloadEnabled: false);
