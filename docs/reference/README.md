@@ -51,6 +51,7 @@ labelled, or it is left out.
 | [08-naming-map.md](08-naming-map.md) | Every movie/episode/brand-specific name: safe to rename, or boundary |
 | [09-quirks-to-preserve.md](09-quirks-to-preserve.md) | Odd current behaviour that a no-behaviour-change refactor must keep |
 | [10-open-questions.md](10-open-questions.md) | What the code cannot settle |
+| [baseline/ios-simulator.md](baseline/ios-simulator.md) | What the example returned on iOS before any change: the reference every phase is compared with |
 | [BACKLOG.md](BACKLOG.md) | Side issues found along the way, to handle after the current work |
 
 ## Update log
@@ -59,3 +60,4 @@ labelled, or it is left out.
 | --- | --- | --- | --- |
 | 2026-12-12 | `941eccc` | First version of the reference | all |
 | 2026-12-12 | `941eccc` | Add the plan; example reads local values from `example/lib/local_config.dart` | PLAN.md, BACKLOG.md |
+| 2026-12-12 | `941eccc` | iOS simulator baseline (Phase 0 steps 0.2 to 0.6); new quirks 16-19, open question 8, backlog B15-B16 | baseline/ios-simulator.md, PLAN.md, 09, 10, BACKLOG.md, README.md |

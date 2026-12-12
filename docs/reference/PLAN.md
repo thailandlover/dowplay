@@ -19,11 +19,11 @@ change  →  run the same checks as the baseline  →  compare with docs/referen
 | Step | What | Status |
 | --- | --- | --- |
 | 0.1 | Example reads links, token, ids and the API base URL from `example/lib/local_config.dart` (ignored by git; template `local_config.example.dart`) | done |
-| 0.2 | Install the simulator tools (axe, clickclick) from their official sources | waiting |
-| 0.3 | Read the environment: Flutter version, booted simulator (iPhone 18 Pro Max) | waiting |
-| 0.4 | Run the example on the simulator at commit `941eccc` | waiting |
-| 0.5 | Drive every button with the tools; save each method's output to `docs/reference/baseline/` | waiting |
-| 0.6 | Offline check: download, then play the downloaded file | waiting |
+| 0.2 | Install the simulator tools from their official sources | done (AXe 2.2.0 was already installed; clickclick not needed) |
+| 0.3 | Read the environment: Flutter version, booted simulator (iPhone 18 Pro Max) | done |
+| 0.4 | Run the example on the simulator at commit `941eccc` | done (the example needed the UIScene lifecycle to launch on iOS 27) |
+| 0.5 | Drive every button with the tools; save each method's output to `docs/reference/baseline/` | done on iOS: [baseline/ios-simulator.md](baseline/ios-simulator.md) |
+| 0.6 | Offline check: download, then play the downloaded file | done on iOS (movie and episode) |
 | 0.7 | Run the existing iOS tests (35, local server only) | waiting |
 | 0.8 | Repeat 0.4 to 0.6 on an Android emulator | waiting |
 | 0.9 | Tag `baseline-verified` (command for the owner) | waiting |
