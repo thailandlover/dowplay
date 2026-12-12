@@ -133,8 +133,22 @@ DownloadCache/series/<sig>/<showId>/<seasonId>/<episodeId>.keeinfo
 After cancelling the only episode, the whole `<showId>/` folder is gone; `serise.keeinfo`
 stays. The `.keetmp` file is gone once the download completes.
 
+## Tests
+
+The existing suite in `example/ios/RunnerTests/`, run with `xcodebuild test` (scheme `Runner`)
+on the same simulator. It uses a server inside the test process on `127.0.0.1` and generated
+bytes; nothing leaves the machine. Each download test wipes the app's `DownloadCache` first
+(`example/ios/RunnerTests/DownloadManagerTests.swift:765-769`).
+
+| Suite | Tests | Result |
+| --- | --- | --- |
+| `DownloadManagerTests` | 31 | passed |
+| `ResponseShapeSnapshotTests` | 1 | passed |
+| `VideoPlayerSeekTests` | 3 | passed |
+| Total | 35 | 35 passed, 0 failed (about 157 s) |
+
 ## Not covered yet
 
-- Android: [PLAN 0.8](../PLAN.md).
+- Android: see [android-emulator.md](android-emulator.md).
 - A download that fails, and a download interrupted by killing the app.
 - More than one download at a time (the iOS limit of 3).

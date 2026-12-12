@@ -24,8 +24,8 @@ change  →  run the same checks as the baseline  →  compare with docs/referen
 | 0.4 | Run the example on the simulator at commit `941eccc` | done (the example needed the UIScene lifecycle to launch on iOS 27) |
 | 0.5 | Drive every button with the tools; save each method's output to `docs/reference/baseline/` | done on iOS: [baseline/ios-simulator.md](baseline/ios-simulator.md) |
 | 0.6 | Offline check: download, then play the downloaded file | done on iOS (movie and episode) |
-| 0.7 | Run the existing iOS tests (35, local server only) | waiting |
-| 0.8 | Repeat 0.4 to 0.6 on an Android emulator | waiting |
+| 0.7 | Run the existing iOS tests (35, local server only) | done: 35/35 passed ([baseline](baseline/ios-simulator.md#tests)) |
+| 0.8 | Repeat 0.4 to 0.6 on an Android emulator | done: [baseline/android-emulator.md](baseline/android-emulator.md) (example Gradle files moved to the toolchain the host apps use) |
 | 0.9 | Tag `baseline-verified` (command for the owner) | waiting |
 
 What 0.5 covers:
