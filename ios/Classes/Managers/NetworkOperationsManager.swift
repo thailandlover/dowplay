@@ -8,9 +8,9 @@ import Foundation
 
 
 
-class NetworkOperatinosManager {
+class NetworkOperationsManager {
     
-    static var `default` = NetworkOperatinosManager()
+    static var `default` = NetworkOperationsManager()
     var session : URLSession
     private init(){
         session = URLSession(configuration: .default)

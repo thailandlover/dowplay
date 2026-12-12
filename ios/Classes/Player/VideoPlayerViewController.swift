@@ -449,7 +449,7 @@ public class VideoPlayerViewController: UIViewController {
     
     private func updateWatchTime(){
         if let media = media {
-            NetworkOperatinosManager.default.updateWatchTime(forMedia: media,settings: settings, updateTime: player.currentTime().seconds, mediaDuration: player.currentItem?.duration.seconds ?? 0)
+            NetworkOperationsManager.default.updateWatchTime(forMedia: media,settings: settings, updateTime: player.currentTime().seconds, mediaDuration: player.currentItem?.duration.seconds ?? 0)
         }
     }
     
