@@ -1,0 +1,64 @@
+# 08. Naming map
+
+Goal of the renaming work: move code names from movie/episode/brand-specific to generic,
+**without** touching any value in [04-do-not-rename.md](04-do-not-rename.md).
+
+Legend:
+- **INTERNAL**: only used inside the plugin. Safe to rename if every use is renamed together.
+- **PUBLIC**: reachable from host code. Rename only with a kept alias (Dart `typedef`, Swift `typealias`) so old host code still compiles.
+- **BOUNDARY**: a value on the channel, on disk, or on the server. Never rename.
+
+## Dart (`lib/`)
+
+| Name | Kind | Status |
+| --- | --- | --- |
+| `Dowplay`, its 13 methods | class / methods | PUBLIC |
+| `EpisodeMedia`, `MovieMedia`, `DownloadEpisode`, `DownloadMovie` + their file names | classes / import paths | PUBLIC |
+| `DowplayPlatform`, `MethodChannelDowplay` | classes | PUBLIC |
+| JSON keys in the models (`media_group`, `start_at`, ...) | values | BOUNDARY |
+
+## Android
+
+| Name | Where | Status |
+| --- | --- | --- |
+| `DowplayPlugin` | `pubspec.yaml:26` | BOUNDARY (plugin registration) |
+| `CustomPlayerActivity`, `DownloadService` | manifest | BOUNDARY |
+| `DownloaderDowPlay`, `DatabaseHelper`, `DownloadManagerSTATUS`, `RetrofitBuildRequest`, `ApiService` | class names | INTERNAL |
+| `MovieMedia`, `EpisodeMedia` and nested `Episode`, `Season`, `TvShow`, `ItemsIds`, `LastWatching`, `NextEpisode` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
+| `@SerializedName("...")` strings | model keys | BOUNDARY |
+| `getAllSeasons`, `getAllEpisodes`, `saveSeasonDataInDB`, `saveEpisodeDataInDB`, ... | functions | INTERNAL |
+| Constant names `seasons_table`, `episodes_table`, `COL_season_id`, `COL_episode_id`, `COL_episode_data` | Kotlin names | INTERNAL |
+| Their string values `"seasons_table"`, `"episode_id"`, ... | DB names | BOUNDARY |
+| `"movie"`, `"series"`, `"episode"` literals | stored / sent values | BOUNDARY |
+| Intent extra keys `"PlayMovieData"`, `"season_id"`, ... | both ends inside the plugin | INTERNAL (rename both ends together) |
+| Layout file names | produce binding class names | INTERNAL (rename with all binding uses) |
+| Directory `"downplay"` | files on device | BOUNDARY |
+
+## iOS
+
+| Name | Where | Status |
+| --- | --- | --- |
+| `DowplayPlugin` | `pubspec.yaml:28` | BOUNDARY |
+| `DownloadManager`, `DownloadManager.backgroundCompletionHandler` | host AppDelegate | PUBLIC |
+| `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MeidaManager.swift:39`) |
+| `KeeUser` | `Data Models/KeeUser.swift:11` | `public` type, but its properties and memberwise init are internal (`KeeUser.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |
+| `HostAppSettings.KeeUser` property, `KeeUser:` init label | `HostAppSettings.swift:12` | INTERNAL |
+| `Media.keeId` | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
+| `MediaManager` (file `MeidaManager.swift`) | | `public`; no host use found in the example. File name is INTERNAL. |
+| `NetworkOperatinosManager`, `DonwloadManagerError` (misspelled) | | INTERNAL / `public` enum |
+| `SettingsGroup`, `SettingsOptionView`, `VideoPlayerSettingsViewController`, `SSBadgeButton`, `DebugLabel` | xib `customClass` | INTERNAL, but the xib must be edited with it (see [04](04-do-not-rename.md#8-ios-names-resolved-at-runtime)) |
+| `MediaType` case values `"movie"`, `"series"`; `version_3_value` `"movies"`/`"series"`; `version_4_value` `"movie"`/`"episode"` | `MeidaManager.swift:153-173` | BOUNDARY |
+| `MediaRetrivalType` raw values | `DownloadedMedia.swift:10-15` | BOUNDARY |
+| `MediaGroup` property names `showId`, `seasonId`, `episodeId`, `seasonName`, `showName` | Codable on disk + result keys | BOUNDARY |
+| File names `*.keetmp`, `*.keeresume`, `*.keeinfo`, `dmList.keeImportant`, `serise.keeinfo`, `seasons.keeinfo` | disk | BOUNDARY |
+| `"Season \(n)"` string | becomes the stored `seasonName` (`ios/Classes/DowplayPlugin.swift:97`, `ios/Classes/DowplayPlugin.swift:307`) | BOUNDARY |
+| Header comments `KeeCustomPlayer`, `UnitOneFramework` | comments | INTERNAL |
+| xib `customModule="KeeCustomPlayer"` | 3 xibs | see [10-open-questions.md](10-open-questions.md) |
+
+## Practical rule
+
+```
+Rename code name   →  keep every string value byte-for-byte
+Rename public name →  add the new name, keep the old one as an alias
+Rename a class used by a xib/nib/manifest  →  edit that file in the same change
+```

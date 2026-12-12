@@ -1,0 +1,14 @@
+# 10. Open questions
+
+Things the code cannot settle. Each needs a test on a device, or an answer from outside the
+code, before a decision that depends on it.
+
+| # | Question | Why it matters | How to settle |
+| --- | --- | --- | --- |
+| 1 | Does iOS `myArgs["start_at"] as? Float` succeed for every double Dart sends? (`ios/Classes/DowplayPlugin.swift:78`, `:141`) | If it fails, the play call answers `false` | Device test with several `start_at` values |
+| 2 | Do the three xibs with `customModule="KeeCustomPlayer"` resolve their classes at runtime? (`ios/Assets/SettingsGroup.xib:14`, `SettingsOptionView.xib:14`, `VideoPlayerSettingsViewController.xib:10`) | Renaming those classes or fixing the module could change whether the settings panel loads | Open the settings panel in a build, before and after any change |
+| 3 | Does any host app use iOS `public` types beyond the two in the example `AppDelegate`? | Decides which Swift names need a `typealias` | Search the host apps' `ios/Runner` folders |
+| 4 | Does any host app observe the NotificationCenter names `downloadTask_media*`? | They would be a contract | Search the host apps |
+| 5 | Which Kotlin / AGP / Gradle / minSdk / iOS target / Flutter versions do the host apps use? | Sets the ceiling for every upgrade in [07](07-dependencies.md) | Owner input. Current answer from the owner: "use the highest and best"; to be weighed against rule 1. |
+| 6 | How does PRDownloader compute its download id, and does its own database change between versions? | `download_id` is stored in SQLite | Read the PRDownloader source for the target version |
+| 7 | Does the Android `rootProject.allprojects { repositories { jcenter() } }` block still resolve on current Gradle? | Could break host builds | Build a host app with the current Gradle |

@@ -1,0 +1,99 @@
+# 06. iOS
+
+Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.xcassets`).
+
+## Files and types
+
+| File | Declares | Role |
+| --- | --- | --- |
+| `DowplayPlugin.swift` | `public class DowplayPlugin` (`I/DowplayPlugin.swift:4`) | Channel entry point and dispatch. Finds the presenter through the key window of `connectedScenes` (:16-22). |
+| `MeidaManager.swift` (file name misspelled) | `public class MediaManager` (:12), `enum MediaAction` (:144), `enum MediaType: String, Codable` (:153) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
+| `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `Season` (:195), `MediaSortKey` (:200), `OrderType` (:206), `extension [DownloadedMedia]` (:211) | Download record and list entry. |
+| `Data Models/MediaGroup.swift` | `public struct MediaGroup: Codable` (:11) | Show/season/episode identity; stored in UserDefaults. |
+| `Data Models/HostAppSettings.swift` | `public struct HostAppSettings` (:11) | User, language, API base URL and version. |
+| `Data Models/KeeUser.swift` | `public struct KeeUser` (:11) | userID, profileID, token. |
+| `Data Models/Media.swift` | `public struct Media` (:10) | One playable item. |
+| `Managers/DownloadManager.swift` | `public class DownloadManager: NSObject` (:13), delegate extension (:755), `extension URLSessionTask` (:901) | Background session, tasks, queue (max 3), retry, stall watchdog, list building. |
+| `Managers/FilesManager.swift` | `public class FilesManager` (:11), `struct Info: Codable` (:597) | Every path on disk, state files with `.bak`/`.corrupt`. |
+| `Managers/NetworkOperationsManager.swift` | `class NetworkOperatinosManager` (:11, misspelled), `extension Dictionary` (:85) | Watch-time report. |
+| `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DonwloadManagerError` (:1177), `DebugLabel` (:1188), `DeviceOrientation` (:1230), `UserObject` (:1273) | The player screen. |
+| `Player/VideoPlayerSettingsViewController.swift` | `public class VideoPlayerSettingsViewController` (:11) | Audio / subtitle / speed panel. |
+| `Player/SettingsGroup.swift`, `Player/SettingsOptionView.swift` | `SettingsGroup` (:10), `SettingsOptionView` (:10), `SettingsOption` (:56) | Settings UI, loaded from xibs. |
+| `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:86), `extension Bundle` (:105) | Helpers; `globalPackageBundle = "org.cocoapods.dowplay"` (:5). |
+| `Player/Supportive/Animator.swift` | `AssociatedKeys` (:12), `UOAnimator` (:44), `ConstraintsWrapper` (:584), `ThreadObjectWrapper` (:598) | Animation helper. |
+| `Player/Supportive/UIExtensions.swift` | `NibLoadable` (:118) and UIKit extensions | Nib loading by class name (:129). |
+
+## Relationships
+
+```
+DowplayPlugin ──► MediaManager.openMediaPlayer ──► VideoPlayerViewController (nib)
+      │                                               ├─► VideoPlayerSettingsViewController
+      │                                               ├─► DownloadManager (download button)
+      │                                               └─► NetworkOperatinosManager (watch time)
+      └──► DownloadManager.shared ──► FilesManager.shared
+                     ▲                      ▲
+                     └── DownloadedMedia ───┘   (record calls back into both)
+HostAppSettings + KeeUser travel with every call that needs the user.
+```
+
+## Download pipeline
+
+- Background session, id `"<bundle id>.background"` (`I/Managers/DownloadManager.swift:57-58`).
+- `config(useSettings:)` (`:85`) sets the user and restores pending downloads.
+- `startDownload` (`:98`) builds `taskId` (`:107`), stores the Flutter payload in UserDefaults
+  (`:116`), and starts the task, or queues it when 3 are running (`maxActiveDownloads`, `:39`;
+  check at `:122`).
+- The next queued item starts from `startNextInQueue` (`:197`).
+- Retry starts at 10 s and doubles up to 300 s (`:26-28`, `:260-261`).
+- A stall check runs every 30 s (`stallCheckInterval`, `:32`).
+- Progress events are posted on NotificationCenter (`:757`, `:759`) for the player's download
+  button. Flutter is not notified; it polls.
+- On finish (`:763`) the payload is read back from UserDefaults (`:799`), the file is moved into
+  `DownloadCache`, and the key is removed (`:802`).
+- The host app must forward `handleEventsForBackgroundURLSession` into
+  `DownloadManager.backgroundCompletionHandler` (`example/ios/Runner/AppDelegate.swift:15-17`);
+  it is called in `urlSessionDidFinishEvents` (`ios/Classes/Managers/DownloadManager.swift:834-841`).
+
+## Player
+
+- Loaded from the nib `"VideoPlayerViewController"` in the plugin bundle (`I/MeidaManager.swift:39`).
+- On close (`viewWillDisappear`, `I/Player/VideoPlayerViewController.swift:438-448`): saves the
+  playing info, locks the orientation back to portrait, reports watch time **only when
+  streaming** (`localPath == nil`, `I/Player/VideoPlayerViewController.swift:442-444`), and
+  ends the wait in `MediaManager` (`complete = true`, `I/Player/VideoPlayerViewController.swift:447`).
+- Result to Flutter: `getPlayingInfo()` (:531-539), a list of `PlayingInfo`
+  (`type`, `id` String, `duration`, `currentTime`; :12-17).
+- The host app returns `VideoPlayerViewController.orientationLock` from
+  `supportedInterfaceOrientationsFor` (`example/ios/Runner/AppDelegate.swift:19-21`).
+
+## Network
+
+All in `ios/Classes/Managers/NetworkOperationsManager.swift` (`NOM` below):
+- `updateWatchTime` (`NOM:19`) skips when `duration` or `time` is not > 0 (`NOM:20`).
+- `apiVersion == 4` is always set for play calls (`ios/Classes/DowplayPlugin.swift:82`, `ios/Classes/DowplayPlugin.swift:146`).
+  Then `version2API` (`NOM:45-79`) sends POST to `baseURL + "mobile" + "v4" + "watching/add"`,
+  form body `media_type` (`movie`/`episode`), `profile_id`, `media_id`, `duration`, `time`;
+  headers `Accept-Language`, `Authorization: Bearer <token>`. The token here is the `token`
+  key of the play payload.
+- Otherwise (v3): GET `baseURL + "media/updateCurrentTime"` (`NOM:24-41`).
+- Fallback base URLs when `baseURL` is nil: v3 `https://thekeeapp.com/api/v3/` (`NOM:24`),
+  v4 `https://v4.kaayapp.com/api/` (`NOM:46`).
+
+## Tests
+
+Location `example/ios/RunnerTests/`:
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| `DownloadManagerTests.swift` | 31 | downloads against a local HTTP server: resume, stall, relaunch, 3-at-a-time limit, damaged index files, response key sets |
+| `ResponseShapeSnapshotTests.swift` | 1 | prints the shapes of list entries (no assertions) |
+| `VideoPlayerSeekTests.swift` | 3 | the seek slider |
+| `LocalHTTPServer.swift` | 0 | test server |
+
+There are no Android tests and no Dart tests for the plugin API.
+
+## Dead code (no caller outside its own declaration)
+
+`MediaManager.mediaPlayerApplyAction`, `MediaManager.getDownloadingList`,
+`HostAppSettings.default_4`, `DownloadManager.pauseDownloadForAllMedia`, `UserObject`,
+`DeviceOrientation` / `setDeviceOrientation`. Listed in [BACKLOG.md](BACKLOG.md).
