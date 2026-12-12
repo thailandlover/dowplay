@@ -1,6 +1,6 @@
 package com.dowplay.dowplay
 
-class DownloadManagerSTATUS{
+class DownloadManagerStatus{
     //println("${STATUS.ordinal} = ${STATUS.name}")
     companion object {
         const val STATUS_RUNNING = 0

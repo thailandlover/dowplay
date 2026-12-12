@@ -321,7 +321,7 @@ import java.security.SecureRandom
                 "startDownload Method",
                 "this video is downloaded..."+ status +" > " +downloadInfo["download_id"]+" > "+ mediaId + " > " + mediaType + " > " + downloadInfo["status"]
             )
-            if ((downloadInfo["status"] == DownloadManagerSTATUS.STATUS_SUCCESSFUL || status == Status.RUNNING) && downloadInfo["status"] != null) {
+            if ((downloadInfo["status"] == DownloadManagerStatus.STATUS_SUCCESSFUL || status == Status.RUNNING) && downloadInfo["status"] != null) {
                 Log.d("startDownload Method", "this video is downloaded...")
                 if(canReturnResultToFlutter) {
                     DowplayPlugin.myResultCallback.success(
@@ -330,9 +330,9 @@ import java.security.SecureRandom
                 }
                 return 0
             } else {
-                if ((downloadInfo["status"] == DownloadManagerSTATUS.STATUS_RUNNING && status != Status.RUNNING)
-                    || (downloadInfo["status"] == DownloadManagerSTATUS.STATUS_PAUSED && status != Status.PAUSED)
-                    || (downloadInfo["status"] == DownloadManagerSTATUS.STATUS_FAILED)
+                if ((downloadInfo["status"] == DownloadManagerStatus.STATUS_RUNNING && status != Status.RUNNING)
+                    || (downloadInfo["status"] == DownloadManagerStatus.STATUS_PAUSED && status != Status.PAUSED)
+                    || (downloadInfo["status"] == DownloadManagerStatus.STATUS_FAILED)
                     || status == Status.FAILED
                     || status == Status.CANCELLED
                     || status == Status.UNKNOWN
@@ -402,7 +402,7 @@ import java.security.SecureRandom
             ////////////
             //if video has any error....will delete video data
             val status: Status = PRDownloader.getStatus(downloadId.toString().toInt())
-            if ((downloadData["status"] == DownloadManagerSTATUS.STATUS_FAILED)
+            if ((downloadData["status"] == DownloadManagerStatus.STATUS_FAILED)
                 || status == Status.FAILED
                 || status == Status.CANCELLED
                 || status == Status.UNKNOWN

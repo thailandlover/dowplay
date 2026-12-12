@@ -87,10 +87,10 @@ class DownloadService : Service() {
                         Log.d("WWWWWWWWL:", downloadIdDB.toString())
                         if (downloadIdDB.toString().trim().isEmpty() || downloadIdDB == null) {
                             allDownloadIdsStatus["$downloadId"] =
-                                DownloadManagerSTATUS.STATUS_RUNNING
+                                DownloadManagerStatus.STATUS_RUNNING
                             DatabaseHelper(this).saveDownloadDataInDB(
                                 downloadId,
-                                DownloadManagerSTATUS.STATUS_RUNNING,
+                                DownloadManagerStatus.STATUS_RUNNING,
                                 0.0,
                                 fullPath.toString(),
                                 mediaName.toString(),
@@ -110,7 +110,7 @@ class DownloadService : Service() {
                                 )
                                 DatabaseHelper(this).saveEpisodeDataInDB(
                                     downloadId,
-                                    DownloadManagerSTATUS.STATUS_RUNNING,
+                                    DownloadManagerStatus.STATUS_RUNNING,
                                     0.0,
                                     fullPath.toString(),
                                     mediaId.toString(),
@@ -132,22 +132,22 @@ class DownloadService : Service() {
                     }
                     .setOnPauseListener {
                         // Download paused
-                        allDownloadIdsStatus["$downloadId"] = DownloadManagerSTATUS.STATUS_PAUSED
+                        allDownloadIdsStatus["$downloadId"] = DownloadManagerStatus.STATUS_PAUSED
                         updateStatusDownloadInDB(
                             downloadId,
                             mediaType.toString(),
-                            DownloadManagerSTATUS.STATUS_PAUSED,
+                            DownloadManagerStatus.STATUS_PAUSED,
                             currentProgressPercent
                         )
                         Log.d("Bom::: ", "Download paused")
                     }
                     .setOnCancelListener {
                         // Download cancelled
-                        allDownloadIdsStatus["$downloadId"] = DownloadManagerSTATUS.STATUS_FAILED
+                        allDownloadIdsStatus["$downloadId"] = DownloadManagerStatus.STATUS_FAILED
                         updateStatusDownloadInDB(
                             downloadId,
                             mediaType.toString(),
-                            DownloadManagerSTATUS.STATUS_FAILED,
+                            DownloadManagerStatus.STATUS_FAILED,
                             currentProgressPercent
                         )
                         notificationManager.cancel(downloadId)
@@ -158,7 +158,7 @@ class DownloadService : Service() {
                     }
                     .setOnProgressListener { progress ->
                         // Download progress updated
-                        allDownloadIdsStatus["$downloadId"] = DownloadManagerSTATUS.STATUS_RUNNING
+                        allDownloadIdsStatus["$downloadId"] = DownloadManagerStatus.STATUS_RUNNING
                         val progressPercent = progress.currentBytes * 100 / progress.totalBytes
 
                         if (progressPercent.toInt() != currentProgressPercent.toInt()) {
@@ -167,7 +167,7 @@ class DownloadService : Service() {
                             updateStatusDownloadInDB(
                                 downloadId,
                                 mediaType.toString(),
-                                DownloadManagerSTATUS.STATUS_RUNNING,
+                                DownloadManagerStatus.STATUS_RUNNING,
                                 currentProgressPercent
                             )
                         }
@@ -197,12 +197,12 @@ class DownloadService : Service() {
                         override fun onDownloadComplete() {
                             // Download completed
                             allDownloadIdsStatus["$downloadId"] =
-                                DownloadManagerSTATUS.STATUS_SUCCESSFUL
+                                DownloadManagerStatus.STATUS_SUCCESSFUL
                             Log.d("Bom::: ", "Download completed")
                             updateStatusDownloadInDB(
                                 downloadId,
                                 mediaType.toString(),
-                                DownloadManagerSTATUS.STATUS_SUCCESSFUL,
+                                DownloadManagerStatus.STATUS_SUCCESSFUL,
                                 100.0
                             )
                             notificationManager.cancel(downloadId)
@@ -213,7 +213,7 @@ class DownloadService : Service() {
 
                         override fun onError(error: Error?) {
                             allDownloadIdsStatus["$downloadId"] =
-                                DownloadManagerSTATUS.STATUS_FAILED
+                                DownloadManagerStatus.STATUS_FAILED
                             Log.d("Bom::: ", "Download error ${error.toString()}")
                             Log.d("Bom::: ", "Download error $error")
                             Log.d(
@@ -224,7 +224,7 @@ class DownloadService : Service() {
                             updateStatusDownloadInDB(
                                 downloadId,
                                 mediaType.toString(),
-                                DownloadManagerSTATUS.STATUS_FAILED,
+                                DownloadManagerStatus.STATUS_FAILED,
                                 currentProgressPercent
                             )
                             notificationManager.cancel(downloadId)
@@ -309,7 +309,7 @@ class DownloadService : Service() {
         /*if (!isDone) {
             updateStatusDownloadInDB(
                 mediaType.toString(),
-                DownloadManagerSTATUS.STATUS_FAILED,
+                DownloadManagerStatus.STATUS_FAILED,
                 currentProgressPercent
             )
             stopService()

@@ -1062,7 +1062,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
         }
         //////////
         //Log.d("1122334455","${downloadInfo["status"]}")*/
-        if (downloadInfo["status"] == DownloadManagerSTATUS.STATUS_SUCCESSFUL && downloadInfo["status"] != null) {
+        if (downloadInfo["status"] == DownloadManagerStatus.STATUS_SUCCESSFUL && downloadInfo["status"] != null) {
             if (downloadInfo["video_path"].toString() != "" && downloadInfo["video_path"] != null) {
                 videoUris[startVideoPosition] = downloadInfo["video_path"].toString()
                 viewBinding.downloadButton.setColorFilter(
@@ -1077,14 +1077,14 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 player?.setMediaItems(mediaItem)
                 ///////
             }
-        } else if (downloadInfo["status"] == DownloadManagerSTATUS.STATUS_RUNNING && downloadInfo["status"] != null) {
+        } else if (downloadInfo["status"] == DownloadManagerStatus.STATUS_RUNNING && downloadInfo["status"] != null) {
             viewBinding.downloadButton.setColorFilter(
                 ContextCompat.getColor(
                     applicationContext,
                     R.color.blue_download
                 )
             );
-        } else if (downloadInfo["status"] == DownloadManagerSTATUS.STATUS_FAILED && downloadInfo["status"] != null) {
+        } else if (downloadInfo["status"] == DownloadManagerStatus.STATUS_FAILED && downloadInfo["status"] != null) {
             viewBinding.downloadButton.setColorFilter(
                 ContextCompat.getColor(
                     applicationContext,
