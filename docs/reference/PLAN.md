@@ -14,6 +14,17 @@ change  →  run the same checks as the baseline  →  compare with docs/referen
                                                     any difference = stop
 ```
 
+## Upgrade over production
+
+The proof that users keep their downloads. Run at the end of every phase, and after any
+change that touches storage, the database or a library.
+
+```
+1. Install the production build (branch v-0.0.7) on the device; download a movie and an episode
+2. Install the new build over it, without uninstalling
+3. Check: same downloads list, files still there, offline playback still works
+```
+
 ## Phase 0: Baseline (a working reference to compare against)
 
 | Step | What | Status |
@@ -44,6 +55,12 @@ What 0.5 covers:
 
 Rename the names marked INTERNAL in [08-naming-map.md](08-naming-map.md). String values stay
 byte-for-byte. Re-run the Phase 0 checks and compare.
+
+One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agreed-with-the-owner-2026-12-12).
+
+| Batch | Rename | Uses | Checks | Status |
+| --- | --- | --- | --- | --- |
+| 1.1 | iOS `NetworkOperatinosManager` → `NetworkOperationsManager` (class only; the file already had the right name) | 3 in 2 files | iOS tests 35/35; Android offline build; iOS: streamed movie closed, play result as baseline, watch-time request sent | done |
 
 ## Phase 2: Generic public names
 

@@ -8,6 +8,29 @@ Legend:
 - **PUBLIC**: reachable from host code. Rename only with a kept alias (Dart `typedef`, Swift `typealias`) so old host code still compiles.
 - **BOUNDARY**: a value on the channel, on disk, or on the server. Never rename.
 
+## Vocabulary (agreed with the owner, 2026-12-12)
+
+Every new name uses these words. No new code name refers to movies, series, seasons,
+episodes or the brand.
+
+| Concept today | New word | Meaning |
+| --- | --- | --- |
+| Series / TvShow | `Collection` | A set of item groups |
+| Season | `ItemGroup` | A set of items inside a collection |
+| Episode | `Item` | One playable entry inside an item group |
+| Movie | `StandaloneItem` | One playable entry with no group |
+| Media (the playable data) | `ItemMedia` | What the player and the downloader receive |
+| `KeeUser` (user id, profile id, token) | `UserSession` | The signed-in user the plugin works for |
+| `keeId` (the server's id of a media) | `remoteId` | The id the server knows the item by |
+
+Rules:
+
+- The brand prefix `Kee` is dropped, not replaced by another prefix.
+- Only code names change. Every string value stays byte-for-byte: `"movie"`, `"series"`,
+  `"episode"`, `"movies"`, table and column names, `*.kee*` file names, channel keys, JSON keys.
+- One name per change. Each change runs the full check: build on both platforms, the iOS
+  tests, the baseline buttons on both devices, and a comparison with `baseline/`.
+
 ## Dart (`lib/`)
 
 | Name | Kind | Status |
