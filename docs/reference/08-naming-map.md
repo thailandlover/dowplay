@@ -46,7 +46,7 @@ Rules:
 | --- | --- | --- |
 | `DowplayPlugin` | `pubspec.yaml:26` | BOUNDARY (plugin registration) |
 | `CustomPlayerActivity`, `DownloadService` | manifest | BOUNDARY |
-| `DownloaderDowPlay`, `DatabaseHelper`, `DownloadManagerSTATUS`, `WatchTimeReporter` (was `RetrofitBuildRequest`, batch 1.2), `ApiService` | class names | INTERNAL |
+| `DownloaderDowPlay`, `DatabaseHelper`, `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5), `WatchTimeReporter` (was `RetrofitBuildRequest`, batch 1.2), `ApiService` | class names | INTERNAL |
 | `MovieMedia`, `EpisodeMedia` and nested `Episode`, `Season`, `TvShow`, `ItemsIds`, `LastWatching`, `NextEpisode` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
 | `@SerializedName("...")` strings | model keys | BOUNDARY |
 | `getAllSeasons`, `getAllEpisodes`, `saveSeasonDataInDB`, `saveEpisodeDataInDB`, ... | functions | INTERNAL |

@@ -64,6 +64,7 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | 1.2 | Android `RetrofitBuildRequest` → `WatchTimeReporter` (class and file) | 3 in 2 files | Android offline build, installed over the previous build (downloads kept); movie closed with the on-screen back button, play result as baseline, `Watching API: Added` logged as in the baseline; iOS tests 35/35 | done |
 | 1.3 | iOS `DonwloadManagerError` → `DownloadManagerError` (public enum; old name kept as a deprecated `typealias`) | 4 in 2 files | iOS tests; Android offline build; iOS: the list buttons and `get_download_*` (they call the throwing functions): same as the baseline; iOS tests 35/35 | done |
 | 1.4 | iOS file `MeidaManager.swift` → `MediaManager.swift` (the class was already `MediaManager`) | 1 file | Proved the iOS file rule in [08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14): build fails until `flutter clean`, then Flutter runs `pod install` itself and builds; Android offline build; iOS tests 35/35; iOS: episode player opens and returns its result as in the baseline | done |
+| 1.5 | Android `DownloadManagerSTATUS` → `DownloadManagerStatus` (matches its file; constant values unchanged) | 23 in 4 files | Android offline build, installed over (downloads kept); app data cleared, then start → pause (status 1, held) → resume → status 3, `get_download_movie` Strings, as in the baseline; downloaded movie plays offline (uses `STATUS_SUCCESSFUL`); iOS tests 35/35 | done |
 
 ## Release notes for 0.1.0
 

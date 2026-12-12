@@ -30,7 +30,7 @@ did not clash with AGP 8.11.1 in the app.
 | 5 | Start Download Movie, then Pause Download | `start_download_movie`, `pause_download` | Row `status 1`; `progress` did not move for 8 s |
 | 6 | Resume Download Movie | `resume_download` | Row `status 3`, `progress 1.0` |
 | 7 | Get Download Movie | `get_download_movie` | 1 `MovieInfo` row; `status` and `progress` are **Strings** (`"3"`, `"1.0"`) ([09 #3](../09-quirks-to-preserve.md)) |
-| 8 | Play Movie after download, network off | `play_movie` | Does **not** play the downloaded file: playback stalls. The player plays the `url` it is given ([09 #20](../09-quirks-to-preserve.md)) |
+| 8 | Play Movie after download, network off | `play_movie` | Plays the downloaded file: picture shown and position advancing with no network ([09 #20](../09-quirks-to-preserve.md)). Corrected 2026-12-12: the first run read a paused player as a stall |
 | 9 | Start Download Episode | `start_download_episode` | List with the movie and a `SeriseInfo` row, `status 0`, `progress 0.0` |
 | 10 | Print TvShow Seasons Downloads List | `tvshow_seasons_downloads_list` | 1 `SeasonInfo` row, `status 0`, `progress 0` |
 | 11 | Print Season Episodes Downloads List | `season_episodes_downloads_list` | 1 `EpisodeInfo` row: `status 0`, `progress` rising, then `status 3`, `progress 1.0` |
@@ -126,8 +126,7 @@ files/downplay/<hash>.mp4                one file per download; the name is not 
 
 ## Not covered yet
 
-- Playing a downloaded file by passing its local path as `url`. Host apps do this
-  (owner, 2026-12-12); it is a contract to keep ([09 #20](../09-quirks-to-preserve.md)).
+- Playing a downloaded file by passing its local path as `url` (the plugin does not need it, #8).
 - System back in the player (does not answer the play call, [09 #11](../09-quirks-to-preserve.md)).
 - Cancel with a correct `"series"` or `"movie"` type (the example cannot send one).
 - A failed download, an app killed mid-download, several downloads at once.

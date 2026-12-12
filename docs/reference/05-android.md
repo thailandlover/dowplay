@@ -11,7 +11,7 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 | `DownloaderDowPlay.kt` | `DownloaderDowPlay` (`A/DownloaderDowPlay.kt:26`) | Download facade: permission dialog, start/pause/resume/cancel, list queries passed to `DatabaseHelper`. |
 | `DownloadService.kt` | `DownloadService` (`A/DownloadService.kt:19`) : `Service` | Foreground service that runs PRDownloader and writes progress/status to SQLite. |
 | `DatabaseHelper.kt` | `DatabaseHelper` (`A/DatabaseHelper.kt:14`) : `SQLiteOpenHelper` | The download index, and the maps returned to Flutter. |
-| `DownloadManagerStatus.kt` | `DownloadManagerSTATUS` (`A/DownloadManagerStatus.kt:3`) | Status integers. The class name differs from the file name. |
+| `DownloadManagerStatus.kt` | `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5) (`A/DownloadManagerStatus.kt:3`) | Status integers. The class name differs from the file name. |
 | `MovieMedia.kt` | `MovieMedia` (`A/MovieMedia.kt:9`) + nested `Info`, `Actor`, `DirectorInfo`, `Tag`, `Watching` | Gson model of the movie payload. `@SerializedName` keys = channel keys. |
 | `EpisodeMedia.kt` | `internal EpisodeMedia` (`A/EpisodeMedia.kt:9`) + nested `Info`, `MediaGroup`, `Episode`, `ItemsIds`, `Season`, `TvShow`, `LastWatching`, `NextEpisode`, ... | Gson model of the episode payload. |
 | `WatchTimeReporter.kt` (was `RetrofitBuildRequest.kt`) | `WatchTimeReporter` (`A/WatchTimeReporter.kt:11`) | Builds Retrofit per call, sends watch time. |
@@ -89,7 +89,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 | `DownloaderDowPlay.getDownloadMediaByDownloadID` (`A/DownloaderDowPlay.kt:434`) | declaration is the only hit |
 | `DatabaseHelper.getMediaDownloadDataFromDB` (`A/DatabaseHelper.kt:530`) | declaration is the only hit |
 | `DatabaseHelper.checkIfMediaHasDataInMainTable` (`A/DatabaseHelper.kt:599`) | only call is commented (`A/DownloadService.kt:84-85`) |
-| `DownloadManagerSTATUS.STATUS_UNKNOWN` (`A/DownloadManagerStatus.kt:10`) | declaration is the only hit |
+| `DownloadManagerStatus.STATUS_UNKNOWN` (`A/DownloadManagerStatus.kt:10`) | declaration is the only hit |
 
 Removing dead code does not change behaviour, but it is a separate decision. It is listed in
 [BACKLOG.md](BACKLOG.md).
