@@ -1,0 +1,64 @@
+# Plan
+
+Goal: generic names and current libraries, with no change in behaviour. A host app that is
+already in production only bumps the dowplay version, changes no code, and its users keep
+their downloads ([README.md](README.md#the-rule-every-change-must-keep)).
+
+Every step waits for the owner's explicit go-ahead. Nothing is installed, downloaded or
+called outside the machine without it.
+
+## How each phase is checked
+
+```
+change  →  run the same checks as the baseline  →  compare with docs/reference/baseline/
+                                                    any difference = stop
+```
+
+## Phase 0: Baseline (a working reference to compare against)
+
+| Step | What | Status |
+| --- | --- | --- |
+| 0.1 | Example reads links, token, ids and the API base URL from `example/lib/local_config.dart` (ignored by git; template `local_config.example.dart`) | done |
+| 0.2 | Install the simulator tools (axe, clickclick) from their official sources | waiting |
+| 0.3 | Read the environment: Flutter version, booted simulator (iPhone 18 Pro Max) | waiting |
+| 0.4 | Run the example on the simulator at commit `941eccc` | waiting |
+| 0.5 | Drive every button with the tools; save each method's output to `docs/reference/baseline/` | waiting |
+| 0.6 | Offline check: download, then play the downloaded file | waiting |
+| 0.7 | Run the existing iOS tests (35, local server only) | waiting |
+| 0.8 | Repeat 0.4 to 0.6 on an Android emulator | waiting |
+| 0.9 | Tag `baseline-verified` (command for the owner) | waiting |
+
+What 0.5 covers:
+
+| Button | Channel method |
+| --- | --- |
+| Play Movie / Play Episode | `play_movie` / `play_episode` |
+| Start Download Movie / Episode | `start_download_movie` / `start_download_episode` |
+| Pause / Resume / Cancel | `pause_download` / `resume_download` / `cancel_download` |
+| Print Downloads List | `get_downloads_list` |
+| Print TvShow Seasons / Season Episodes | `tvshow_seasons_downloads_list` / `season_episodes_downloads_list` |
+| Get Download Movie / Episode | `get_download_movie` / `get_download_episode` |
+| (on launch) | `config_downloader` |
+
+## Phase 1: Internal renames
+
+Rename the names marked INTERNAL in [08-naming-map.md](08-naming-map.md). String values stay
+byte-for-byte. Re-run the Phase 0 checks and compare.
+
+## Phase 2: Generic public names
+
+Add generic Dart/Swift names. Keep every old name as an alias (`typedef` / `typealias`) so
+host code still compiles. Re-run and compare.
+
+## Phase 3: Library upgrades
+
+One library per step, in [07-dependencies.md](07-dependencies.md). Any setting that raises
+a minimum on the host app needs a decision first. Re-run and compare after each.
+
+## Phase 4: Backlog
+
+Items in [BACKLOG.md](BACKLOG.md), one decision at a time.
+
+## Commits
+
+Docs and code always go in separate commits. Each one is handed over as a ready-to-run command.

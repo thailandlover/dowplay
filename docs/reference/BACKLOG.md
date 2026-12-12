@@ -19,3 +19,5 @@ Status values: `open`, `decided`, `done`.
 | B10 | Dead code on both platforms | [05-android.md](05-android.md#dead-code-no-live-caller), [06-ios.md](06-ios.md#dead-code-no-caller-outside-its-own-declaration) | Noise; no runtime effect | open |
 | B11 | No Android tests and no Dart tests for the plugin API | [06-ios.md](06-ios.md#tests) | Changes on Android cannot be checked automatically | open |
 | B12 | Docs in `docs/IOS_DOWNLOADS_FIX.md` are behind the code (test count) | the file says 27/28 tests; `DownloadManagerTests.swift` has 31 | Misleading docs | open |
+| B13 | The example's token and `user_id`/`profile_id` were hard-coded in `example/lib/main.dart`. They now live in the git-ignored `local_config.dart`, but they stay in the git history of commit `941eccc` and earlier. | `example/lib/main.dart:28-29` at `941eccc` | The token is readable in the history | open |
+| B14 | The example's "Cancel Download Movie" button cancels episode `64864` with media type `"series "` (trailing space) | `example/lib/main.dart:576` at `941eccc` | Example only; the button does not do what its label says | open |

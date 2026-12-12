@@ -40,6 +40,7 @@ labelled, or it is left out.
 
 | File | What it answers |
 | --- | --- |
+| [PLAN.md](PLAN.md) | The phases, their order, and the status of each step |
 | [01-architecture.md](01-architecture.md) | The layers and how a call travels through them |
 | [02-dart-public-api.md](02-dart-public-api.md) | What host apps import and call from Dart |
 | [03-channel-contract.md](03-channel-contract.md) | The 13 channel methods: arguments and results, Android and iOS side by side |
@@ -57,3 +58,4 @@ labelled, or it is left out.
 | Date | Commit | Change | Files updated |
 | --- | --- | --- | --- |
 | 2026-12-12 | `941eccc` | First version of the reference | all |
+| 2026-12-12 | `941eccc` | Add the plan; example reads local values from `example/lib/local_config.dart` | PLAN.md, BACKLOG.md |
