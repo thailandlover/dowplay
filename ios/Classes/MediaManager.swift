@@ -1,5 +1,5 @@
 //
-//  MeidaManager.swift
+//  MediaManager.swift
 //  KeeCustomPlayer
 //
 //  Created by Ahmed Qazzaz on 04/01/2023.
