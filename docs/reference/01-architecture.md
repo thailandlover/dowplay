@@ -15,7 +15,7 @@ lib/dowplay_method_channel.dart   MethodChannelDowplay   (MethodChannel('dowplay
   ▼
 ┌──────────────────────────────── Android ───────────────────────────────┐
 │ DowplayPlugin.java  ── dispatch ──┬─► CustomPlayerActivity (player)      │
-│                                   └─► DownloaderDowPlay (download facade)│
+│                                   └─► DownloadCoordinator (downloads)    │
 │                                          ├─► DownloadService (PRDownloader)
 │                                          └─► DatabaseHelper (SQLite)     │
 │ CustomPlayerActivity ─► WatchTimeReporter ─► ApiService (watch time)     │
@@ -62,7 +62,7 @@ Dart playMovie(MovieMedia) ──'play_movie'──► native
 
 ```
 Dart startDownloadMovie(item) ──'start_download_movie'──► native
-  Android: DownloaderDowPlay.startDownload → Intent → DownloadService → PRDownloader
+  Android: DownloadCoordinator.startDownload → Intent → DownloadService → PRDownloader
            progress/status written to SQLite; first start/error answers Flutter
   iOS:     DownloadManager.startDownload → background URLSession (max 3 running)
            in-flight record in <sig>/<taskId>.keetmp, final file under DownloadCache/

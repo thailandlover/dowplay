@@ -8,7 +8,7 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 | --- | --- | --- |
 | `DowplayPlugin.java` | `DowplayPlugin` (`A/DowplayPlugin.java:41`) extends `FlutterActivity`, implements `FlutterPlugin`, `MethodCallHandler`, `ActivityAware` | Channel entry point and dispatch. Holds the static `accessToken` (:53) and `myResultCallback` (:86). |
 | `CustomPlayerActivity.kt` | `CustomPlayerActivity` (`A/CustomPlayerActivity.kt:54`) : `AppCompatActivity` | Media3 player screen: PiP, audio/subtitle/speed settings, download button, watch-time report, result to Flutter. |
-| `DownloaderDowPlay.kt` | `DownloaderDowPlay` (`A/DownloaderDowPlay.kt:26`) | Download facade: permission dialog, start/pause/resume/cancel, list queries passed to `DatabaseHelper`. |
+| `DownloadCoordinator.kt` (was `DownloaderDowPlay.kt`, batch 1.6) | `DownloadCoordinator` (`A/DownloadCoordinator.kt:26`) | Download facade: permission dialog, start/pause/resume/cancel, list queries passed to `DatabaseHelper`. |
 | `DownloadService.kt` | `DownloadService` (`A/DownloadService.kt:19`) : `Service` | Foreground service that runs PRDownloader and writes progress/status to SQLite. |
 | `DatabaseHelper.kt` | `DatabaseHelper` (`A/DatabaseHelper.kt:14`) : `SQLiteOpenHelper` | The download index, and the maps returned to Flutter. |
 | `DownloadManagerStatus.kt` | `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5) (`A/DownloadManagerStatus.kt:3`) | Status integers. The class name differs from the file name. |
@@ -28,10 +28,10 @@ binding class.
 
 ```
 DowplayPlugin ──► CustomPlayerActivity  (Intent "PlayMovieData" / "PlayEpisodeData")
-      │                 ├─► DownloaderDowPlay (download button)
-      │                 ├─► DatabaseHelper    (is this media downloaded?)
+      │                 ├─► DownloadCoordinator (download button)
+      │                 ├─► DatabaseHelper      (is this media downloaded?)
       │                 └─► WatchTimeReporter ─► ApiService
-      └──► DownloaderDowPlay ──► DownloadService (Intent extras) ──► PRDownloader
+      └──► DownloadCoordinator ──► DownloadService (Intent extras) ──► PRDownloader
                     │                    └─► DatabaseHelper
                     └─► DatabaseHelper
 Static state shared across classes: DowplayPlugin.accessToken, DowplayPlugin.myResultCallback
@@ -50,10 +50,10 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 
 ## Download flow
 
-1. `DownloaderDowPlay.startDownload` checks the stored status, picks the directory
+1. `DownloadCoordinator.startDownload` checks the stored status, picks the directory
    `filesDir/downplay` and a random file name `generateRandomToken(50) + ".mp4"`
-   (`A/DownloaderDowPlay.kt:343-344`, token at `:39-43`).
-2. It starts `DownloadService` with Intent extras (`A/DownloaderDowPlay.kt:347-368`):
+   (`A/DownloadCoordinator.kt:343-344`, token at `:39-43`).
+2. It starts `DownloadService` with Intent extras (`A/DownloadCoordinator.kt:347-368`):
    `url`, `dir_path`, `video_name`, `full_path`, `media_type`, `media_id`, `media_name`,
    `media_data`, `user_id`, `profile_id`, `season_id`, `episode_id`, `season_order`,
    `episode_order`, `season_name`, `episode_name`, `episode_json`,
@@ -86,7 +86,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 | --- | --- |
 | `MyCrypto` | only call is commented (`A/DowplayPlugin.java:121-125`) |
 | `EpisodeMedia2.kt`, `MovieMedia2.kt` | whole file in a comment |
-| `DownloaderDowPlay.getDownloadMediaByDownloadID` (`A/DownloaderDowPlay.kt:434`) | declaration is the only hit |
+| `DownloadCoordinator.getDownloadMediaByDownloadID` (`A/DownloadCoordinator.kt:434`) | declaration is the only hit |
 | `DatabaseHelper.getMediaDownloadDataFromDB` (`A/DatabaseHelper.kt:530`) | declaration is the only hit |
 | `DatabaseHelper.checkIfMediaHasDataInMainTable` (`A/DatabaseHelper.kt:599`) | only call is commented (`A/DownloadService.kt:84-85`) |
 | `DownloadManagerStatus.STATUS_UNKNOWN` (`A/DownloadManagerStatus.kt:10`) | declaration is the only hit |

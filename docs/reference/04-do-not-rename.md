@@ -82,7 +82,7 @@ Values stored in those columns:
 - `episode_data`: Gson JSON of the episode model. Its keys are the `@SerializedName` values in `EpisodeMedia.kt`.
 
 Files:
-- Directory `context.filesDir/downplay` (spelled `downplay`) (`DownloaderDowPlay.kt:343`).
+- Directory `context.filesDir/downplay` (spelled `downplay`) (`DownloadCoordinator.kt:343`).
 - The full path of each file is stored in `video_path` and used for playback and deletion.
 
 ## 7. iOS data on the device
