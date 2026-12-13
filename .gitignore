@@ -48,3 +48,6 @@ doc/api/
 .idea
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Local Claude Code settings
+.claude/
