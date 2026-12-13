@@ -23,7 +23,7 @@ import java.math.BigInteger
 import java.security.SecureRandom
 
 
-@UnstableApi class DownloaderDowPlay(initContext: Context, initActivity: Activity, initLang: String) :
+@UnstableApi class DownloadCoordinator(initContext: Context, initActivity: Activity, initLang: String) :
     ActivityAware {
 
     private var context: Context

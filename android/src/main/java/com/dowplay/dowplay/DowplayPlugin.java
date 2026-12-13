@@ -169,7 +169,7 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
         } else if (call.method.equals("get_downloads_list")) {
             Log.d(TAG, "onMethodCall: get_downloads_list: " + userId + " > " + profileId + " > " + lang);
             //showDownloadStatePermission();
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("tvshow_seasons_downloads_list")) {
             Log.d(TAG, "onMethodCall: tvshow_seasons_downloads_list");
@@ -182,7 +182,7 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String tvshowId = (String) object.get("tvshow_id");
 
             //Log.d(TAG, "onMethodCall: > " + tvshowId);
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllSeasons(tvshowId));
+            result.success(new DownloadCoordinator(context, activity, lang).getAllSeasons(tvshowId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("season_episodes_downloads_list")) {
             Log.d(TAG, "onMethodCall: season_episodes_downloads_list");
@@ -196,7 +196,7 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String seasonId = (String) object.get("season_id");
             String tvshowId = (String) object.get("tvshow_id");
             //Log.d(TAG, "onMethodCall: " + seasonId + " > " + tvshowId);
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllEpisodes(seasonId, tvshowId));
+            result.success(new DownloadCoordinator(context, activity, lang).getAllEpisodes(seasonId, tvshowId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("start_download_movie")) {
             Log.d(TAG, "onMethodCall: start_download_movie");
@@ -207,10 +207,10 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             MovieMedia movieMedia = gson.fromJson(json, MovieMedia.class);
             //System.out.println("B7b Gson::: " + movieMedia);
             myResultCallback = result;
-            new DownloaderDowPlay(context, activity, lang).startDownload(movieMedia.getInfo().getDownloadUrl(), movieMedia.getTitle(), movieMedia.getMediaType(),
+            new DownloadCoordinator(context, activity, lang).startDownload(movieMedia.getInfo().getDownloadUrl(), movieMedia.getTitle(), movieMedia.getMediaType(),
                     movieMedia.getMediaId(), json, movieMedia.getUserId(), movieMedia.getProfileId(), "", "", "", "", "", "", "",true);
 
-            //result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            //result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("start_download_episode")) {
             Log.d(TAG, "onMethodCall: start_download_episode");
@@ -230,11 +230,11 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             /////////////////////
             //Log.d("infoEEEE::: ",episodeMedia.getInfo().getDuration());
             myResultCallback = result;
-            new DownloaderDowPlay(context, activity, lang).startDownload(episodeMedia.getInfo().getDownloadUrl(), episodeMedia.getMediaGroup().getTvShow().getTitle(), episodeMedia.getMediaType(),
+            new DownloadCoordinator(context, activity, lang).startDownload(episodeMedia.getInfo().getDownloadUrl(), episodeMedia.getMediaGroup().getTvShow().getTitle(), episodeMedia.getMediaType(),
                     episodeMedia.getMediaGroup().getItemsIds().getTvShowId(), json, episodeMedia.getUserId(), episodeMedia.getProfileId(),
                     episodeMedia.getMediaGroup().getItemsIds().getSeasonId(), episodeMedia.getInfo().getId().toString(), episodeMedia.getMediaGroup().getSeason().getSeasonNumber(),
                     episodeMedia.getInfo().getOrder(), episodeMedia.getMediaGroup().getSeason().getTitle(), episodeMedia.getInfo().getTitle(), episodeJsonString,true);
-            //result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            //result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("pause_download")) {
             Log.d(TAG, "onMethodCall: pause_download");
@@ -247,8 +247,8 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String mediaType = (String) object.get("mediaType");
             String mediaId = (String) object.get("mediaId");
 
-            new DownloaderDowPlay(context, activity, lang).pauseDownload(mediaId, mediaType);
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            new DownloadCoordinator(context, activity, lang).pauseDownload(mediaId, mediaType);
+            result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("resume_download")) {
             Log.d(TAG, "onMethodCall: resume_download");
@@ -261,8 +261,8 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String mediaType = (String) object.get("mediaType");
             String mediaId = (String) object.get("mediaId");
 
-            new DownloaderDowPlay(context, activity, lang).resumeDownload(mediaId, mediaType);
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            new DownloadCoordinator(context, activity, lang).resumeDownload(mediaId, mediaType);
+            result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("cancel_download")) {
             Log.d(TAG, "onMethodCall: cancel_download");
@@ -278,15 +278,15 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String mediaId = (String) object.get("mediaId");
 
             //Log.d(TAG, "onMethodCall???: " + mediaType + " > " + mediaId);
-            new DownloaderDowPlay(context, activity, lang).cancelDownload(mediaId, mediaType);
-            result.success(new DownloaderDowPlay(context, activity, lang).getAllDownloadMedia(userId, profileId));
+            new DownloadCoordinator(context, activity, lang).cancelDownload(mediaId, mediaType);
+            result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("get_download_movie")) {
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             HashMap<String, Object> object = gson.fromJson(json, HashMap.class);
             String mediaId = (String) object.get("media_id");//movie
-            result.success(new DownloaderDowPlay(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "movie", "", ""));
+            result.success(new DownloadCoordinator(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "movie", "", ""));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("get_download_episode")) {
             Gson gson = new Gson();
@@ -295,7 +295,7 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String mediaId = (String) object.get("media_id");//episod
             String tvshowId = (String) object.get("tvshow_id");
             String seasonId = (String) object.get("season_id");
-            result.success(new DownloaderDowPlay(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "series", seasonId, tvshowId));
+            result.success(new DownloadCoordinator(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "series", seasonId, tvshowId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else {
             result.notImplemented();

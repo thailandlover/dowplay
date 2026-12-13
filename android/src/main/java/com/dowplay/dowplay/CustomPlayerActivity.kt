@@ -786,7 +786,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
     private fun download() {
         var result = 0
         if (mediaType == movie) {
-            result = DownloaderDowPlay(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
+            result = DownloadCoordinator(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
                 movieMedia?.info?.downloadUrl.toString(),
                 movieMedia?.title.toString(),
                 movieMedia?.mediaType.toString(),
@@ -812,7 +812,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
             val episodeJson =
                 gson.toJson(episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition))
 
-            result = DownloaderDowPlay(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
+            result = DownloadCoordinator(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
                 episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.downloadUrl.toString(),
                 episodeMedia?.mediaGroup?.tvShow?.title ?: "",
                 episodeMedia?.mediaType ?: "",
