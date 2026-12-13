@@ -65,7 +65,7 @@ Rules:
 | `DownloadManager`, `.backgroundCompletionHandler`, `.shared`, `.saveDownloadStatus()` | host AppDelegate | PUBLIC |
 | `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MediaManager.swift:39`) |
 | `UserSession` (was `KeeUser`, batch 1.7; old name kept as a deprecated `typealias`) | `Data Models/UserSession.swift:11` | `public` type, but its properties and memberwise init are internal (`UserSession.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |
-| `HostAppSettings.KeeUser` property, `KeeUser:` init label | `HostAppSettings.swift:12` | INTERNAL |
+| `HostAppSettings.userSession` property and `userSession:` init label (were `KeeUser` / `KeeUser:`, batch 1.8) | `HostAppSettings.swift:12` | INTERNAL |
 | `Media.keeId` | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
 | `MediaManager` (file `MediaManager.swift`, was `MeidaManager.swift`, batch 1.4) | | `public`; no host use found in the example. File name is INTERNAL, but see the iOS file rule below. |
 | `NetworkOperationsManager` (was `NetworkOperatinosManager`, batch 1.1), `DownloadManagerError` (was `DonwloadManagerError`, batch 1.3; old name kept as a deprecated `typealias`) | | INTERNAL / `public` enum |

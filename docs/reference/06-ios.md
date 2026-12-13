@@ -29,7 +29,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 DowplayPlugin ──► MediaManager.openMediaPlayer ──► VideoPlayerViewController (nib)
       │                                               ├─► VideoPlayerSettingsViewController
       │                                               ├─► DownloadManager (download button)
-      │                                               └─► NetworkOperatinosManager (watch time)
+      │                                               └─► NetworkOperationsManager (watch time)
       └──► DownloadManager.shared ──► FilesManager.shared
                      ▲                      ▲
                      └── DownloadedMedia ───┘   (record calls back into both)
