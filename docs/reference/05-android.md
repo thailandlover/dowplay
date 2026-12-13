@@ -13,7 +13,7 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 | `DatabaseHelper.kt` | `DatabaseHelper` (`A/DatabaseHelper.kt:14`) : `SQLiteOpenHelper` | The download index, and the maps returned to Flutter. |
 | `DownloadManagerStatus.kt` | `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5) (`A/DownloadManagerStatus.kt:3`) | Status integers. The class name differs from the file name. |
 | `StandaloneItemMedia.kt` (was `MovieMedia.kt`, batch 1.12) | `StandaloneItemMedia` (`A/StandaloneItemMedia.kt:9`) + nested `Info`, `Actor`, `DirectorInfo`, `Tag`, `Watching` | Gson model of the movie payload. `@SerializedName` keys = channel keys. |
-| `EpisodeMedia.kt` | `internal EpisodeMedia` (`A/EpisodeMedia.kt:9`) + nested `Info`, `MediaGroup`, `Episode`, `ItemsIds`, `Season`, `TvShow`, `LastWatching`, `NextEpisode`, ... | Gson model of the episode payload. |
+| `ItemMedia.kt` (was `EpisodeMedia.kt`, batch 1.13) | `internal ItemMedia` (`A/ItemMedia.kt:9`) + nested `Info`, `MediaGroup`, `Item`, `ItemsIds`, `ItemGroup`, `ItemCollection`, `LastWatching`, `NextItem`, ... | Gson model of the episode payload. |
 | `WatchTimeReporter.kt` (was `RetrofitBuildRequest.kt`) | `WatchTimeReporter` (`A/WatchTimeReporter.kt:11`) | Builds Retrofit per call, sends watch time. |
 | `ApiService.kt` | `interface ApiService` (`A/ApiService.kt:11`) | Retrofit endpoint. |
 | `MyCrypto.java` | `MyCrypto` (`A/MyCrypto.java:13`) | Dead code (only call is inside a comment, `A/DowplayPlugin.java:121-125`). See [BACKLOG.md](BACKLOG.md). |
@@ -90,6 +90,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 | `DatabaseHelper.getMediaDownloadDataFromDB` (`A/DatabaseHelper.kt:530`) | declaration is the only hit |
 | `DatabaseHelper.checkIfMediaHasDataInMainTable` (`A/DatabaseHelper.kt:599`) | only call is commented (`A/DownloadService.kt:84-85`) |
 | `DownloadManagerStatus.STATUS_UNKNOWN` (`A/DownloadManagerStatus.kt:10`) | declaration is the only hit |
+| `DowplayPlugin.REQUEST_FOR_PLAY_STANDALONE_ITEM`, `REQUEST_FOR_PLAY_ITEM` (`A/DowplayPlugin.java:84-85`, were `REQUEST_FOR_PLAY_MOVIE` / `_EPISODE`) | only uses are inside a commented-out `onActivityResult` (`A/DowplayPlugin.java:87-115`) |
 
 Removing dead code does not change behaviour, but it is a separate decision. It is listed in
 [BACKLOG.md](BACKLOG.md).

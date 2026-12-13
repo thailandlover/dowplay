@@ -79,7 +79,7 @@ Values stored in those columns:
 - `progress`: fraction 0..1.
 - `download_id`: the PRDownloader id. INFERENCE: PRDownloader computes it; a different PRDownloader could compute a different id for the same file.
 - `media_data`: the raw JSON Flutter sent. Read back by key (`sub_title`, `url`, `info`, `media_group`), so those keys are stored contracts too.
-- `episode_data`: Gson JSON of the episode model. Its keys are the `@SerializedName` values in `EpisodeMedia.kt`.
+- `episode_data`: Gson JSON of the episode model. Its keys are the `@SerializedName` values in `ItemMedia.kt` (was `EpisodeMedia.kt`).
 
 Files:
 - Directory `context.filesDir/downplay` (spelled `downplay`) (`DownloadCoordinator.kt:343`).

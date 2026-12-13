@@ -46,6 +46,7 @@ matches the saved one.
 | 4 (2026-12-13) | batches 1.1–1.10 | Not rerun: 1.10 changes no Android file | Lists and `get_download_*` the same once parsed; files and records byte-identical; UserDefaults values identical; movie and episode open with the green download icon and play |
 | 5 (2026-12-13) | batches 1.1–1.11 | Not rerun: 1.11 changes no Android file | Lists and `get_download_*` the same once parsed (two missing spaces in `get_download_movie` sit exactly at the log's line splits: a capture artifact); `DownloadCache` byte-identical to production; UserDefaults values identical; movie and episode open with the green download icon and play |
 | 6 (2026-12-13) | batches 1.1–1.12 | The 3 lists and both `get_download_*` byte-identical to production; full DB dump identical; same file names. Airplane mode: the episode plays to 00:39, the movie 06:09 → 06:21 (it opened at its end, quirk 21, so it was rewound 30 s) | Not rerun: 1.12 changes no iOS file |
+| 7 (2026-12-13) | batches 1.1–1.13 | Lists and `get_download_*` byte-identical to production; full DB dump identical; same file names. Airplane mode: the episode plays to 00:39, the movie 06:07 → 06:20 (rewound from its end, quirk 21) | Not rerun: 1.13 changes no iOS file |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -94,6 +95,7 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | 1.10 | iOS `Media.keeId` → `remoteId` (internal property; its value is still sent as `media_id`) | 13 in 4 files | Watch-time request through the local listener: same as the old code and the capture taken before 1.8 (`media_id` 377530 / 64864; only `time` differs). Play results, lists and `get_download_*` the same (only the random CFNetwork temp names differ). Player download button start → pause → resume: same on old and new; download records the same once decoded. iOS tests 35/35. Upgrade check run 4 | done |
 | 1.11 | iOS header comments `KeeCustomPlayer` (13) and `UnitOneFramework` (1) → `dowplay` (line 3 of each file; comments only, line numbers unchanged). The xib `customModule="KeeCustomPlayer"` is not touched ([10 #2](10-open-questions.md)) | 14 in 14 files | iOS build; iOS tests 35/35. Upgrade check run 5 | done |
 | 1.12 | Android `MovieMedia` → `StandaloneItemMedia` (Gson model class and its file). `MovieMedia2.kt` is left alone: the whole file is a comment | 11 lines in 3 files (7 are comments) | APK: `StandaloneItemMedia` present, `MovieMedia` absent. Old and new code from cleared app data, same steps: (1) the player download button: same dialog, toasts `جاري التحميل...` / `تم تحميل الفيديو`, same play result; (2) the example's Start Download Movie (`start_download_movie`): same dialogs, download completes. For both, the 3 lists and both `get_download_*` are byte-identical once the random file names are masked, and the full DB dump is identical apart from those names and PRDownloader's download id. Upgrade check run 6 | done |
+| 1.13 | Android group: every code name with movie/episode/season/series/tv show (57 names, 322 uses in 7 files). `EpisodeMedia` → `ItemMedia` (class and file); nested `Episode`/`Season`/`TvShow`/`NextEpisode` → `Item`/`ItemGroup`/`ItemCollection`/`NextItem`; model properties (all have `@SerializedName`); player, download and DB variables, functions and constant names. Done with a token-aware tool: names in code and inside Kotlin string templates only; string text and comments untouched (checked per file after each of 4 steps; compiled after each). Not touched: every string value, Intent keys, `*2.kt` files (whole file a comment) | 322 in 7 files | Old and new code, same script, from cleared app data: player download button for the movie and the episode; the example's start episode, start movie, pause, resume, cancel; play from downloads. Watch-time requests through the local listener (`adb reverse`, cleartext allowed in the example's debug manifest for the test, then restored): 8 identical apart from `time`. Lists, `get_download_*`, DB dump and files identical after every step (random names and PRDownloader ids masked). Upgrade check run 7 | done |
 
 ## Release notes for 0.1.0
 
@@ -103,6 +105,24 @@ What a host app does when it moves to this version. No code change.
 2. Run `flutter clean` once. Without it, a machine that already has `ios/Pods/` fails to build
    with `Build input file cannot be found` ([08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14)).
    The next `flutter build` / `flutter run` runs `pod install` by itself.
+
+## Phase 1b: Dead code removal
+
+Remove code that never runs. An item is removed only with proof that:
+
+- it has no live caller inside the plugin (search, then the compiler),
+- a host app cannot reach it (not Dart public, not Swift `public`/`open`, not used in the host AppDelegate),
+- nothing resolves it by name at runtime (manifest, xib/nib, reflection, Gson, `@objc`).
+
+Swift `public` items with no caller in the plugin stay unless the owner decides: a host app may call them.
+
+| Kind | Proof | Device run |
+| --- | --- | --- |
+| Whole file in a comment (`EpisodeMedia2.kt`, `MovieMedia2.kt`) | the built APK has the same classes | no |
+| Unused class / function / constant | the three points above, and the build | yes, with the batch's platform check |
+| Commented-out code inside a live file | the file's code with comments stripped is identical before and after | no |
+
+Sources: [05-android.md](05-android.md#dead-code-no-live-caller), [06-ios.md](06-ios.md#dead-code-no-caller-outside-its-own-declaration), [BACKLOG.md](BACKLOG.md) B10. Removing `MyCrypto` does not remove its key from the git history (B1).
 
 ## Phase 2: Generic public names
 

@@ -47,10 +47,10 @@ Rules:
 | `DowplayPlugin` | `pubspec.yaml:26` | BOUNDARY (plugin registration) |
 | `CustomPlayerActivity`, `DownloadService` | manifest | BOUNDARY |
 | `DownloadCoordinator` (was `DownloaderDowPlay`, batch 1.6), `DatabaseHelper`, `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5), `WatchTimeReporter` (was `RetrofitBuildRequest`, batch 1.2), `ApiService` | class names | INTERNAL |
-| `StandaloneItemMedia` (was `MovieMedia`, batch 1.12), `EpisodeMedia` and nested `Episode`, `Season`, `TvShow`, `ItemsIds`, `LastWatching`, `NextEpisode` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
+| `StandaloneItemMedia` (was `MovieMedia`, batch 1.12), `ItemMedia` and nested `Item`, `ItemGroup`, `ItemCollection`, `NextItem` (were `EpisodeMedia`, `Episode`, `Season`, `TvShow`, `NextEpisode`, batch 1.13), `ItemsIds`, `LastWatching` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
 | `@SerializedName("...")` strings | model keys | BOUNDARY |
-| `getAllSeasons`, `getAllEpisodes`, `saveSeasonDataInDB`, `saveEpisodeDataInDB`, ... | functions | INTERNAL |
-| Constant names `seasons_table`, `episodes_table`, `COL_season_id`, `COL_episode_id`, `COL_episode_data` | Kotlin names | INTERNAL |
+| `getAllItemGroups`, `getAllItems`, `saveItemGroupDataInDB`, `saveItemDataInDB`, ... (were `getAllSeasons`, `getAllEpisodes`, `saveSeasonDataInDB`, `saveEpisodeDataInDB`, ..., batch 1.13) | functions | INTERNAL |
+| Constant names `item_groups_table`, `items_table`, `COL_item_group_id`, `COL_item_id`, `COL_item_data` (were `seasons_table`, `episodes_table`, `COL_season_id`, `COL_episode_id`, `COL_episode_data`, batch 1.13) | Kotlin names | INTERNAL |
 | Their string values `"seasons_table"`, `"episode_id"`, ... | DB names | BOUNDARY |
 | `"movie"`, `"series"`, `"episode"` literals | stored / sent values | BOUNDARY |
 | Intent extra keys `"PlayMovieData"`, `"season_id"`, ... | both ends inside the plugin | INTERNAL (rename both ends together) |
