@@ -79,7 +79,7 @@ The spelling `mediaRetrivalType` and `SeriseInfo` is part of the contract. Do no
 - iOS: `getAllEpisodesDecoded(forSeason:atSeriesID:)` (`I/DowplayPlugin.swift:251-264`).
 
 ### `start_download_movie`
-- Keys read: Android parses the map into `MovieMedia` and uses `info.download_url`, `title`, `media_type`, `media_id`, `user_id`, `profile_id` (`A/DowplayPlugin.java:201-211`). iOS force-casts `url`, `media_id` (must be an Int in a String), `title` (`I/DowplayPlugin.swift:272-274`).
+- Keys read: Android parses the map into `StandaloneItemMedia` (was `MovieMedia`, batch 1.12) and uses `info.download_url`, `title`, `media_type`, `media_id`, `user_id`, `profile_id` (`A/DowplayPlugin.java:201-211`). iOS force-casts `url`, `media_id` (must be an Int in a String), `title` (`I/DowplayPlugin.swift:272-274`).
 - The two platforms read the URL from different keys: Android `info.download_url`, iOS `url`.
 - Android: answers later, from the download service on first start/resume or first error, or at once if the item is already running/successful. iOS: answers at once.
 - Result: the full downloads list.
