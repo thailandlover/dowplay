@@ -26,8 +26,8 @@ class DatabaseHelper(innerContext: Context) :
 
         //
         const val main_table = "downloader_table"
-        const val seasons_table = "seasons_table"
-        const val episodes_table = "episodes_table"
+        const val item_groups_table = "seasons_table"
+        const val items_table = "episodes_table"
 
         //
         const val COL_download_id: String = "download_id"
@@ -38,7 +38,7 @@ class DatabaseHelper(innerContext: Context) :
         const val COL_media_type: String = "media_type"
         const val COL_media_id: String = "media_id"
         const val COL_media_data: String = "media_data"
-        const val COL_episode_data: String = "episode_data"
+        const val COL_item_data: String = "episode_data"
         const val COL_user_id: String = "user_id"
         const val COL_profile_id: String = "profile_id"
 
@@ -48,8 +48,8 @@ class DatabaseHelper(innerContext: Context) :
         //Col for episodes
         //id, tv_show_id, season_id, episode_id, name, order
         //const val COL_tv_show_id: String = "tv_show_id"
-        const val COL_season_id: String = "season_id"
-        const val COL_episode_id: String = "episode_id"
+        const val COL_item_group_id: String = "season_id"
+        const val COL_item_id: String = "episode_id"
         const val COL_order: String = "col_order"
 
     }
@@ -58,15 +58,15 @@ class DatabaseHelper(innerContext: Context) :
     override fun onCreate(db: SQLiteDatabase) {
         // ON CONFLICT REPLACE
         db.execSQL("CREATE TABLE $main_table ($COL_download_id NUMBER PRIMARY KEY, $COL_status NUMBER,  $COL_progress REAL,$COL_video_path TEXT, $COL_name TEXT, $COL_media_type TEXT, $COL_media_id TEXT UNIQUE, $COL_media_data TEXT, $COL_user_id TEXT, $COL_profile_id TEXT)")
-        db.execSQL("CREATE TABLE $seasons_table (id INTEGER PRIMARY KEY AUTOINCREMENT, $COL_media_id TEXT,  $COL_season_id TEXT , $COL_name TEXT, $COL_order TEXT, UNIQUE($COL_media_id, $COL_season_id))")
-        db.execSQL("CREATE TABLE $episodes_table ($COL_download_id NUMBER PRIMARY KEY, $COL_status NUMBER,  $COL_progress REAL,$COL_video_path TEXT, $COL_media_id TEXT,  $COL_season_id TEXT,$COL_episode_id TEXT ,$COL_episode_data TEXT, $COL_name TEXT, $COL_order TEXT, UNIQUE($COL_media_id, $COL_season_id, $COL_episode_id))")
+        db.execSQL("CREATE TABLE $item_groups_table (id INTEGER PRIMARY KEY AUTOINCREMENT, $COL_media_id TEXT,  $COL_item_group_id TEXT , $COL_name TEXT, $COL_order TEXT, UNIQUE($COL_media_id, $COL_item_group_id))")
+        db.execSQL("CREATE TABLE $items_table ($COL_download_id NUMBER PRIMARY KEY, $COL_status NUMBER,  $COL_progress REAL,$COL_video_path TEXT, $COL_media_id TEXT,  $COL_item_group_id TEXT,$COL_item_id TEXT ,$COL_item_data TEXT, $COL_name TEXT, $COL_order TEXT, UNIQUE($COL_media_id, $COL_item_group_id, $COL_item_id))")
 
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         db.execSQL("DROP TABLE IF EXISTS $main_table")
-        db.execSQL("DROP TABLE IF EXISTS $seasons_table")
-        db.execSQL("DROP TABLE IF EXISTS $episodes_table")
+        db.execSQL("DROP TABLE IF EXISTS $item_groups_table")
+        db.execSQL("DROP TABLE IF EXISTS $items_table")
         onCreate(db)
     }
 
@@ -104,9 +104,9 @@ class DatabaseHelper(innerContext: Context) :
         return insertCount
     }
 
-    fun saveSeasonDataInDB(
+    fun saveItemGroupDataInDB(
         media_id: String,
-        season_id: String,
+        item_group_id: String,
         name: String,
         order: String,
     ): Long {
@@ -115,29 +115,29 @@ class DatabaseHelper(innerContext: Context) :
 
         val values = ContentValues().apply {
             put(COL_media_id, media_id)
-            put(COL_season_id, season_id)
+            put(COL_item_group_id, item_group_id)
             put(COL_name, name)
             put(COL_order, order)
         }
         val insertCount =
-            db.insertWithOnConflict(seasons_table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+            db.insertWithOnConflict(item_groups_table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
 
         db.close()
         dbHelper.close()
         return insertCount
     }
 
-    fun saveEpisodeDataInDB(
+    fun saveItemDataInDB(
         download_id: Int,
         status: Int,
         progress: Double,
         video_path: String,
         media_id: String,
-        season_id: String,
-        episode_id: String,
+        item_group_id: String,
+        item_id: String,
         name: String,
         order: String,
-        episodeData: String
+        itemData: String
     ): Long {
         val dbHelper = DatabaseHelper(context)
         val db = dbHelper.writableDatabase
@@ -148,14 +148,14 @@ class DatabaseHelper(innerContext: Context) :
             put(COL_progress, progress)
             put(COL_video_path, video_path)
             put(COL_media_id, media_id)
-            put(COL_season_id, season_id)
-            put(COL_episode_id, episode_id)
+            put(COL_item_group_id, item_group_id)
+            put(COL_item_id, item_id)
             put(COL_name, name)
             put(COL_order, order)
-            put(COL_episode_data, episodeData)
+            put(COL_item_data, itemData)
         }
         val insertCount =
-            db.insertWithOnConflict(episodes_table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+            db.insertWithOnConflict(items_table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
         db.close()
         dbHelper.close()
         return insertCount
@@ -199,7 +199,7 @@ class DatabaseHelper(innerContext: Context) :
     }
 
     ///////////////////////////////////////////////
-    fun updateSeriesDownloadDataInDB(
+    fun updateItemCollectionDownloadDataInDB(
         download_id: Int,
         status: Int,
         progress: Double,
@@ -217,7 +217,7 @@ class DatabaseHelper(innerContext: Context) :
         val selectionArgs = arrayOf("$download_id")
 
         val updateCount = db.update(
-            episodes_table,
+            items_table,
             values,
             selection,
             selectionArgs
@@ -369,16 +369,16 @@ class DatabaseHelper(innerContext: Context) :
     }
 
     @SuppressLint("Range")
-    fun getAllSeasonsDownloadDataFromDB(series_id: String): List<HashMap<String, Any>> {
+    fun getAllItemGroupsDownloadDataFromDB(item_collection_id: String): List<HashMap<String, Any>> {
         var isFirstTime: Boolean = true
 
         val dbHelper = DatabaseHelper(context)
         val db = dbHelper.readableDatabase
 
-        val query = "SELECT ${COL_media_id},${COL_season_id}," +
-                "${COL_name},${COL_order} FROM $seasons_table WHERE $COL_media_id = ? Order by $COL_order ASC"
+        val query = "SELECT ${COL_media_id},${COL_item_group_id}," +
+                "${COL_name},${COL_order} FROM $item_groups_table WHERE $COL_media_id = ? Order by $COL_order ASC"
 
-        val selectionArgs = arrayOf(series_id)
+        val selectionArgs = arrayOf(item_collection_id)
 
         val cursor = db.rawQuery(query, selectionArgs)
 
@@ -388,7 +388,7 @@ class DatabaseHelper(innerContext: Context) :
         while (cursor.moveToNext()) {
             val mapData = HashMap<String, Any>()
             val mediaId = cursor.getString(cursor.getColumnIndex(COL_media_id))
-            val seasonId = cursor.getString(cursor.getColumnIndex(COL_season_id))
+            val itemGroupId = cursor.getString(cursor.getColumnIndex(COL_item_group_id))
             val name = cursor.getString(cursor.getColumnIndex(COL_name))
             val order = cursor.getString(cursor.getColumnIndex(COL_order))
 
@@ -396,7 +396,7 @@ class DatabaseHelper(innerContext: Context) :
             mapData["progress"] = 0
             mapData["status"] = 0
             mapData["mediaRetrivalType"] = "SeasonInfo"
-            mapData["mediaId"] = seasonId
+            mapData["mediaId"] = itemGroupId
             mapData["mediaType"] = "series"
             //mapData["season_id"] = seasonId
             //mapData["order"] = order
@@ -416,7 +416,7 @@ class DatabaseHelper(innerContext: Context) :
             mapDataInfo["showId"] = "" + allInfoDataForThisMedia[0]["media_id"]
             mapDataInfo["seasonName"] = name
             mapDataInfo["showName"] = "" + allInfoDataForThisMedia[0]["name"]
-            mapDataInfo["seasonId"] = seasonId
+            mapDataInfo["seasonId"] = itemGroupId
             ///////////
             mapDataInfo["info"] = map
             mapData["group"] = mapDataInfo
@@ -431,9 +431,9 @@ class DatabaseHelper(innerContext: Context) :
     }
 
     @SuppressLint("Range")
-    fun getAllEpisodesDownloadDataFromDB(
-        season_id: String,
-        tvshow_id: String
+    fun getAllItemsDownloadDataFromDB(
+        item_group_id: String,
+        item_collection_id: String
     ): List<HashMap<String, Any>> {
         var isFirstTime: Boolean = true
 
@@ -442,10 +442,10 @@ class DatabaseHelper(innerContext: Context) :
 
         val query = "SELECT ${COL_download_id},${COL_status}," +
                 "${COL_progress},${COL_video_path}," +
-                "${COL_media_id}, ${COL_season_id},${COL_episode_id}," +
-                "${COL_name},${COL_order}, $COL_episode_data FROM $episodes_table WHERE $COL_season_id = ? AND $COL_media_id = ? Order by $COL_order ASC"
+                "${COL_media_id}, ${COL_item_group_id},${COL_item_id}," +
+                "${COL_name},${COL_order}, $COL_item_data FROM $items_table WHERE $COL_item_group_id = ? AND $COL_media_id = ? Order by $COL_order ASC"
 
-        val selectionArgs = arrayOf(season_id, tvshow_id)
+        val selectionArgs = arrayOf(item_group_id, item_collection_id)
 
         val cursor = db.rawQuery(query, selectionArgs)
 
@@ -463,17 +463,17 @@ class DatabaseHelper(innerContext: Context) :
             val progress = cursor.getDouble(cursor.getColumnIndex(COL_progress))
             val videoPath = cursor.getString(cursor.getColumnIndex(COL_video_path))
             val mediaId = cursor.getString(cursor.getColumnIndex(COL_media_id))
-            val seasonId = cursor.getString(cursor.getColumnIndex(COL_season_id))
-            val episodeId = cursor.getString(cursor.getColumnIndex(COL_episode_id))
+            val itemGroupId = cursor.getString(cursor.getColumnIndex(COL_item_group_id))
+            val itemId = cursor.getString(cursor.getColumnIndex(COL_item_id))
             val name = cursor.getString(cursor.getColumnIndex(COL_name))
-            val episodeData = cursor.getString(cursor.getColumnIndex(COL_episode_data))
+            val itemData = cursor.getString(cursor.getColumnIndex(COL_item_data))
             val order = cursor.getString(cursor.getColumnIndex(COL_order))
 
             mapData["status"] = status
             mapData["progress"] = progress
             mapData["tempPath"] = videoPath
             mapData["mediaType"] = "series"
-            mapData["mediaId"] = episodeId
+            mapData["mediaId"] = itemId
             mapData["name"] = name
             mapData["mediaRetrivalType"] = "EpisodeInfo"
 
@@ -492,7 +492,7 @@ class DatabaseHelper(innerContext: Context) :
             /////////////////////////////////////////
             //Log.d("Test:::", episodeData)
             try {
-                val jsonObject = JsonParser.parseString(episodeData).asJsonObject
+                val jsonObject = JsonParser.parseString(itemData).asJsonObject
                 mapInfo = gson.fromJson(jsonObject, mapType)
             }catch (e:Exception){
                 Log.d("Error in episodeData:", ""+e.message)
@@ -508,10 +508,10 @@ class DatabaseHelper(innerContext: Context) :
             mapData["object"] = mapDataInfo
             /////////////////////////////////////////
             mapDataGroup["showId"] = mediaId
-            mapDataGroup["seasonId"] = seasonId
+            mapDataGroup["seasonId"] = itemGroupId
             mapDataGroup["showName"] = "" + allInfoDataForThisMedia[0]["name"]
             mapDataGroup["seasonName"] = ""
-            mapDataGroup["episodeId"] = episodeId
+            mapDataGroup["episodeId"] = itemId
             mapDataGroup["info"] = mapGroup
             //Log.d("mapDataGroup[info]", gson.toJson(mapDataGroup["info"]))
             mapData["group"] = mapDataGroup
@@ -544,7 +544,7 @@ class DatabaseHelper(innerContext: Context) :
             "SELECT ${COL_download_id},${COL_status}," +
                     "${COL_progress},${COL_video_path}," +
                     "${COL_media_id}," +
-                    "$COL_name FROM $episodes_table WHERE $COL_episode_id = ?"
+                    "$COL_name FROM $items_table WHERE $COL_item_id = ?"
         }
         val selectionArgs = arrayOf(mediaID)
 
@@ -632,7 +632,7 @@ class DatabaseHelper(innerContext: Context) :
         val db = dbHelper.readableDatabase
 
         var query = if (media_type == "series") {
-            "SELECT $COL_download_id, $COL_video_path, $COL_status, $COL_progress FROM $episodes_table WHERE $COL_episode_id = ?"
+            "SELECT $COL_download_id, $COL_video_path, $COL_status, $COL_progress FROM $items_table WHERE $COL_item_id = ?"
         } else {
             "SELECT $COL_download_id, $COL_video_path, $COL_status, $COL_progress FROM $main_table WHERE $COL_media_id = ?"
         }
@@ -667,30 +667,30 @@ class DatabaseHelper(innerContext: Context) :
 
         if (media_type == "series") {
             var query =
-                "SELECT $COL_media_id, $COL_season_id FROM $episodes_table WHERE $COL_episode_id = ?"
+                "SELECT $COL_media_id, $COL_item_group_id FROM $items_table WHERE $COL_item_id = ?"
             val selectionArgs = arrayOf(media_id)
             val cursor = db.rawQuery(query, selectionArgs)
-            var tvShowId = ""
-            var seasonId = ""
+            var itemCollectionId = ""
+            var itemGroupId = ""
             if (cursor.moveToFirst()) {
-                tvShowId = cursor.getString(cursor.getColumnIndex(COL_media_id))
-                seasonId = cursor.getString(cursor.getColumnIndex(COL_season_id))
+                itemCollectionId = cursor.getString(cursor.getColumnIndex(COL_media_id))
+                itemGroupId = cursor.getString(cursor.getColumnIndex(COL_item_group_id))
             }
             /////////////
-            val whereClause = "$COL_episode_id = ?"
+            val whereClause = "$COL_item_id = ?"
             val whereArgs = arrayOf(media_id)
-            db.delete(episodes_table, whereClause, whereArgs)
+            db.delete(items_table, whereClause, whereArgs)
             /////////////
-            if (hasMoreEpisodeRow(tvShowId, seasonId) <= 0) {
+            if (hasMoreItemRow(itemCollectionId, itemGroupId) <= 0) {
                 db.delete(
-                    seasons_table,
-                    "$COL_media_id = ? and $COL_season_id = ?",
-                    arrayOf(tvShowId, seasonId)
+                    item_groups_table,
+                    "$COL_media_id = ? and $COL_item_group_id = ?",
+                    arrayOf(itemCollectionId, itemGroupId)
                 )
             }
 
-            if (hasMoreSeasonRow(tvShowId) <= 0) {
-                db.delete(main_table, "$COL_media_id = ?", arrayOf(tvShowId))
+            if (hasMoreItemGroupRow(itemCollectionId) <= 0) {
+                db.delete(main_table, "$COL_media_id = ?", arrayOf(itemCollectionId))
             }
 
             return 1
@@ -703,14 +703,14 @@ class DatabaseHelper(innerContext: Context) :
         }
     }
 
-    private fun hasMoreEpisodeRow(tv_show_id: String, season_id: String): Int {
+    private fun hasMoreItemRow(item_collection_id: String, item_group_id: String): Int {
         val dbHelper = DatabaseHelper(context)
         val db = dbHelper.readableDatabase
-        val table = episodes_table
+        val table = items_table
         val columns = arrayOf("COUNT(*)")
         //AND $COL_season_id = ?
-        val selection = "$COL_media_id = ? AND $COL_season_id = ?"
-        val selectionArgs = arrayOf(tv_show_id, season_id)
+        val selection = "$COL_media_id = ? AND $COL_item_group_id = ?"
+        val selectionArgs = arrayOf(item_collection_id, item_group_id)
         val cursor = db.query(table, columns, selection, selectionArgs, null, null, null)
         cursor.moveToFirst()
         val count = cursor.getInt(0)
@@ -718,13 +718,13 @@ class DatabaseHelper(innerContext: Context) :
         return count
     }
 
-    private fun hasMoreSeasonRow(tv_show_id: String): Int {
+    private fun hasMoreItemGroupRow(item_collection_id: String): Int {
         val dbHelper = DatabaseHelper(context)
         val db = dbHelper.readableDatabase
-        val table = seasons_table
+        val table = item_groups_table
         val columns = arrayOf("COUNT(*)")
         val selection = "$COL_media_id = ?"
-        val selectionArgs = arrayOf(tv_show_id)
+        val selectionArgs = arrayOf(item_collection_id)
         val cursor = db.query(table, columns, selection, selectionArgs, null, null, null)
         cursor.moveToFirst()
         val count = cursor.getInt(0)
@@ -740,8 +740,8 @@ class DatabaseHelper(innerContext: Context) :
         profile_id: String,
         INmediaId: String,
         INmediaType: String,
-        seasonId: String,
-        tvShow: String
+        itemGroupId: String,
+        itemCollection: String
     ): ArrayList<HashMap<String, Any>> {
 
         val dbHelper = DatabaseHelper(context)
@@ -755,7 +755,7 @@ class DatabaseHelper(innerContext: Context) :
         val selectionArgs = if (INmediaType == "movie") {
             arrayOf(user_id, profile_id, INmediaId)
         } else {
-            arrayOf(user_id, profile_id, tvShow)
+            arrayOf(user_id, profile_id, itemCollection)
         }
         val cursor = db.rawQuery(query, selectionArgs)
 

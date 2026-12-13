@@ -165,7 +165,7 @@ data class StandaloneItemMedia(
             val lastMediaId: Int?,
             @SerializedName("next_episode")
             @Expose
-            val nextEpisode: Any?,
+            val nextItem: Any?,
             @SerializedName("next_type")
             @Expose
             val nextType: Any?,

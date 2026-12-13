@@ -291,13 +291,13 @@ import java.security.SecureRandom
         mediaData: String,
         userId: String,
         profileId: String,
-        seasonId: String,
-        episodeId: String,
-        seasonOrder: String,
-        episodeOrder: String,
-        seasonName: String,
-        episodeName: String,
-        episodeJson: String,
+        itemGroupId: String,
+        itemId: String,
+        itemGroupOrder: String,
+        itemOrder: String,
+        itemGroupName: String,
+        itemName: String,
+        itemJson: String,
         canReturnResultToFlutter:Boolean
     ): Int {
         showDownloadStatePermission()
@@ -311,7 +311,7 @@ import java.security.SecureRandom
             //for save in private pkg app
 
             val downloadInfo = DatabaseHelper(context).getDownloadInfoFromDB(
-                if (mediaType == "series") episodeId else mediaId,
+                if (mediaType == "series") itemId else mediaId,
                 mediaType
             )
             val status: Status =
@@ -355,13 +355,13 @@ import java.security.SecureRandom
                     putExtra("media_data", mediaData)
                     putExtra("user_id", userId)
                     putExtra("profile_id", profileId)
-                    putExtra("season_id", seasonId)
-                    putExtra("episode_id", episodeId)
-                    putExtra("season_order", seasonOrder)
-                    putExtra("episode_order", episodeOrder)
-                    putExtra("season_name", seasonName)
-                    putExtra("episode_name", episodeName)
-                    putExtra("episode_json", episodeJson)
+                    putExtra("season_id", itemGroupId)
+                    putExtra("episode_id", itemId)
+                    putExtra("season_order", itemGroupOrder)
+                    putExtra("episode_order", itemOrder)
+                    putExtra("season_name", itemGroupName)
+                    putExtra("episode_name", itemName)
+                    putExtra("episode_json", itemJson)
                     putExtra("can_return_result_to_flutter", canReturnResultToFlutter)
                     putExtra("lang", lLang)
                 }
@@ -441,20 +441,20 @@ import java.security.SecureRandom
         )
     }
 
-    fun getDownloadMediaInfo(user_id: String, profile_id: String, mediaId:String, mediaType:String, seasonId: String, tvShow: String): List<HashMap<String, Any>> {
-        return DatabaseHelper(context).getDownloadDataFromDB(user_id, profile_id,mediaId, mediaType,seasonId,tvShow)
+    fun getDownloadMediaInfo(user_id: String, profile_id: String, mediaId:String, mediaType:String, itemGroupId: String, itemCollection: String): List<HashMap<String, Any>> {
+        return DatabaseHelper(context).getDownloadDataFromDB(user_id, profile_id,mediaId, mediaType,itemGroupId,itemCollection)
     }
 
     fun getAllDownloadMedia(user_id: String, profile_id: String): List<HashMap<String, Any>> {
         return DatabaseHelper(context).getAllDownloadDataFromDB(user_id, profile_id)
     }
 
-    fun getAllSeasons(series_id: String): List<HashMap<String, Any>> {
-        return DatabaseHelper(context).getAllSeasonsDownloadDataFromDB(series_id)
+    fun getAllItemGroups(item_collection_id: String): List<HashMap<String, Any>> {
+        return DatabaseHelper(context).getAllItemGroupsDownloadDataFromDB(item_collection_id)
     }
 
-    fun getAllEpisodes(seasons_id: String, tvshow_id: String): List<HashMap<String, Any>> {
-        return DatabaseHelper(context).getAllEpisodesDownloadDataFromDB(seasons_id, tvshow_id)
+    fun getAllItems(item_group_id: String, item_collection_id: String): List<HashMap<String, Any>> {
+        return DatabaseHelper(context).getAllItemsDownloadDataFromDB(item_group_id, item_collection_id)
     }
 
     ////////////////////////////////////////////////////////////////

@@ -73,8 +73,8 @@ class CustomPlayerActivity() : AppCompatActivity() {
     var videoTitle = arrayOf<String>()
     var videoSubTitle = arrayOf<String>()
 
-    val movie: String = "movie"
-    val series: String = "series"
+    val standaloneItemType: String = "movie"
+    val itemCollectionType: String = "series"
     /*listOf(
        "Video 1","Klaus","Video 2"
     )*/
@@ -173,13 +173,13 @@ class CustomPlayerActivity() : AppCompatActivity() {
     private fun seekToLastWatching() {
         try {
             if (playbackPosition == 0L) {
-                if (mediaType == movie) {
-                    movieMedia?.info?.watching?.currentTime?.toLong()?.let {
+                if (mediaType == standaloneItemType) {
+                    standaloneItemMedia?.info?.watching?.currentTime?.toLong()?.let {
                         player?.seekTo(it * 1000)
                         //print("B7b creent time :::: " + it * 1000)
                     }
-                } else if (mediaType == series) {
-                    episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.watching?.currentTime?.toLong()
+                } else if (mediaType == itemCollectionType) {
+                    itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.watching?.currentTime?.toLong()
                         ?.let {
                             player?.seekTo(it * 1000)
                             //print("B7b creent time :::: " + it * 1000)
@@ -332,15 +332,15 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 .toString() + ", currentTime: " + (player?.currentPosition?.div(1000)).toString() + "}"*/
 
             val result = lastMediaWatchingData(
-                movieMedia?.mediaID?.toInt() ?: 0,
-                movie,
+                standaloneItemMedia?.mediaID?.toInt() ?: 0,
+                standaloneItemType,
                 player?.duration?.div(1000)?.toDouble() ?: 0.0,
                 (player?.currentPosition?.div(1000))?.toDouble() ?: 0.0
             )
 
-            var watchedMovieArray: List<HashMap<String, Any>> = listOf(result)
+            var watchedItemArray: List<HashMap<String, Any>> = listOf(result)
             if(DowplayPlugin.myResultCallback != null) {
-                DowplayPlugin.myResultCallback.success(watchedMovieArray)
+                DowplayPlugin.myResultCallback.success(watchedItemArray)
                 DowplayPlugin.myResultCallback = null
             }
         } else {*/
@@ -785,15 +785,15 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     private fun download() {
         var result = 0
-        if (mediaType == movie) {
+        if (mediaType == standaloneItemType) {
             result = DownloadCoordinator(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
-                movieMedia?.info?.downloadUrl.toString(),
-                movieMedia?.title.toString(),
-                movieMedia?.mediaType.toString(),
-                movieMedia?.mediaId.toString(),
-                jsonPlayMovieData ?: "",
-                movieMedia?.userId.toString(),
-                movieMedia?.profileId.toString(),
+                standaloneItemMedia?.info?.downloadUrl.toString(),
+                standaloneItemMedia?.title.toString(),
+                standaloneItemMedia?.mediaType.toString(),
+                standaloneItemMedia?.mediaId.toString(),
+                jsonPlayStandaloneItemData ?: "",
+                standaloneItemMedia?.userId.toString(),
+                standaloneItemMedia?.profileId.toString(),
                 "",
                 "",
                 "",
@@ -809,24 +809,24 @@ class CustomPlayerActivity() : AppCompatActivity() {
             val gson = Gson()
             /*val jsonObjectEpisodeInfo =
                 gson.toJsonTree(episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)).asJsonObject*/
-            val episodeJson =
-                gson.toJson(episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition))
+            val itemJson =
+                gson.toJson(itemMedia?.mediaGroup?.items?.get(startVideoPosition))
 
             result = DownloadCoordinator(applicationContext, this@CustomPlayerActivity, currentLanguage).startDownload(
-                episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.downloadUrl.toString(),
-                episodeMedia?.mediaGroup?.tvShow?.title ?: "",
-                episodeMedia?.mediaType ?: "",
-                episodeMedia?.mediaGroup?.itemsIds?.tvShowId ?: "",
-                jsonPlayEpisodeData ?: "",
-                episodeMedia?.userId ?: "",
-                episodeMedia?.profileId ?: "",
-                episodeMedia?.mediaGroup?.itemsIds?.seasonId ?: "",
-                episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.id.toString(),
-                episodeMedia?.mediaGroup?.season?.seasonNumber ?: "",
-                episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.order.toString(),
-                episodeMedia?.mediaGroup?.season?.title ?: "",
-                episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.title.toString(),
-                episodeJson ?: "",
+                itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.downloadUrl.toString(),
+                itemMedia?.mediaGroup?.itemCollection?.title ?: "",
+                itemMedia?.mediaType ?: "",
+                itemMedia?.mediaGroup?.itemsIds?.itemCollectionId ?: "",
+                jsonPlayItemData ?: "",
+                itemMedia?.userId ?: "",
+                itemMedia?.profileId ?: "",
+                itemMedia?.mediaGroup?.itemsIds?.itemGroupId ?: "",
+                itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.id.toString(),
+                itemMedia?.mediaGroup?.itemGroup?.itemGroupNumber ?: "",
+                itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.order.toString(),
+                itemMedia?.mediaGroup?.itemGroup?.title ?: "",
+                itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.title.toString(),
+                itemJson ?: "",
                 false
             )
         }
@@ -923,22 +923,22 @@ class CustomPlayerActivity() : AppCompatActivity() {
         return map[key]
     }*/
 
-    private var movieMedia: StandaloneItemMedia? = null
+    private var standaloneItemMedia: StandaloneItemMedia? = null
     //private var m: StandaloneItemMedia? = null
-    private var episodeMedia: EpisodeMedia? = null
+    private var itemMedia: ItemMedia? = null
     private var mediaType: String = ""
     private var startVideoPosition: Int = 0
     private var currentLanguage: String = "en"
-    private var jsonPlayMovieData: String? = null
-    private var jsonPlayEpisodeData: String? = null
+    private var jsonPlayStandaloneItemData: String? = null
+    private var jsonPlayItemData: String? = null
     private var isReadyPlayer = false
     private fun initToGetDataFromIntentAndTypeMedia() {
         //System.out.println("Bom Gson::: "+json);
         //print("Bom 101:::")
         try{
-        jsonPlayMovieData = intent.getStringExtra("PlayMovieData")
-        jsonPlayEpisodeData = intent.getStringExtra("PlayEpisodeData")
-        if (jsonPlayMovieData != null) {
+        jsonPlayStandaloneItemData = intent.getStringExtra("PlayMovieData")
+        jsonPlayItemData = intent.getStringExtra("PlayEpisodeData")
+        if (jsonPlayStandaloneItemData != null) {
 
             //Log.d("B7b::: String Json", jsonPlayMovieData.toString())
             ////////////////////////////////////////////
@@ -946,7 +946,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
             val jsonString = """{"id": 1, "name": "John","info":{"gpa": "5.567"}}"""
             var person = gson.fromJson(jsonString, Person::class.java)*/
             ///////////////////////////////////////////
-            movieMedia = Gson().fromJson(jsonPlayMovieData, StandaloneItemMedia::class.java)
+            standaloneItemMedia = Gson().fromJson(jsonPlayStandaloneItemData, StandaloneItemMedia::class.java)
             /*m = gson.fromJson(jsonPlayMovieData,StandaloneItemMedia::class.java)
             Log.d("B7b::: movieM title:", "${m?.title}")
             Log.d("B7b::: movieM mt:", "${m?.mediaType}")
@@ -959,30 +959,30 @@ class CustomPlayerActivity() : AppCompatActivity() {
             //movieMedia = StandaloneItemMedia.fromJson(jsonPlayMovieData!!)
             ////////////////////////////////////////////
 
-            mediaType = movieMedia?.mediaType ?: movie
-            currentLanguage = movieMedia?.lang ?: "en"
+            mediaType = standaloneItemMedia?.mediaType ?: standaloneItemType
+            currentLanguage = standaloneItemMedia?.lang ?: "en"
             setPlayerLanguage(currentLanguage, null)
 
-            videoMediaID = arrayOf(movieMedia?.mediaId.toString())
-            videoUris = arrayOf(movieMedia?.url.toString())
-            videoTitle = arrayOf(movieMedia?.title.toString())
+            videoMediaID = arrayOf(standaloneItemMedia?.mediaId.toString())
+            videoUris = arrayOf(standaloneItemMedia?.url.toString())
+            videoTitle = arrayOf(standaloneItemMedia?.title.toString())
             viewBinding.videoTitle.text = videoTitle[0]
             videoSubTitle += ("")
             ////////////////////////
             setGreenColorForDownloadButtonIfIsDownloaded(mediaType)
-        } else if (jsonPlayEpisodeData != null) {
+        } else if (jsonPlayItemData != null) {
             //episodeMedia = EpisodeMedia.fromJson(jsonPlayEpisodeData.toString())
-            episodeMedia = Gson().fromJson(jsonPlayEpisodeData, EpisodeMedia::class.java)
+            itemMedia = Gson().fromJson(jsonPlayItemData, ItemMedia::class.java)
             //Log.d("B7b::: String Json", jsonPlayEpisodeData.toString())
-            mediaType = episodeMedia?.mediaType ?: series
-            currentLanguage = episodeMedia?.lang ?: "en"
+            mediaType = itemMedia?.mediaType ?: itemCollectionType
+            currentLanguage = itemMedia?.lang ?: "en"
             setPlayerLanguage(currentLanguage, null)
             //Log.d("B7b::: mediaType:", "${mediaType}")
 
 
-            viewBinding.videoTitle.text = episodeMedia?.mediaGroup?.tvShow?.title.toString()
+            viewBinding.videoTitle.text = itemMedia?.mediaGroup?.itemCollection?.title.toString()
 
-            for ((index, item) in episodeMedia?.mediaGroup?.episodes?.withIndex()!!) {
+            for ((index, item) in itemMedia?.mediaGroup?.items?.withIndex()!!) {
                 //println("Item $index is $item")
                 videoMediaID += arrayOf(item?.id.toString())
                 videoUris += (item?.mediaUrl.toString())
@@ -990,7 +990,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 //Log.d("Path URL MEDIA:",item.mediaURL.toString())
             }
             val index =
-                episodeMedia?.mediaGroup?.episodes?.indexOfFirst { info -> info?.id == episodeMedia?.info?.id }
+                itemMedia?.mediaGroup?.items?.indexOfFirst { info -> info?.id == itemMedia?.info?.id }
             startVideoPosition = index ?: 0
             if (0 > startVideoPosition) {
                 startVideoPosition = 0
@@ -1001,7 +1001,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 startVideoPosition -= 1
             }*/
             //////
-            viewBinding.videoTitle.text = episodeMedia?.mediaGroup?.tvShow?.title.toString()
+            viewBinding.videoTitle.text = itemMedia?.mediaGroup?.itemCollection?.title.toString()
             viewBinding.videoSubTitle.text = videoSubTitle[startVideoPosition]
             /////
             setGreenColorForDownloadButtonIfIsDownloaded(mediaType)
@@ -1017,21 +1017,21 @@ class CustomPlayerActivity() : AppCompatActivity() {
         ///////
         ////////////////////////////////////////////////////////////////////////////////////////////
         //hide download icon if download url is empty...
-        if (mediaType == movie) {
+        if (mediaType == standaloneItemType) {
             viewBinding.downloadButton.visibility =
-                if (movieMedia?.info?.downloadUrl.toString().trim()
-                        .isEmpty() || movieMedia?.info?.downloadUrl == null ||
-                    movieMedia?.isDownloadEnabled == null ||
-                    movieMedia?.isDownloadEnabled == false
+                if (standaloneItemMedia?.info?.downloadUrl.toString().trim()
+                        .isEmpty() || standaloneItemMedia?.info?.downloadUrl == null ||
+                    standaloneItemMedia?.isDownloadEnabled == null ||
+                    standaloneItemMedia?.isDownloadEnabled == false
                 ) View.GONE else View.VISIBLE;
         } else {
             viewBinding.downloadButton.visibility =
-                if (episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.downloadUrl.toString()
+                if (itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.downloadUrl.toString()
                         .trim()
                         .isEmpty()
-                    || episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.downloadUrl == null ||
-                    episodeMedia?.isDownloadEnabled == null ||
-                    episodeMedia?.isDownloadEnabled == false
+                    || itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.downloadUrl == null ||
+                    itemMedia?.isDownloadEnabled == null ||
+                    itemMedia?.isDownloadEnabled == false
                 ) View.GONE else View.VISIBLE;
         }
         ////////////////////////////////////////////////////////////////////////////////////////////
@@ -1048,15 +1048,15 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     private fun setGreenColorForDownloadButtonIfIsDownloaded(mediaType: String) {
         var downloadInfo = HashMap<String, Any>()
-        if (mediaType == series) {
+        if (mediaType == itemCollectionType) {
             downloadInfo = DatabaseHelper(applicationContext).getDownloadInfoFromDB(
-                episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.id.toString(),
+                itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.id.toString(),
                 mediaType
             )
             //videoUris[startVideoPosition] = downloadInfo["video_path"].toString()
         } else {
             downloadInfo = DatabaseHelper(applicationContext).getDownloadInfoFromDB(
-                movieMedia?.mediaId.toString(),
+                standaloneItemMedia?.mediaId.toString(),
                 mediaType
             )
         }
@@ -1141,27 +1141,27 @@ class CustomPlayerActivity() : AppCompatActivity() {
         if (player != null && (player?.currentPosition ?: 0) > 0 && (player?.duration
                 ?: 0) > 0
         ) {
-            if (mediaType == movie) {
+            if (mediaType == standaloneItemType) {
                 //movie
                 //Log.d("Bom this is time: ", (player?.currentPosition?.div(1000)).toString())
                 WatchTimeReporter().createRequestForAddWatching(
-                    movieMedia?.apiBaseUrl.toString(),
-                    movieMedia?.profileId.toString(),
-                    movie,
-                    movieMedia?.mediaId.toString(),
+                    standaloneItemMedia?.apiBaseUrl.toString(),
+                    standaloneItemMedia?.profileId.toString(),
+                    standaloneItemType,
+                    standaloneItemMedia?.mediaId.toString(),
                     //movieMedia?.info?.watching?.duration.toString(),
                     player?.duration?.div(1000).toString(),
                     (player?.currentPosition?.div(1000)).toString(),
                     DowplayPlugin.accessToken,
                     currentLanguage
                 )
-            } else if (mediaType == series) {
+            } else if (mediaType == itemCollectionType) {
                 //episode
                 WatchTimeReporter().createRequestForAddWatching(
-                    episodeMedia?.apiBaseUrl.toString(),
-                    episodeMedia?.profileId.toString(),
+                    itemMedia?.apiBaseUrl.toString(),
+                    itemMedia?.profileId.toString(),
                     "episode",
-                    episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.id.toString(),
+                    itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.id.toString(),
                     player?.duration?.div(1000).toString(),
                     //episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.watching?.duration.toString(),
                     (player?.currentPosition?.div(1000)).toString(),

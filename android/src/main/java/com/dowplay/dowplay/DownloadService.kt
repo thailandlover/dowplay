@@ -46,14 +46,14 @@ class DownloadService : Service() {
                 val mediaData = intent.getStringExtra("media_data")
                 val userId = intent.getStringExtra("user_id")
                 val profileId = intent.getStringExtra("profile_id")
-                val seasonId = intent.getStringExtra("season_id")
-                val episodeId = intent.getStringExtra("episode_id")
-                val seasonOrder = intent.getStringExtra("season_order")
-                val episodeOrder = intent.getStringExtra("episode_order")
-                val seasonName = intent.getStringExtra("season_name")
-                val episodeName = intent.getStringExtra("episode_name")
+                val itemGroupId = intent.getStringExtra("season_id")
+                val itemId = intent.getStringExtra("episode_id")
+                val itemGroupOrder = intent.getStringExtra("season_order")
+                val itemOrder = intent.getStringExtra("episode_order")
+                val itemGroupName = intent.getStringExtra("season_name")
+                val itemName = intent.getStringExtra("episode_name")
                 //if has null value... need to check!!!
-                val episodeJson = intent.getStringExtra("episode_json")
+                val itemJson = intent.getStringExtra("episode_json")
                 canReturnResultToFlutter =
                     intent.getBooleanExtra("can_return_result_to_flutter", true)
                 val lang = intent.getStringExtra("lang")
@@ -102,23 +102,23 @@ class DownloadService : Service() {
                             )
 
                             if (mediaType == "series") {
-                                DatabaseHelper(this).saveSeasonDataInDB(
+                                DatabaseHelper(this).saveItemGroupDataInDB(
                                     mediaId.toString(),
-                                    seasonId.toString(),
-                                    seasonName.toString(),
-                                    seasonOrder.toString()
+                                    itemGroupId.toString(),
+                                    itemGroupName.toString(),
+                                    itemGroupOrder.toString()
                                 )
-                                DatabaseHelper(this).saveEpisodeDataInDB(
+                                DatabaseHelper(this).saveItemDataInDB(
                                     downloadId,
                                     DownloadManagerStatus.STATUS_RUNNING,
                                     0.0,
                                     fullPath.toString(),
                                     mediaId.toString(),
-                                    seasonId.toString(),
-                                    episodeId.toString(),
-                                    episodeName.toString(),
-                                    episodeOrder.toString(),
-                                    episodeJson.toString()
+                                    itemGroupId.toString(),
+                                    itemId.toString(),
+                                    itemName.toString(),
+                                    itemOrder.toString(),
+                                    itemJson.toString()
                                 )
                             }
                             startNotification(downloadId, mediaName.toString())
@@ -178,7 +178,7 @@ class DownloadService : Service() {
                                 (progress.currentBytes * 100 / progress.totalBytes).toInt()
                             val notification = NotificationCompat.Builder(this, "$downloadId")
                                 .setContentTitle("$mediaName")
-                                .setContentText(if (mediaType == "series") ("$seasonName-$episodeName") else (""))
+                                .setContentText(if (mediaType == "series") ("$itemGroupName-$itemName") else (""))
                                 .setSmallIcon(R.drawable.play_icon)
                                 .setAutoCancel(true)
                                 /* .addAction(
@@ -280,7 +280,7 @@ class DownloadService : Service() {
             val status5: Status =
                 PRDownloader.getStatus(downloadId)
             Log.d("WWW::: ", "$downloadId > $status5")
-            DatabaseHelper(applicationContext).updateSeriesDownloadDataInDB(
+            DatabaseHelper(applicationContext).updateItemCollectionDownloadDataInDB(
                 downloadId,
                 status,
                 (currentProgressPercent / 100),

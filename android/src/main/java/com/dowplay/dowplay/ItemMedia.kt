@@ -6,7 +6,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.Expose
 
 @Keep
-internal data class EpisodeMedia(
+internal data class ItemMedia(
     @SerializedName("api_base_url")
     @Expose
     val apiBaseUrl: String?,
@@ -89,19 +89,19 @@ internal data class EpisodeMedia(
      data class MediaGroup(
         @SerializedName("episodes")
         @Expose
-        val episodes: List<Episode?>?,
+        val items: List<Item?>?,
         @SerializedName("items_ids")
         @Expose
         val itemsIds: ItemsIds?,
         @SerializedName("season")
         @Expose
-        val season: Season?,
+        val itemGroup: ItemGroup?,
         @SerializedName("tv_show")
         @Expose
-        val tvShow: TvShow?
+        val itemCollection: ItemCollection?
     ) {
         @Keep
-         data class Episode(
+         data class Item(
             @SerializedName("created_at")
             @Expose
             val createdAt: String?,
@@ -154,14 +154,14 @@ internal data class EpisodeMedia(
          data class ItemsIds(
             @SerializedName("season_id")
             @Expose
-            val seasonId: String?,
+            val itemGroupId: String?,
             @SerializedName("tv_show_id")
             @Expose
-            val tvShowId: String?
+            val itemCollectionId: String?
         )
 
         @Keep
-         data class Season(
+         data class ItemGroup(
             @SerializedName("cover_photo")
             @Expose
             val coverPhoto: String?,
@@ -173,10 +173,10 @@ internal data class EpisodeMedia(
             val posterPhoto: String?,
             @SerializedName("season_id")
             @Expose
-            val seasonId: Int?,
+            val itemGroupId: Int?,
             @SerializedName("season_number")
             @Expose
-            val seasonNumber: String?,
+            val itemGroupNumber: String?,
             @SerializedName("title")
             @Expose
             val title: String?,
@@ -186,7 +186,7 @@ internal data class EpisodeMedia(
         )
 
         @Keep
-         data class TvShow(
+         data class ItemCollection(
             @SerializedName("actors")
             @Expose
             val actors: List<Actor?>?,
@@ -222,13 +222,13 @@ internal data class EpisodeMedia(
             val lastWatching: LastWatching?,
             @SerializedName("last_watching_season_id")
             @Expose
-            val lastWatchingSeasonId: Int?,
+            val lastWatchingItemGroupId: Int?,
             @SerializedName("poster_photo")
             @Expose
             val posterPhoto: String?,
             @SerializedName("seasons")
             @Expose
-            val seasons: List<Season?>?,
+            val itemGroups: List<ItemGroup?>?,
             @SerializedName("start_year")
             @Expose
             val startYear: String?,
@@ -290,7 +290,7 @@ internal data class EpisodeMedia(
                 val lastMediaId: Int?,
                 @SerializedName("next_episode")
                 @Expose
-                val nextEpisode: NextEpisode?,
+                val nextItem: NextItem?,
                 @SerializedName("next_type")
                 @Expose
                 val nextType: String?,
@@ -308,7 +308,7 @@ internal data class EpisodeMedia(
                 val the720_URL: String?
             ) {
                 @Keep
-                 data class NextEpisode(
+                 data class NextItem(
                     @SerializedName("created_at")
                     @Expose
                     val createdAt: String?,
@@ -359,7 +359,7 @@ internal data class EpisodeMedia(
             }
 
             @Keep
-            internal data class Season(
+            internal data class ItemGroup(
                 @SerializedName("cover_photo")
                 @Expose
                 val coverPhoto: String?,
@@ -371,10 +371,10 @@ internal data class EpisodeMedia(
                 val posterPhoto: String?,
                 @SerializedName("season_id")
                 @Expose
-                val seasonId: Int?,
+                val itemGroupId: Int?,
                 @SerializedName("season_number")
                 @Expose
-                val seasonNumber: String?,
+                val itemGroupNumber: String?,
                 @SerializedName("title")
                 @Expose
                 val title: String?,

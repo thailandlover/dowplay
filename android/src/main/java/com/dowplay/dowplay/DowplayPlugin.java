@@ -81,8 +81,8 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
     }
 /////////////////////////////////
 
-    private static final int REQUEST_FOR_PLAY_MOVIE = 1998;
-    private static final int REQUEST_FOR_PLAY_EPISODE = 1999;
+    private static final int REQUEST_FOR_PLAY_STANDALONE_ITEM = 1998;
+    private static final int REQUEST_FOR_PLAY_ITEM = 1999;
     static Result myResultCallback = null;
 /*
     @Override
@@ -179,10 +179,10 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             HashMap<String, Object> object = gson.fromJson(json, HashMap.class);
-            String tvshowId = (String) object.get("tvshow_id");
+            String itemCollectionId = (String) object.get("tvshow_id");
 
             //Log.d(TAG, "onMethodCall: > " + tvshowId);
-            result.success(new DownloadCoordinator(context, activity, lang).getAllSeasons(tvshowId));
+            result.success(new DownloadCoordinator(context, activity, lang).getAllItemGroups(itemCollectionId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("season_episodes_downloads_list")) {
             Log.d(TAG, "onMethodCall: season_episodes_downloads_list");
@@ -193,10 +193,10 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             HashMap<String, Object> object = gson.fromJson(json, HashMap.class);
-            String seasonId = (String) object.get("season_id");
-            String tvshowId = (String) object.get("tvshow_id");
+            String itemGroupId = (String) object.get("season_id");
+            String itemCollectionId = (String) object.get("tvshow_id");
             //Log.d(TAG, "onMethodCall: " + seasonId + " > " + tvshowId);
-            result.success(new DownloadCoordinator(context, activity, lang).getAllEpisodes(seasonId, tvshowId));
+            result.success(new DownloadCoordinator(context, activity, lang).getAllItems(itemGroupId, itemCollectionId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("start_download_movie")) {
             Log.d(TAG, "onMethodCall: start_download_movie");
@@ -204,11 +204,11 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             //StandaloneItemMedia movieMedia = StandaloneItemMedia.Companion.fromJson(json);
-            StandaloneItemMedia movieMedia = gson.fromJson(json, StandaloneItemMedia.class);
+            StandaloneItemMedia standaloneItemMedia = gson.fromJson(json, StandaloneItemMedia.class);
             //System.out.println("B7b Gson::: " + movieMedia);
             myResultCallback = result;
-            new DownloadCoordinator(context, activity, lang).startDownload(movieMedia.getInfo().getDownloadUrl(), movieMedia.getTitle(), movieMedia.getMediaType(),
-                    movieMedia.getMediaId(), json, movieMedia.getUserId(), movieMedia.getProfileId(), "", "", "", "", "", "", "",true);
+            new DownloadCoordinator(context, activity, lang).startDownload(standaloneItemMedia.getInfo().getDownloadUrl(), standaloneItemMedia.getTitle(), standaloneItemMedia.getMediaType(),
+                    standaloneItemMedia.getMediaId(), json, standaloneItemMedia.getUserId(), standaloneItemMedia.getProfileId(), "", "", "", "", "", "", "",true);
 
             //result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -218,22 +218,22 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             //EpisodeMedia episodeMedia = EpisodeMedia.Companion.fromJson(json);
-            EpisodeMedia episodeMedia = gson.fromJson(json, EpisodeMedia.class);
+            ItemMedia itemMedia = gson.fromJson(json, ItemMedia.class);
             //System.out.println("B7b Gson::: " + episodeMedia);
             //////////////////////
             //JsonElement jsonObjectEpisodeInfo = gson.toJsonTree(episodeMedia.getInfo());
             //JsonObject episodeJson = jsonObjectEpisodeInfo.getAsJsonObject();
             //String episodeJsonStringOld = gson.toJson(episodeJson);
-            String episodeJsonString = gson.toJson(episodeMedia.getInfo());
+            String itemJsonString = gson.toJson(itemMedia.getInfo());
             //Log.d("episodeJsonStringOld",episodeJsonStringOld);
             //Log.d("episodeJsonString",episodeJsonString);
             /////////////////////
             //Log.d("infoEEEE::: ",episodeMedia.getInfo().getDuration());
             myResultCallback = result;
-            new DownloadCoordinator(context, activity, lang).startDownload(episodeMedia.getInfo().getDownloadUrl(), episodeMedia.getMediaGroup().getTvShow().getTitle(), episodeMedia.getMediaType(),
-                    episodeMedia.getMediaGroup().getItemsIds().getTvShowId(), json, episodeMedia.getUserId(), episodeMedia.getProfileId(),
-                    episodeMedia.getMediaGroup().getItemsIds().getSeasonId(), episodeMedia.getInfo().getId().toString(), episodeMedia.getMediaGroup().getSeason().getSeasonNumber(),
-                    episodeMedia.getInfo().getOrder(), episodeMedia.getMediaGroup().getSeason().getTitle(), episodeMedia.getInfo().getTitle(), episodeJsonString,true);
+            new DownloadCoordinator(context, activity, lang).startDownload(itemMedia.getInfo().getDownloadUrl(), itemMedia.getMediaGroup().getItemCollection().getTitle(), itemMedia.getMediaType(),
+                    itemMedia.getMediaGroup().getItemsIds().getItemCollectionId(), json, itemMedia.getUserId(), itemMedia.getProfileId(),
+                    itemMedia.getMediaGroup().getItemsIds().getItemGroupId(), itemMedia.getInfo().getId().toString(), itemMedia.getMediaGroup().getItemGroup().getItemGroupNumber(),
+                    itemMedia.getInfo().getOrder(), itemMedia.getMediaGroup().getItemGroup().getTitle(), itemMedia.getInfo().getTitle(), itemJsonString,true);
             //result.success(new DownloadCoordinator(context, activity, lang).getAllDownloadMedia(userId, profileId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else if (call.method.equals("pause_download")) {
@@ -293,9 +293,9 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             String json = gson.toJson(call.arguments);
             HashMap<String, Object> object = gson.fromJson(json, HashMap.class);
             String mediaId = (String) object.get("media_id");//episod
-            String tvshowId = (String) object.get("tvshow_id");
-            String seasonId = (String) object.get("season_id");
-            result.success(new DownloadCoordinator(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "series", seasonId, tvshowId));
+            String itemCollectionId = (String) object.get("tvshow_id");
+            String itemGroupId = (String) object.get("season_id");
+            result.success(new DownloadCoordinator(context, activity, lang).getDownloadMediaInfo(userId, profileId, mediaId, "series", itemGroupId, itemCollectionId));
 //////////////////////////////////////////////////////////////////////////////////////////////////
         } else {
             result.notImplemented();
