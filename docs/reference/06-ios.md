@@ -11,7 +11,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 | `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `Season` (:195), `MediaSortKey` (:200), `OrderType` (:206), `extension [DownloadedMedia]` (:211) | Download record and list entry. |
 | `Data Models/MediaGroup.swift` | `public struct MediaGroup: Codable` (:11) | Show/season/episode identity; stored in UserDefaults. |
 | `Data Models/HostAppSettings.swift` | `public struct HostAppSettings` (:11) | User, language, API base URL and version. |
-| `Data Models/KeeUser.swift` | `public struct KeeUser` (:11) | userID, profileID, token. |
+| `Data Models/UserSession.swift` (was `KeeUser.swift`, batch 1.7) | `public struct UserSession` (:11); deprecated `typealias KeeUser` (:21) | userID, profileID, token. |
 | `Data Models/Media.swift` | `public struct Media` (:10) | One playable item. |
 | `Managers/DownloadManager.swift` | `public class DownloadManager: NSObject` (:13), delegate extension (:755), `extension URLSessionTask` (:901) | Background session, tasks, queue (max 3), retry, stall watchdog, list building. |
 | `Managers/FilesManager.swift` | `public class FilesManager` (:11), `struct Info: Codable` (:597) | Every path on disk, state files with `.bak`/`.corrupt`. |
@@ -33,7 +33,7 @@ DowplayPlugin ──► MediaManager.openMediaPlayer ──► VideoPlayerViewCo
       └──► DownloadManager.shared ──► FilesManager.shared
                      ▲                      ▲
                      └── DownloadedMedia ───┘   (record calls back into both)
-HostAppSettings + KeeUser travel with every call that needs the user.
+HostAppSettings + UserSession travel with every call that needs the user.
 ```
 
 ## Download pipeline

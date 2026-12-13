@@ -16,14 +16,25 @@ change  →  run the same checks as the baseline  →  compare with docs/referen
 
 ## Upgrade over production
 
-The proof that users keep their downloads. Run at the end of every phase, and after any
-change that touches storage, the database or a library.
+The proof that users keep their downloads. Run after every batch (owner's decision,
+2026-12-13), and at the end of every phase.
+
+Saved starting point, made once from the production code (`941eccc`, what branch `v-0.0.7`
+points to) and kept outside git:
+
+- Android: an emulator snapshot of the production build with a movie and an episode downloaded.
+- iOS: the production `Runner.app` and a copy of its data container with the same downloads.
+
+The example app around the plugin is today's (its Gradle files, `local_config.dart`); only the
+plugin code is the production one. If the saved state is lost, rebuild it the same way.
 
 ```
-1. Install the production build (branch v-0.0.7) on the device; download a movie and an episode
+1. Restore the saved starting point (production build + its downloads)
 2. Install the new build over it, without uninstalling
 3. Check: same downloads list, files still there, offline playback still works
 ```
+
+Status: not set up yet. It needs the `941eccc` source in a folder outside the repo.
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -65,7 +76,8 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | 1.3 | iOS `DonwloadManagerError` → `DownloadManagerError` (public enum; old name kept as a deprecated `typealias`) | 4 in 2 files | iOS tests; Android offline build; iOS: the list buttons and `get_download_*` (they call the throwing functions): same as the baseline; iOS tests 35/35 | done |
 | 1.4 | iOS file `MeidaManager.swift` → `MediaManager.swift` (the class was already `MediaManager`) | 1 file | Proved the iOS file rule in [08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14): build fails until `flutter clean`, then Flutter runs `pod install` itself and builds; Android offline build; iOS tests 35/35; iOS: episode player opens and returns its result as in the baseline | done |
 | 1.5 | Android `DownloadManagerSTATUS` → `DownloadManagerStatus` (matches its file; constant values unchanged) | 23 in 4 files | Android offline build, installed over (downloads kept); app data cleared, then start → pause (status 1, held) → resume → status 3, `get_download_movie` Strings, as in the baseline; downloaded movie plays offline (uses `STATUS_SUCCESSFUL`); iOS tests 35/35 | done |
-| 1.6 | Android `DownloaderDowPlay` → `DownloadCoordinator` (class and file) | 18 in 3 files (2 are comments) | Player download button run on the old and the new code from cleared app data, same steps: toast `جاري التحميل...` and blue button, permission dialogs, download completes, second tap `تم تحميل الفيديو`, same play result, for the movie and an episode. The output of the 3 lists and both `get_download_*` is byte-identical between old and new once the random file names are masked, and the DB rows and file sizes match. Channel buttons rows 5–7 and 9–14 of the Android baseline: same. Old name absent from the APK. iOS tests 35/35. Install over a build that already has downloads is left to the phase-end upgrade check | done |
+| 1.6 | Android `DownloaderDowPlay` → `DownloadCoordinator` (class and file) | 18 in 3 files (2 are comments) | Player download button run on the old and the new code from cleared app data, same steps: toast `جاري التحميل...` and blue button, permission dialogs, download completes, second tap `تم تحميل الفيديو`, same play result, for the movie and an episode. The output of the 3 lists and both `get_download_*` is byte-identical between old and new once the random file names are masked, and the DB rows and file sizes match. Channel buttons rows 5–7 and 9–14 of the Android baseline: same. Old name absent from the APK. iOS tests 35/35. Install over a build that already has downloads is left to the upgrade check | done |
+| 1.7 | iOS `KeeUser` → `UserSession` (public struct and its file; old name kept as a deprecated `typealias`). The `HostAppSettings.KeeUser` property and init label are batch 1.8 | 8 in 5 files (2 are tests) | `flutter clean`, then the build ran `pod install` itself (Pods project points to `UserSession.swift`); iOS tests 35/35; iOS: movie downloaded to `DownloadCache/movies/<userId>_<profileId>/<movieId>.mp4` with `dmList`, the layout in the baseline; `get_download_movie` `status 3`; the downloaded movie plays and closing returns the baseline shape. Android does not use the name | done |
 
 ## Release notes for 0.1.0
 
