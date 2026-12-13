@@ -75,7 +75,7 @@ Rules:
 | `MediaGroup` property names `showId`, `seasonId`, `episodeId`, `seasonName`, `showName` | Codable on disk + result keys | BOUNDARY |
 | File names `*.keetmp`, `*.keeresume`, `*.keeinfo`, `dmList.keeImportant`, `serise.keeinfo`, `seasons.keeinfo` | disk | BOUNDARY |
 | `"Season \(n)"` string | becomes the stored `seasonName` (`ios/Classes/DowplayPlugin.swift:97`, `ios/Classes/DowplayPlugin.swift:307`) | BOUNDARY |
-| Header comments `KeeCustomPlayer`, `UnitOneFramework` | comments | INTERNAL |
+| Header comments (were `KeeCustomPlayer`, `UnitOneFramework`; now `dowplay`, batch 1.11) | line 3 of 14 Swift files | INTERNAL |
 | xib `customModule="KeeCustomPlayer"` | 3 xibs | see [10-open-questions.md](10-open-questions.md) |
 
 ## iOS file names (tested 2026-12-12, batch 1.4)
