@@ -8,14 +8,14 @@
 import Foundation
 
 enum MediaRetrivalType : String, Codable{
-    case SeriseInfo = "SeriseInfo"
-    case SeasonInfo = "SeasonInfo"
-    case EpisodeInfo = "EpisodeInfo"
-    case MovieInfo = "MovieInfo"
+    case ItemCollectionInfo = "SeriseInfo"
+    case ItemGroupInfo = "SeasonInfo"
+    case ItemInfo = "EpisodeInfo"
+    case StandaloneItemInfo = "MovieInfo"
 }
 
 public struct DownloadedMedia : Codable{
-    var mediaRetrivalType : MediaRetrivalType = .MovieInfo
+    var mediaRetrivalType : MediaRetrivalType = .StandaloneItemInfo
     var signature : String = ""
     var mediaId : String
     var mediaURL : URL?
@@ -31,8 +31,8 @@ public struct DownloadedMedia : Codable{
         
         return FilesManager.shared.cache.appendingPathComponent(mediaType.version_3_value, isDirectory: true).appendingPathComponent(signature, isDirectory: true).appendingPathComponent("\(mediaId).mp4")
     }
-    var episodeInfoPathURL : URL?{
-        if self.mediaType == .series && self.mediaRetrivalType == .EpisodeInfo {
+    var itemInfoPathURL : URL?{
+        if self.mediaType == .series && self.mediaRetrivalType == .ItemInfo {
             if let g = group {
                 return FilesManager.shared.cache.appendingPathComponent(mediaType.version_3_value, isDirectory: true)
                     .appendingPathComponent(signature, isDirectory: true)
@@ -63,7 +63,7 @@ public struct DownloadedMedia : Codable{
         }
     }
     
-    var seasons : [Season] = []
+    var itemGroups : [Season] = []
     
     //Use only if the media is not downloaded yet (in progress)
     var status : URLSessionTask.State = .completed
@@ -110,7 +110,7 @@ public struct DownloadedMedia : Codable{
         self.group = group
         self.mediaRetrivalType = type
         
-        if mediaRetrivalType != .MovieInfo {
+        if mediaRetrivalType != .StandaloneItemInfo {
             self.mediaType = .series
         }else{
             self.mediaType = .movie
@@ -157,17 +157,17 @@ public struct DownloadedMedia : Codable{
         if mediaType == .movie{
             try FilesManager.shared.forUser(signature).deleteMovieBy(id: mediaId)
         }else{
-            FilesManager.shared.forUser(signature).deleteEpisode(self)
+            FilesManager.shared.forUser(signature).deleteItem(self)
         }
         
     }
     
-    static func getMovieByID(id : String, signature: String)throws->DownloadedMedia?{
+    static func getStandaloneItemByID(id : String, signature: String)throws->DownloadedMedia?{
         var media = try FilesManager.shared.forUser(signature).getDownloadeMovieById(id)
         return media?.setUser(signature: signature)
     }
     
-    static func getEpisodeByID(id : String, season: String, series: String, signature: String)->DownloadedMedia?{
+    static func getItemByID(id : String, season: String, series: String, signature: String)->DownloadedMedia?{
         var media = FilesManager.shared.forUser(signature).getDownloadedEpisode(id: id, season: season, series: series)
         return media?.setUser(signature: signature)
     }
@@ -216,7 +216,7 @@ extension [DownloadedMedia] {
             case .name:
                 return  type == .asce ? i1.name > i2.name : i1.name < i2.name
             case .seasonNumber:
-                if i1.mediaRetrivalType == .SeasonInfo {
+                if i1.mediaRetrivalType == .ItemGroupInfo {
                     if let a = i1.group?.seasonName, let b = i2.group?.seasonName{
                         return  type == .asce ? a > b : a < b
                     }

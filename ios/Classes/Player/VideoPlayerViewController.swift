@@ -245,11 +245,11 @@ public class VideoPlayerViewController: UIViewController {
         if let id = media?.remoteId, let type = media?.type{
             var isDownloaded = false
             if type == .movie {
-                isDownloaded = try DownloadedMedia.getMovieByID(id: id,signature: settings.userSignature) != nil
+                isDownloaded = try DownloadedMedia.getStandaloneItemByID(id: id,signature: settings.userSignature) != nil
                 localPath = try? FilesManager.shared.getFileForMovie(mediaID: id)
             }else{
                 if let g = self.media?.mediaGroup {
-                    isDownloaded = (DownloadedMedia.getEpisodeByID(id: g.episodeId, season: g.seasonId, series: g.showId, signature: settings.userSignature) != nil)
+                    isDownloaded = (DownloadedMedia.getItemByID(id: g.episodeId, season: g.seasonId, series: g.showId, signature: settings.userSignature) != nil)
                     localPath = try? FilesManager.shared.getFileForEpisode(id: g.episodeId, season: g.seasonId, series: g.showId)
                 }
             }
@@ -667,7 +667,7 @@ public class VideoPlayerViewController: UIViewController {
     }
     
     
-    private func showMoveToNextEpisode(){
+    private func showMoveToNextItem(){
         moveToNextCounter = 10
         continueWatchingAction.setTitle("Next (\(moveToNextCounter))", for: .normal)
         continueWatchingAction.tag = 1
@@ -678,7 +678,7 @@ public class VideoPlayerViewController: UIViewController {
         moveToNextTime = Timer.scheduledTimer(withTimeInterval: 1, repeats: true, block: { t in
             if (self.moveToNextCounter == 0){
                 t.invalidate()
-                self.hideMoveToNextEpisode()
+                self.hideMoveToNextItem()
             }else{
                 self.moveToNextCounter -= 1
                 self.continueWatchingAction.setTitle("Next (\(self.moveToNextCounter))", for: .normal)
@@ -686,7 +686,7 @@ public class VideoPlayerViewController: UIViewController {
         })
     }
     
-    private func hideMoveToNextEpisode(){
+    private func hideMoveToNextItem(){
         animator.animateTo(forView: continueWatchingAlert, leadingConstant: -(continueWatchingAlert.frame.width + 100)) {
             self.continueWatchingAlert.isHidden = true
         }
@@ -950,7 +950,7 @@ public class VideoPlayerViewController: UIViewController {
         }
         
         if remainningTime < 7 && moveToNextTime == nil && hasNext{
-            self.showMoveToNextEpisode()
+            self.showMoveToNextItem()
         }
         
         

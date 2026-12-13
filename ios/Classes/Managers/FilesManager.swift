@@ -92,18 +92,18 @@ public class FilesManager {
     /// This function is called by the DownloadedMedia Object
     func registerDownloadedMedia(_ downloadedMedia: DownloadedMedia) throws{
         if downloadedMedia.mediaType == .movie {
-            self.saveMovieInfo(downloadedMedia)
+            self.saveStandaloneItemInfo(downloadedMedia)
         }else{
             if let group = downloadedMedia.group {
                 var serise = Info(name: group.showName,
                                         id: group.showId)
                 serise.info = group.info
-                self.addSeries(serise)
-                self.checkFolders(forSerise: serise, andSeasonID: group.seasonId)
+                self.addItemCollection(serise)
+                self.checkFolders(forItemCollection: serise, andItemGroupID: group.seasonId)
                 var season = Info(name: group.seasonName, id: group.seasonId)
                 season.info = group.info
-                self.saveSeasonInfo(season, forSerise: serise.id)
-                self.moveEpisodeFile(downloadedMedia)
+                self.saveItemGroupInfo(season, forItemCollection: serise.id)
+                self.moveItemFile(downloadedMedia)
             }
         }
     }
@@ -127,15 +127,15 @@ public class FilesManager {
     
     public func deleteEpisodeById(_ id: String, season: String, series: String){
         if let ep = getDownloadedEpisode(id: id, season: season, series: series) {
-            deleteEpisode(ep)
-            let numberOfEpisodesLeft = getEpisodes(seasonID: season, atSeriseId: series).count
-            if numberOfEpisodesLeft == 0 {
+            deleteItem(ep)
+            let numberOfItemsLeft = getEpisodes(seasonID: season, atSeriseId: series).count
+            if numberOfItemsLeft == 0 {
                 deleteSeason(season, tvShowId: series)
             }
         }
     }
     
-    func deleteEpisode(_ e: DownloadedMedia) {
+    func deleteItem(_ e: DownloadedMedia) {
         // remove the episode file, and info file
         var ee = e
         ee.setUser(signature: userSignature)
@@ -143,16 +143,16 @@ public class FilesManager {
             try? fm.removeItem(at: temporaryFile)
         }
         try? fm.removeItem(at: ee.path)
-        if let info = ee.episodeInfoPathURL{
+        if let info = ee.itemInfoPathURL{
             try? fm.removeItem(at: info)
         }
     }
     
     public func deleteSeason(_ seasonId : String, tvShowId: String){
         
-        if var list = try?  getSeasonsListFile(forSerise: tvShowId) {
+        if var list = try?  getItemGroupsListFile(forItemCollection: tvShowId) {
             list.removeAll(where: {$0.id == seasonId})
-            saveSeasonsListFile(list, atSerise: tvShowId)
+            saveItemGroupsListFile(list, atItemCollection: tvShowId)
             
             
             let folder = cache
@@ -164,17 +164,17 @@ public class FilesManager {
             try? fm.removeItem(at: folder)
         }
         
-        let numberOfSeasonsLeft = getSeasons(forSeriseID: tvShowId).count
-        if numberOfSeasonsLeft == 0 {
+        let numberOfItemGroupsLeft = getSeasons(forSeriseID: tvShowId).count
+        if numberOfItemGroupsLeft == 0 {
             deleteTvShow(tvShowId)
         }
     }
     
     public func deleteTvShow(_ id: String){
         
-        if var list = try? getSeriseListFile() {
+        if var list = try? getItemCollectionsListFile() {
             list.removeAll(where: {$0.id == id})
-            saveSeriseListFile(list)
+            saveItemCollectionsListFile(list)
             
             let folder = cache
                 .appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true)
@@ -194,24 +194,24 @@ public class FilesManager {
     }
                 
     public func getFileForMovie(mediaID: String)throws->URL?{
-        return try DownloadedMedia.getMovieByID(id: mediaID, signature: userSignature)?.path
+        return try DownloadedMedia.getStandaloneItemByID(id: mediaID, signature: userSignature)?.path
     }
     
     public func getFileForEpisode(id: String, season: String, series: String)throws->URL?{
-        return  DownloadedMedia.getEpisodeByID(id: id, season: season, series: series, signature: userSignature)?.path
+        return  DownloadedMedia.getItemByID(id: id, season: season, series: series, signature: userSignature)?.path
     }
     
     public func getAllDownloadedMedia()->[DownloadedMedia]{
         do{
-            let movies : [DownloadedMedia] = try Array(self.getDMList().values)
+            let standaloneItems : [DownloadedMedia] = try Array(self.getDMList().values)
             var result : [DownloadedMedia] = []
-            result.append(contentsOf: movies)
+            result.append(contentsOf: standaloneItems)
             
-            let allSerise = (try? self.getSeriseListFile()) ?? []
-            for s in allSerise {
+            let allItemCollections = (try? self.getItemCollectionsListFile()) ?? []
+            for s in allItemCollections {
                 var group = MediaGroup(showId: s.id, seasonId: "", episodeId: "", seasonName: s.name, showName: "")
                 group.setData(newData: s.data)
-                let dm = DownloadedMedia(mediaId: s.id, name: s.name, group: group, type: .SeriseInfo)
+                let dm = DownloadedMedia(mediaId: s.id, name: s.name, group: group, type: .ItemCollectionInfo)
                 result.append(dm)
             }
 
@@ -382,7 +382,7 @@ public class FilesManager {
 
 //MARK: - Movie Save/Load Functions
 extension FilesManager {
-    private func saveMovieInfo(_ media : DownloadedMedia){
+    private func saveStandaloneItemInfo(_ media : DownloadedMedia){
         guard let temporaryFile = media.tempPath else {
             print("the finished movie has no file to store")
             return
@@ -405,9 +405,9 @@ extension FilesManager {
 //MARK: - Serise Save/Load Functions
 extension FilesManager {
     // GET Serise Info
-    func getSeriseInfo(usingID id: String)->Info? {
+    func getItemCollectionInfo(usingID id: String)->Info? {
         do{
-            let list = try getSeriseListFile().filter({$0.id == id})
+            let list = try getItemCollectionsListFile().filter({$0.id == id})
             if list.count > 0 {
                 return list.first
             }
@@ -420,9 +420,9 @@ extension FilesManager {
     // GET Seasons for Serise
     public func getSeasons(forSeriseID id: String)->[DownloadedMedia] {
         do{
-            if let info = getSeriseInfo(usingID: id){
+            if let info = getItemCollectionInfo(usingID: id){
                 
-                let list = try getSeasonsListFile(forSerise: id)
+                let list = try getItemGroupsListFile(forItemCollection: id)
                 return list.map({ season in
                     var group = MediaGroup(showId: info.id,
                                            seasonId: season.id,
@@ -430,7 +430,7 @@ extension FilesManager {
                                            seasonName: season.name,
                                            showName: info.name)
                     group.setData(newData: info.data)
-                    return DownloadedMedia(mediaId: season.id, name: season.name, group: group, type: MediaRetrivalType.SeasonInfo)})
+                    return DownloadedMedia(mediaId: season.id, name: season.name, group: group, type: MediaRetrivalType.ItemGroupInfo)})
             }
             
             return []
@@ -465,34 +465,34 @@ extension FilesManager {
     
     //MARK: - Saving an episode
     //STEP ONE <Add the series info to series.keeinfo file>
-    private func addSeries(_ info : Info){
-        var list = (try? getSeriseListFile()) ?? []
+    private func addItemCollection(_ info : Info){
+        var list = (try? getItemCollectionsListFile()) ?? []
         
         if let _ = list.first(where: {$0.id == info.id}){
                 print("searise exists")
         }else{
             
             list.append(info)
-            saveSeriseListFile(list)
+            saveItemCollectionsListFile(list)
         }
     }
     
     //STEP TWO <Create the required folders>
-    private func checkFolders(forSerise: Info, andSeasonID: String){
+    private func checkFolders(forItemCollection: Info, andItemGroupID: String){
         do{
 //        if let g = downloadedMedia.group {
-            let tvShowFolder = String(format: "%@/%@/%@",MediaManager.MediaType.series.version_3_value,userSignature, forSerise.id)
-            if !checkFolderExistance(dir: tvShowFolder) {
+            let itemCollectionFolder = String(format: "%@/%@/%@",MediaManager.MediaType.series.version_3_value,userSignature, forItemCollection.id)
+            if !checkFolderExistance(dir: itemCollectionFolder) {
                 try fm.createDirectory(at: documentsDirectory.appendingPathComponent("DownloadCache")
-                    .appendingPathComponent(tvShowFolder, isDirectory: true),
+                    .appendingPathComponent(itemCollectionFolder, isDirectory: true),
                                            withIntermediateDirectories: true)
             }
             
-            let seasonFolder = String(format: "%@/%@",tvShowFolder, andSeasonID)
+            let itemGroupFolder = String(format: "%@/%@",itemCollectionFolder, andItemGroupID)
             
-            if !checkFolderExistance(dir: seasonFolder) {
+            if !checkFolderExistance(dir: itemGroupFolder) {
                 try fm.createDirectory(at: documentsDirectory.appendingPathComponent("DownloadCache")
-                    .appendingPathComponent(seasonFolder, isDirectory: true),
+                    .appendingPathComponent(itemGroupFolder, isDirectory: true),
                                            withIntermediateDirectories: true)
             }
             
@@ -503,19 +503,19 @@ extension FilesManager {
     }
     
     //STEP THREE <Save the season info in the {seriseID}/seasons.keeinfo file>
-    private func saveSeasonInfo(_ season: Info, forSerise s: String){
-        var list = (try? getSeasonsListFile(forSerise: s)) ?? []
+    private func saveItemGroupInfo(_ season: Info, forItemCollection s: String){
+        var list = (try? getItemGroupsListFile(forItemCollection: s)) ?? []
         if let _ = list.first(where: {$0.id == season.id}){
                 print("season exists")
         }else{
             list.append(season)
-            saveSeasonsListFile(list, atSerise: s)
+            saveItemGroupsListFile(list, atItemCollection: s)
         }
         
     }
     
     //STEP FOUR <Move the downloaded file to the {seriseID}/{seasonID}/{episodeID}.mp4 file>
-    private func moveEpisodeFile(_ media: DownloadedMedia){
+    private func moveItemFile(_ media: DownloadedMedia){
         guard let g = media.group else {return}
         guard let temporaryFile = media.tempPath else {
             print("the finished episode has no file to store")
@@ -527,7 +527,7 @@ extension FilesManager {
             try self.moveDownloadedFile(atPath: temporaryFile,
                                         toCacheUsingName: downloadPath,
                                         Extension: "mp4")
-            self.saveEpisodeInfo(media)
+            self.saveItemInfo(media)
         }catch{
             print(error)
         }
@@ -536,7 +536,7 @@ extension FilesManager {
     }
     
     //STEP FIVE <Save the episode info in {seriseID}/{seasonID}/{episodeID}.keeinfo file>
-    private func saveEpisodeInfo(_ media: DownloadedMedia){
+    private func saveItemInfo(_ media: DownloadedMedia){
         guard let g = media.group else {return}
         let downloadPath = cache.appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true)
             .appendingPathComponent(userSignature)
@@ -569,23 +569,23 @@ extension FilesManager {
     }
     
     //MARK: - Serise
-    private func getSeriseListFile()throws->[Info]{
+    private func getItemCollectionsListFile()throws->[Info]{
         let dmListFile = cache.appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true).appendingPathComponent(userSignature).appendingPathComponent("serise.keeinfo")
         return decodeStateFile([Info].self, at: dmListFile) ?? []
     }
-    private func saveSeriseListFile(_ list: [Info]){
+    private func saveItemCollectionsListFile(_ list: [Info]){
         if let data = try? JSONEncoder().encode(list){
             let dmListFile = cache.appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true).appendingPathComponent(userSignature).appendingPathComponent("serise.keeinfo")
             writeStateFile(data, to: dmListFile, keepingBackup: true)
         }
     }
     
-    private func getSeasonsListFile(forSerise s: String)throws->[Info]{
+    private func getItemGroupsListFile(forItemCollection s: String)throws->[Info]{
         let dmListFile = cache.appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true).appendingPathComponent(userSignature).appendingPathComponent(s).appendingPathComponent("seasons.keeinfo")
         return decodeStateFile([Info].self, at: dmListFile) ?? []
     }
     
-    private func saveSeasonsListFile(_ list: [Info], atSerise s: String){
+    private func saveItemGroupsListFile(_ list: [Info], atItemCollection s: String){
         if let data = try? JSONEncoder().encode(list){
             let dmListFile = cache.appendingPathComponent(MediaManager.MediaType.series.version_3_value, isDirectory: true).appendingPathComponent(userSignature).appendingPathComponent(s).appendingPathComponent("seasons.keeinfo")
             writeStateFile(data, to: dmListFile, keepingBackup: true)

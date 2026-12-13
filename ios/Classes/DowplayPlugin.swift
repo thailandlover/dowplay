@@ -30,23 +30,23 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         switch(call.method){
         case "play_episode":
-            self.playEpisode(call: call, result: result)
+            self.playItem(call: call, result: result)
             break;		
         case "play_movie":
-            self.playMovie(call: call, result: result)
+            self.playStandaloneItem(call: call, result: result)
             break;
         case "config_downloader":
             configDownloader(call: call, result: result);
         case "get_download_movie":
-            getDownloadMovie(call: call, result: result)
+            getDownloadStandaloneItem(call: call, result: result)
         case "get_download_episode":
-            getDownloadEpisode(call: call, result: result)
+            getDownloadItem(call: call, result: result)
         case "get_downloads_list":
             getDownloadsList(call: call, result: result)
         case "start_download_movie":
-            startDownloadMovie(call: call, result: result)
+            startDownloadStandaloneItem(call: call, result: result)
         case "start_download_episode":
-            startDownloadEpisode(call: call, result: result)
+            startDownloadItem(call: call, result: result)
         case "pause_download":
             pauseDownload(call: call, result: result)
         case "resume_download":
@@ -54,16 +54,16 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         case "cancel_download":
             cancelDownload(call: call, result: result)
         case "tvshow_seasons_downloads_list":
-            tvShowSeasonsDownloadList(call:call,result:result)
+            itemCollectionItemGroupsDownloadList(call:call,result:result)
         case "season_episodes_downloads_list":
-            seasonEpisodesDownloadList(call:call,result:result)
+            itemGroupItemsDownloadList(call:call,result:result)
         default:
             print("method wasn't found : ",call.method);
             result(false)
         }
     }
     
-    func playEpisode(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func playItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -82,30 +82,30 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
                 let hostAppSettings = HostAppSettings(userSession:userSession, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
                 let mediaType : MediaManager.MediaType = media_type == "movie" ? .movie : .series
                 let itemsIds: [String:Any] = media_group["items_ids"] as! [String : Any]
-                let episodes: [[String:Any]] = media_group["episodes"] as! [[String:Any]]
+                let itemEntries: [[String:Any]] = media_group["episodes"] as! [[String:Any]]
                 let playingId: Int = info["id"] as! Int
                 var media : [Media] = []
                 let _ : [String:Any] = media_group["tv_show"] as! [String:Any]
                 let season : [String:Any] = media_group["season"] as! [String:Any]
                 let seasonNumber:Any = season["season_number"]!
                 
-                let tvShow :[String:Any]  = media_group["tv_show"]  as! [String : Any]
-                let tvShowTitle:Any = tvShow["title"]!
+                let itemCollection :[String:Any]  = media_group["tv_show"]  as! [String : Any]
+                let itemCollectionTitle:Any = itemCollection["title"]!
                 var playingIndex:Int = 0;
-                for (index, episode) in episodes.enumerated() {
-                    let mediaId = String(episode["id"] as! Int);
-                    let mediaGroup : MediaGroup = MediaGroup(showId: itemsIds["tv_show_id"] as! String, seasonId: itemsIds["season_id"] as! String, episodeId: mediaId,seasonName: "Season \(seasonNumber)",showName: tvShowTitle as! String ,data: media_group)
-                    let watching : [String:Any]? = episode["watching"] as? [String : Any]
+                for (index, itemEntry) in itemEntries.enumerated() {
+                    let mediaId = String(itemEntry["id"] as! Int);
+                    let mediaGroup : MediaGroup = MediaGroup(showId: itemsIds["tv_show_id"] as! String, seasonId: itemsIds["season_id"] as! String, episodeId: mediaId,seasonName: "Season \(seasonNumber)",showName: itemCollectionTitle as! String ,data: media_group)
+                    let watching : [String:Any]? = itemEntry["watching"] as? [String : Any]
                     var startAt:Float = 0.0
                     if(watching != nil) {
                         startAt = Float(watching?["current_time"] as! String)!
                     }
-                    if(playingId == episode["id"] as! Int){
+                    if(playingId == itemEntry["id"] as! Int){
                         playingIndex = index
                         startAt = start_at
                     }
-                    let downloadUrl:String? = episode["download_url"] as? String ?? nil
-                    let mediaItem = Media(title: episode["title"] as! String,subTitle: season["title"] as? String, urlToPlay: episode["media_url"] as! String,downloadURL: downloadUrl ,remoteId: mediaId,type: mediaType, startAt: startAt,mediaGroup: mediaGroup,info: episode)
+                    let downloadUrl:String? = itemEntry["download_url"] as? String ?? nil
+                    let mediaItem = Media(title: itemEntry["title"] as! String,subTitle: season["title"] as? String, urlToPlay: itemEntry["media_url"] as! String,downloadURL: downloadUrl ,remoteId: mediaId,type: mediaType, startAt: startAt,mediaGroup: mediaGroup,info: itemEntry)
                     media.append(mediaItem)
                     
                 }
@@ -124,7 +124,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
     }
     
-    func playMovie(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func playStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -173,7 +173,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         result(downloadsList)
     }
     
-    func getDownloadMovie(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func getDownloadStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -192,15 +192,15 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
     }
     
-    func getDownloadEpisode(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func getDownloadItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
         if let myArgs = args as? [String: Any],
            let media_id : String = myArgs["media_id"] as? String,
-           let tvshow_id : String = myArgs["tvshow_id"] as? String,
-           let season_id : String = myArgs["season_id"] as? String{
-            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedEpisode(media_id, seasonId: season_id, tvShowId: tvshow_id)
+           let item_collection_id : String = myArgs["tvshow_id"] as? String,
+           let item_group_id : String = myArgs["season_id"] as? String{
+            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedEpisode(media_id, seasonId: item_group_id, tvShowId: item_collection_id)
             if(results != nil){
                 result([results?.getObjectAsJSONDictionary()])
             } else {
@@ -234,7 +234,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
     }
     
-    func tvShowSeasonsDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func itemCollectionItemGroupsDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -248,7 +248,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
     }
 
-    func seasonEpisodesDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func itemGroupItemsDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -263,7 +263,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
     }
     
-    func startDownloadMovie(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func startDownloadStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -284,7 +284,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         
     }
     
-    func startDownloadEpisode(call: FlutterMethodCall,result: @escaping FlutterResult){
+    func startDownloadItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
             return
         }
@@ -301,10 +301,10 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
             let season :[String:Any]  = media_group["season"]  as! [String : Any]
             let seasonNumber:Any = season["season_number"]!
             
-            let tvShow :[String:Any]  = media_group["tv_show"]  as! [String : Any]
-            let tvShowTitle:Any = tvShow["title"]!
+            let itemCollection :[String:Any]  = media_group["tv_show"]  as! [String : Any]
+            let itemCollectionTitle:Any = itemCollection["title"]!
             
-            let mediaGroup : MediaGroup = MediaGroup(showId: itemsIds["tv_show_id"] as! String, seasonId: itemsIds["season_id"] as! String, episodeId: mediaId,seasonName: "Season \(seasonNumber)",showName: tvShowTitle as! String ,data: media_group)
+            let mediaGroup : MediaGroup = MediaGroup(showId: itemsIds["tv_show_id"] as! String, seasonId: itemsIds["season_id"] as! String, episodeId: mediaId,seasonName: "Season \(seasonNumber)",showName: itemCollectionTitle as! String ,data: media_group)
             
             DownloadManager.shared.startDownload(url: url, forMediaId: Int(mediaId )!,mediaName: info["title"] as! String, type: .series,mediaGroup: mediaGroup, object:myArgs)
             
@@ -356,13 +356,13 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["mediaType"] as? String,
-           let tvshowId : String = myArgs["tvshowId"] as? String,
+           let itemCollectionId : String = myArgs["tvshowId"] as? String,
            let seasonId : String = myArgs["seasonId"] as? String,
            let media_id : String = myArgs["mediaId"] as? String {
             if(media_type == "movie"){
                 DownloadManager.shared.cancelMedia(withMediaId: media_id, forType: .movie)
             } else {
-                DownloadManager.shared.cancelMedia(withMediaId: media_id,seasonId: seasonId,showId: tvshowId, forType: .series)
+                DownloadManager.shared.cancelMedia(withMediaId: media_id,seasonId: seasonId,showId: itemCollectionId, forType: .series)
             }
             
             let downloadsList : [[String : Any]] = DownloadManager.shared.getAllMediaDecoded()
