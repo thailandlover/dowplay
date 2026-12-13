@@ -72,6 +72,7 @@ Rules:
 | `SettingsGroup`, `SettingsOptionView`, `VideoPlayerSettingsViewController`, `SSBadgeButton`, `DebugLabel` | xib `customClass` | INTERNAL, but the xib must be edited with it (see [04](04-do-not-rename.md#8-ios-names-resolved-at-runtime)) |
 | `MediaType` case values `"movie"`, `"series"`; `version_3_value` `"movies"`/`"series"`; `version_4_value` `"movie"`/`"episode"` | `MediaManager.swift:153-173` | BOUNDARY |
 | `MediaRetrivalType` raw values | `DownloadedMedia.swift:10-15` | BOUNDARY |
+| `MediaRetrivalType` case names `ItemCollectionInfo`, `ItemGroupInfo`, `ItemInfo`, `StandaloneItemInfo` (were `SeriseInfo`, `SeasonInfo`, `EpisodeInfo`, `MovieInfo`, batch 1.14); `playItem`, `playStandaloneItem`, `startDownloadItem`, `startDownloadStandaloneItem`, `getDownloadItem`, `getDownloadStandaloneItem`, `itemCollectionItemGroupsDownloadList`, `itemGroupItemsDownloadList`, `FilesManager` helpers, `DownloadedMedia.itemGroups` (were `playEpisode`, `playMovie`, `startDownloadEpisode`, `startDownloadMovie`, ..., `seasons`, batch 1.14) | internal names (53, list in [PLAN](PLAN.md) 1.14) | INTERNAL |
 | `MediaGroup` property names `showId`, `seasonId`, `episodeId`, `seasonName`, `showName` | Codable on disk + result keys | BOUNDARY |
 | File names `*.keetmp`, `*.keeresume`, `*.keeinfo`, `dmList.keeImportant`, `serise.keeinfo`, `seasons.keeinfo` | disk | BOUNDARY |
 | `"Season \(n)"` string | becomes the stored `seasonName` (`ios/Classes/DowplayPlugin.swift:97`, `ios/Classes/DowplayPlugin.swift:307`) | BOUNDARY |
