@@ -1,6 +1,6 @@
 //
 //  MediaManager.swift
-//  KeeCustomPlayer
+//  dowplay
 //
 //  Created by Ahmed Qazzaz on 04/01/2023.
 //

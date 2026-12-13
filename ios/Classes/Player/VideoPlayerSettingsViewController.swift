@@ -1,6 +1,6 @@
 //
 //  VideoPlayerSettingsViewController.swift
-//  KeeCustomPlayer
+//  dowplay
 //
 //  Created by Ahmed Qazzaz on 21/11/2022.
 //

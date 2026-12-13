@@ -1,6 +1,6 @@
 //
 //  SettingsOption.swift
-//  KeeCustomPlayer
+//  dowplay
 //
 //  Created by Ahmed Qazzaz on 22/11/2022.
 //
