@@ -22,7 +22,7 @@ class NetworkOperationsManager {
             self.version2API(media: media,settings: settings, updateTime: time, mediaDuration: duration)
         }else{
             let link = settings.baseURL ?? "https://thekeeapp.com/api/v3/"
-            if  let mediaId = media.keeId{
+            if  let mediaId = media.remoteId{
                 var queryItems : [URLQueryItem] = []
                 queryItems.append(URLQueryItem(name: "duration", value: "\(duration)"))
                 queryItems.append(URLQueryItem(name: "lang", value: settings.lang))
@@ -51,7 +51,7 @@ class NetworkOperationsManager {
             var requestDir : [String:Any] = [:]
             requestDir["media_type"] = media.type.version_4_value
             requestDir["profile_id"] = settings.userSession.profileID
-            requestDir["media_id"] = media.keeId ?? ""
+            requestDir["media_id"] = media.remoteId ?? ""
             requestDir["duration"] = duration
             requestDir["time"] = time
             

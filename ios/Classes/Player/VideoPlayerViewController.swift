@@ -242,7 +242,7 @@ public class VideoPlayerViewController: UIViewController {
     func validateDownloadButton() throws{        
         btn_download.isHidden = false
         lb_downloadPercentage.isHidden = true
-        if let id = media?.keeId, let type = media?.type{
+        if let id = media?.remoteId, let type = media?.type{
             var isDownloaded = false
             if type == .movie {
                 isDownloaded = try DownloadedMedia.getMovieByID(id: id,signature: settings.userSignature) != nil
@@ -291,7 +291,7 @@ public class VideoPlayerViewController: UIViewController {
     
     @objc func downloadProgressReceiver( notification : Notification) {
         if let downloadTask = notification.object as? URLSessionDownloadTask {
-            if let id = media?.keeId, let type = media?.type {
+            if let id = media?.remoteId, let type = media?.type {
                 if let taskID = downloadTask.mediaId{
                     let ID = "\(taskID)"
                     if ID == "\(id)_\(type.version_3_value)_\(settings.userSignature)" {
@@ -513,7 +513,7 @@ public class VideoPlayerViewController: UIViewController {
     func setPlayingInfoForCurrentMedia(){
         if let duration = player.currentItem?.duration,
            let currentTime = player.currentItem?.currentTime(),
-           let id = media?.keeId{
+           let id = media?.remoteId{
             
             let pi = PlayingInfo(type:media?.type ?? .movie,
                                  id: id,
@@ -711,11 +711,11 @@ public class VideoPlayerViewController: UIViewController {
             //        DownloadManager.shared.download(link: media?.urlToPlay ?? "")
             if let url = URL(string: media?.downloadURL ?? "") {
                 if(media?.type == .series){
-                    let mediaGroup : MediaGroup = MediaGroup(showId: media?.mediaGroup?.showId as! String, seasonId: media?.mediaGroup?.seasonId as! String, episodeId: media?.keeId as! String,seasonName: media?.mediaGroup?.seasonName as! String,showName: media?.mediaGroup?.showName as! String ,data: self.myReceivedMediaGroup)
-                    DownloadManager.shared.startDownload(url: url, forMediaId: Int(media?.keeId ?? "") ?? -1,mediaName: media?.title ?? "Untitled", type: .series,mediaGroup: mediaGroup, object:self.myReceivedArgs)
+                    let mediaGroup : MediaGroup = MediaGroup(showId: media?.mediaGroup?.showId as! String, seasonId: media?.mediaGroup?.seasonId as! String, episodeId: media?.remoteId as! String,seasonName: media?.mediaGroup?.seasonName as! String,showName: media?.mediaGroup?.showName as! String ,data: self.myReceivedMediaGroup)
+                    DownloadManager.shared.startDownload(url: url, forMediaId: Int(media?.remoteId ?? "") ?? -1,mediaName: media?.title ?? "Untitled", type: .series,mediaGroup: mediaGroup, object:self.myReceivedArgs)
                 } else {
                     DownloadManager.shared.startDownload(url: url,
-                                                         forMediaId: Int(media?.keeId ?? "") ?? -1 ,
+                                                         forMediaId: Int(media?.remoteId ?? "") ?? -1 ,
                                                          mediaName: media?.title ?? "Untitled",
                                                          type: media?.type ?? .movie,
                                                          mediaGroup: media?.mediaGroup,
@@ -735,12 +735,12 @@ public class VideoPlayerViewController: UIViewController {
             //btn_download.alpha = 0.5
             btn_download.tintColor = .red
             btn_download.tag = -1
-            DownloadManager.shared.pauseDownload(forMediaId: media?.keeId ?? "", ofType: media?.type ?? .movie)
+            DownloadManager.shared.pauseDownload(forMediaId: media?.remoteId ?? "", ofType: media?.type ?? .movie)
                 
         }else if btn_download.tag == -1{
             btn_download.tag = 1
             btn_download.tintColor = .orange
-            DownloadManager.shared.resumeDownload(forMediaId: media?.keeId ?? "", ofType: media?.type ?? .movie)
+            DownloadManager.shared.resumeDownload(forMediaId: media?.remoteId ?? "", ofType: media?.type ?? .movie)
         }
     }
     

@@ -14,7 +14,7 @@ public struct Media {
     var downloadURL : String?
     @available(*, deprecated, renamed: "startAt")
     var currentWatchTime : Double?
-    var keeId : String?
+    var remoteId : String?
     var type : MediaManager.MediaType = .movie
     var startAt : Float = 0
     var mediaGroup : MediaGroup?

@@ -105,7 +105,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
                         startAt = start_at
                     }
                     let downloadUrl:String? = episode["download_url"] as? String ?? nil
-                    let mediaItem = Media(title: episode["title"] as! String,subTitle: season["title"] as? String, urlToPlay: episode["media_url"] as! String,downloadURL: downloadUrl ,keeId: mediaId,type: mediaType, startAt: startAt,mediaGroup: mediaGroup,info: episode)
+                    let mediaItem = Media(title: episode["title"] as! String,subTitle: season["title"] as? String, urlToPlay: episode["media_url"] as! String,downloadURL: downloadUrl ,remoteId: mediaId,type: mediaType, startAt: startAt,mediaGroup: mediaGroup,info: episode)
                     media.append(mediaItem)
                     
                 }
@@ -150,7 +150,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
                 
                 var media : [Media] = []
                 
-                    let mediaItem = Media(title: title,subTitle: sub_title, urlToPlay: url,downloadURL:downloadUrl,keeId: media_id,type: mediaType, startAt: start_at,info: myArgs)
+                    let mediaItem = Media(title: title,subTitle: sub_title, urlToPlay: url,downloadURL:downloadUrl,remoteId: media_id,type: mediaType, startAt: start_at,info: myArgs)
                 media.append(mediaItem)
                 
                 guard let controller = flutterViewController else {
