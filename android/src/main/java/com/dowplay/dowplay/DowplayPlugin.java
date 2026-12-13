@@ -144,9 +144,9 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
             //System.out.println("B7b Gson::: "+json);
-            //MovieMedia movieMedia = MovieMedia.Companion.fromJson(json);
+            //StandaloneItemMedia movieMedia = StandaloneItemMedia.Companion.fromJson(json);
             //Log.d(TAG, "B7b movieMedia?.title is: " + movieMedia);
-            //MovieMedia movieMedia = MovieMedia.Companion.fromJson(call.arguments.toString());
+            //StandaloneItemMedia movieMedia = StandaloneItemMedia.Companion.fromJson(call.arguments.toString());
             Intent intent = new Intent(context, CustomPlayerActivity.class);
             intent.putExtra("PlayMovieData", json);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -203,8 +203,8 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
             //Log.d(TAG, "onMethodCall: " + call.arguments.toString());
             Gson gson = new Gson();
             String json = gson.toJson(call.arguments);
-            //MovieMedia movieMedia = MovieMedia.Companion.fromJson(json);
-            MovieMedia movieMedia = gson.fromJson(json, MovieMedia.class);
+            //StandaloneItemMedia movieMedia = StandaloneItemMedia.Companion.fromJson(json);
+            StandaloneItemMedia movieMedia = gson.fromJson(json, StandaloneItemMedia.class);
             //System.out.println("B7b Gson::: " + movieMedia);
             myResultCallback = result;
             new DownloadCoordinator(context, activity, lang).startDownload(movieMedia.getInfo().getDownloadUrl(), movieMedia.getTitle(), movieMedia.getMediaType(),

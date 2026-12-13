@@ -923,8 +923,8 @@ class CustomPlayerActivity() : AppCompatActivity() {
         return map[key]
     }*/
 
-    private var movieMedia: MovieMedia? = null
-    //private var m: MovieMedia? = null
+    private var movieMedia: StandaloneItemMedia? = null
+    //private var m: StandaloneItemMedia? = null
     private var episodeMedia: EpisodeMedia? = null
     private var mediaType: String = ""
     private var startVideoPosition: Int = 0
@@ -946,17 +946,17 @@ class CustomPlayerActivity() : AppCompatActivity() {
             val jsonString = """{"id": 1, "name": "John","info":{"gpa": "5.567"}}"""
             var person = gson.fromJson(jsonString, Person::class.java)*/
             ///////////////////////////////////////////
-            movieMedia = Gson().fromJson(jsonPlayMovieData, MovieMedia::class.java)
-            /*m = gson.fromJson(jsonPlayMovieData,MovieMedia::class.java)
+            movieMedia = Gson().fromJson(jsonPlayMovieData, StandaloneItemMedia::class.java)
+            /*m = gson.fromJson(jsonPlayMovieData,StandaloneItemMedia::class.java)
             Log.d("B7b::: movieM title:", "${m?.title}")
             Log.d("B7b::: movieM mt:", "${m?.mediaType}")
             Log.d("B7b::: movieM mt:", "${m?.info?.mediaUrl}")
             //Log.d("B7b::: movieM murl:", "${movieMedia?.info?.mediaURL}")*/
 
-            //val klaxon2 = Klaxon().parse<MovieMedia>(jsonPlayMovieData!!)
+            //val klaxon2 = Klaxon().parse<StandaloneItemMedia>(jsonPlayMovieData!!)
             //Log.d("B7b::: Klaxon title:", "${klaxon2?.title}")
 
-            //movieMedia = MovieMedia.fromJson(jsonPlayMovieData!!)
+            //movieMedia = StandaloneItemMedia.fromJson(jsonPlayMovieData!!)
             ////////////////////////////////////////////
 
             mediaType = movieMedia?.mediaType ?: movie

@@ -6,7 +6,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.Expose
 
 @Keep
-data class MovieMedia(
+data class StandaloneItemMedia(
     @SerializedName("api_base_url")
     @Expose
     val apiBaseUrl: String?,
