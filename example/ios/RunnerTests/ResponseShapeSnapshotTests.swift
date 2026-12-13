@@ -18,7 +18,7 @@ final class ResponseShapeSnapshotTests: XCTestCase {
 
     private var server: LocalHTTPServer!
     private let user = UserSession(userID: "9001", profileID: "42", token: "")
-    private var settings: HostAppSettings { return HostAppSettings(KeeUser: user, lang: "en") }
+    private var settings: HostAppSettings { return HostAppSettings(userSession: user, lang: "en") }
 
     private let movieObject: [String: Any] = ["media_id": "800001", "title": "Snapshot Movie", "media_type": "movie"]
     private let episodeObject: [String: Any] = ["id": 800002, "title": "Snapshot Episode"]

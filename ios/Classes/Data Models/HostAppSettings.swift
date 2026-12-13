@@ -9,7 +9,7 @@ import Foundation
 
 
 public struct HostAppSettings {
-    var KeeUser : UserSession = .debuging
+    var userSession : UserSession = .debuging
     
     var lang : String
     var baseURL : String?
@@ -25,6 +25,6 @@ public struct HostAppSettings {
     
     
     var userSignature : String {
-        return "\(KeeUser.userID)_\(KeeUser.profileID)"
+        return "\(userSession.userID)_\(userSession.profileID)"
     }
 }

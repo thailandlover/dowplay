@@ -22,7 +22,7 @@ final class DownloadManagerTests: XCTestCase {
     private let user = UserSession(userID: "9001", profileID: "42", token: "")
     private let signature = "9001_42"
     private var settings: HostAppSettings {
-        return HostAppSettings(KeeUser: user, lang: "en")
+        return HostAppSettings(userSession: user, lang: "en")
     }
 
     private var fastServer: LocalHTTPServer.Configuration {

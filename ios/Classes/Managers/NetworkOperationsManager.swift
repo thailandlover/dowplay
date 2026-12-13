@@ -27,9 +27,9 @@ class NetworkOperationsManager {
                 queryItems.append(URLQueryItem(name: "duration", value: "\(duration)"))
                 queryItems.append(URLQueryItem(name: "lang", value: settings.lang))
                 queryItems.append(URLQueryItem(name: "mediaId", value: mediaId))
-                queryItems.append(URLQueryItem(name: "profileId", value: settings.KeeUser.profileID))
+                queryItems.append(URLQueryItem(name: "profileId", value: settings.userSession.profileID))
                 queryItems.append(URLQueryItem(name: "time", value: "\(time)"))
-                queryItems.append(URLQueryItem(name: "userId", value: settings.KeeUser.userID))
+                queryItems.append(URLQueryItem(name: "userId", value: settings.userSession.userID))
                 queryItems.append(URLQueryItem(name: "type", value: media.type.version_3_value))
                 
                 var urlComponents = URLComponents(string: link.appending("media/updateCurrentTime"))
@@ -50,14 +50,14 @@ class NetworkOperationsManager {
             url.appendPathComponent("watching/add")
             var requestDir : [String:Any] = [:]
             requestDir["media_type"] = media.type.version_4_value
-            requestDir["profile_id"] = settings.KeeUser.profileID
+            requestDir["profile_id"] = settings.userSession.profileID
             requestDir["media_id"] = media.keeId ?? ""
             requestDir["duration"] = duration
             requestDir["time"] = time
             
             var headerDir : [String:String] = [:]
             headerDir["Accept-Language"] = settings.lang
-            headerDir["Authorization"] = "Bearer \(settings.KeeUser.token)"
+            headerDir["Authorization"] = "Bearer \(settings.userSession.token)"
             
             
             var request = URLRequest(url: url)
