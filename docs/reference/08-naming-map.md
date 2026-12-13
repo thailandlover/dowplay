@@ -66,7 +66,7 @@ Rules:
 | `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MediaManager.swift:39`) |
 | `UserSession` (was `KeeUser`, batch 1.7; old name kept as a deprecated `typealias`) | `Data Models/UserSession.swift:11` | `public` type, but its properties and memberwise init are internal (`UserSession.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |
 | `HostAppSettings.userSession` property and `userSession:` init label (were `KeeUser` / `KeeUser:`, batch 1.8) | `HostAppSettings.swift:12` | INTERNAL |
-| `Media.keeId` | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
+| `Media.remoteId` (was `keeId`, batch 1.10) | `Media.swift:17` | INTERNAL (its value is BOUNDARY: sent as `media_id`) |
 | `MediaManager` (file `MediaManager.swift`, was `MeidaManager.swift`, batch 1.4) | | `public`; no host use found in the example. File name is INTERNAL, but see the iOS file rule below. |
 | `NetworkOperationsManager` (was `NetworkOperatinosManager`, batch 1.1), `DownloadManagerError` (was `DonwloadManagerError`, batch 1.3; old name kept as a deprecated `typealias`) | | INTERNAL / `public` enum |
 | `SettingsGroup`, `SettingsOptionView`, `VideoPlayerSettingsViewController`, `SSBadgeButton`, `DebugLabel` | xib `customClass` | INTERNAL, but the xib must be edited with it (see [04](04-do-not-rename.md#8-ios-names-resolved-at-runtime)) |
