@@ -34,7 +34,13 @@ plugin code is the production one. If the saved state is lost, rebuild it the sa
 3. Check: same downloads list, files still there, offline playback still works
 ```
 
-Status: not set up yet. It needs the `941eccc` source in a folder outside the repo.
+Set up 2026-12-13 from `git archive 941eccc`, outside the repo (`/tmp/dowplay-baseline/`, lost on
+reboot; rebuild it the same way). Restoring it was tested on both platforms: the restored state
+matches the saved one.
+
+| Run | New code | Android | iOS |
+| --- | --- | --- | --- |
+| 1 (2026-12-13) | batches 1.1–1.7 | The 3 lists, both `get_download_*`, DB rows and files are byte-identical before and after (same file names: nothing re-downloaded). Offline: the episode plays 00:32 → 00:45 and the movie 00:43 → 01:04 | Lists and `get_download_*` the same once parsed (the log drops a space where the example splits long lines). All 9 files under `DownloadCache` and the UserDefaults file are byte-identical. Movie and episode open with the green download icon and play the local file |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
