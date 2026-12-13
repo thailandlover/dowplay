@@ -9,7 +9,7 @@ import Foundation
 
 
 public struct HostAppSettings {
-    var KeeUser : KeeUser = .debuging
+    var KeeUser : UserSession = .debuging
     
     var lang : String
     var baseURL : String?

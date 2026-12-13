@@ -78,7 +78,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let start_at : Float = myArgs["start_at"] as? Float,
            let lang : String = myArgs["lang"] as? String {
             Task {
-                let keeUser = KeeUser(userID: user_id, profileID: profile_id,token: token)
+                let keeUser = UserSession(userID: user_id, profileID: profile_id,token: token)
                 let hostAppSettings = HostAppSettings(KeeUser:keeUser, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
                 let mediaType : MediaManager.MediaType = media_type == "movie" ? .movie : .series
                 let itemsIds: [String:Any] = media_group["items_ids"] as! [String : Any]
@@ -142,7 +142,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let info : [String:Any] = myArgs["info"] as? [String:Any],
            let lang : String = myArgs["lang"] as? String {
             Task {
-                let keeUser = KeeUser(userID: user_id, profileID: profile_id,token: token)
+                let keeUser = UserSession(userID: user_id, profileID: profile_id,token: token)
                 let hostAppSettings = HostAppSettings(KeeUser:keeUser, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
                 let mediaType : MediaManager.MediaType = media_type == "movie" ? .movie : .series
                 
@@ -223,7 +223,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let profile_id : String = myArgs["profile_id"] as? String,
            let access_token : String = myArgs["access_token"] as? String,
            let lang : String = myArgs["lang"] as? String {
-            let keeUser = KeeUser(userID: user_id, profileID: profile_id,token: access_token)
+            let keeUser = UserSession(userID: user_id, profileID: profile_id,token: access_token)
             let hostAppSettings = HostAppSettings(KeeUser:keeUser, lang: lang)
             
             DownloadManager.shared.config(useSettings: hostAppSettings)

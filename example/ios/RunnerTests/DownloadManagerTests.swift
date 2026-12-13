@@ -19,7 +19,7 @@ final class DownloadManagerTests: XCTestCase {
     private var server: LocalHTTPServer!
     private let expectedBody = Data((0..<DownloadManagerTests.bodySize).map { UInt8($0 % 251) })
 
-    private let user = KeeUser(userID: "9001", profileID: "42", token: "")
+    private let user = UserSession(userID: "9001", profileID: "42", token: "")
     private let signature = "9001_42"
     private var settings: HostAppSettings {
         return HostAppSettings(KeeUser: user, lang: "en")
