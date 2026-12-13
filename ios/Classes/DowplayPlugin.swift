@@ -78,8 +78,8 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let start_at : Float = myArgs["start_at"] as? Float,
            let lang : String = myArgs["lang"] as? String {
             Task {
-                let keeUser = UserSession(userID: user_id, profileID: profile_id,token: token)
-                let hostAppSettings = HostAppSettings(userSession:keeUser, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
+                let userSession = UserSession(userID: user_id, profileID: profile_id,token: token)
+                let hostAppSettings = HostAppSettings(userSession:userSession, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
                 let mediaType : MediaManager.MediaType = media_type == "movie" ? .movie : .series
                 let itemsIds: [String:Any] = media_group["items_ids"] as! [String : Any]
                 let episodes: [[String:Any]] = media_group["episodes"] as! [[String:Any]]
@@ -142,8 +142,8 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let info : [String:Any] = myArgs["info"] as? [String:Any],
            let lang : String = myArgs["lang"] as? String {
             Task {
-                let keeUser = UserSession(userID: user_id, profileID: profile_id,token: token)
-                let hostAppSettings = HostAppSettings(userSession:keeUser, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
+                let userSession = UserSession(userID: user_id, profileID: profile_id,token: token)
+                let hostAppSettings = HostAppSettings(userSession:userSession, lang: lang,baseURL: api_base_url,apiVersion: 4,baseType: "mobile",baseVersion: "v4",acceptType: "ios")
                 let mediaType : MediaManager.MediaType = media_type == "movie" ? .movie : .series
                 
                 let downloadUrl:String? = info["download_url"] as? String ?? nil
@@ -223,8 +223,8 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let profile_id : String = myArgs["profile_id"] as? String,
            let access_token : String = myArgs["access_token"] as? String,
            let lang : String = myArgs["lang"] as? String {
-            let keeUser = UserSession(userID: user_id, profileID: profile_id,token: access_token)
-            let hostAppSettings = HostAppSettings(userSession:keeUser, lang: lang)
+            let userSession = UserSession(userID: user_id, profileID: profile_id,token: access_token)
+            let hostAppSettings = HostAppSettings(userSession:userSession, lang: lang)
             
             DownloadManager.shared.config(useSettings: hostAppSettings)
             result(true)
