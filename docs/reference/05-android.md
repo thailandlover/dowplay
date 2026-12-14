@@ -39,44 +39,44 @@ Static state shared across classes: DowplayPlugin.accessToken, DowplayPlugin.myR
 ## Deferred result
 
 `play_movie`, `play_episode`, `start_download_movie`, `start_download_episode` store `result`
-in the static `DowplayPlugin.myResultCallback` (`A/DowplayPlugin.java:151`, `:163`, `:207`,
-`:230`) and answer later from another class. A new call overwrites a stored one (INFERENCE:
+in the static `DowplayPlugin.myResultCallback` (`A/DowplayPlugin.java:107`, `:117`, `:147`,
+`:158`) and answer later from another class. A new call overwrites a stored one (INFERENCE:
 the older call then never gets an answer).
 
-Player answers from `returnDataAfterClosePlayer` (`A/CustomPlayerActivity.kt:341-345`), which
-runs on the back button (`:354-360`) and on closing the PiP window (`:1167-1173`). The system
-back (`onBackPressed`, `:1241-1245`) calls `moveTaskToBack` and does not answer.
+Player answers from `returnDataAfterClosePlayer` (`A/CustomPlayerActivity.kt:278-281`), which
+runs on the back button (`:289-294`) and on closing the PiP window (`:1012-1017`). The system
+back (`onBackPressed`, `:1069-1073`) calls `moveTaskToBack` and does not answer.
 
 ## Download flow
 
 1. `DownloadCoordinator.startDownload` checks the stored status, picks the directory
    `filesDir/downplay` and a random file name `generateRandomToken(50) + ".mp4"`
-   (`A/DownloadCoordinator.kt:343-344`, token at `:39-43`).
-2. It starts `DownloadService` with Intent extras (`A/DownloadCoordinator.kt:347-368`):
+   (`A/DownloadCoordinator.kt:182-183`, token at `:39-43`).
+2. It starts `DownloadService` with Intent extras (`A/DownloadCoordinator.kt:184-205`):
    `url`, `dir_path`, `video_name`, `full_path`, `media_type`, `media_id`, `media_name`,
    `media_data`, `user_id`, `profile_id`, `season_id`, `episode_id`, `season_order`,
    `episode_order`, `season_name`, `episode_name`, `episode_json`,
    `can_return_result_to_flutter`, `lang`.
-3. `DownloadService` initialises PRDownloader with its database enabled (`A/DownloadService.kt:67`),
-   runs as a foreground `dataSync` service (`:265-269`), one notification channel per
-   download id (`:250-256`), returns `START_NOT_STICKY` (`:243`).
+3. `DownloadService` initialises PRDownloader with its database enabled (`A/DownloadService.kt:61`),
+   runs as a foreground `dataSync` service (`:250-254`), one notification channel per
+   download id (`:236-242`), returns `START_NOT_STICKY` (`:229`).
 4. Progress and status go to SQLite; the first start or error answers Flutter.
 
 ## Player
 
 - Media3 ExoPlayer with a custom `DataSource.Factory` that adds a `Range` header and moves it
-  forward 25 MB on each `createDataSource` call (`A/CustomPlayerActivity.kt:94-113`).
-- Built with `DefaultDataSourceFactory` + `DefaultMediaSourceFactory` (`:112-113`).
+  forward 25 MB on each `createDataSource` call (`A/CustomPlayerActivity.kt:84-98`).
+- Built with `DefaultDataSourceFactory` + `DefaultMediaSourceFactory` (`:97-98`).
 
 ## Network
 
 - Endpoint `@POST("mobile/v4/watching/add")`, `@FormUrlEncoded` (`A/ApiService.kt:12-13`).
 - Headers: `Content-Type`, `Authorization: Bearer <accessToken>`, `Accept-Language`,
-  `Accept-Type: android` (`A/ApiService.kt:15-18`, `A/WatchTimeReporter.kt:25-26`).
+  `Accept-Type: android` (`A/ApiService.kt:15-18`, `A/WatchTimeReporter.kt:23-24`).
 - Fields: `profile_id`, `media_type`, `media_id`, `duration`, `time` (`A/ApiService.kt:20-24`).
-- Base URL: `"$url/"` where `url` is the payload `api_base_url` (`A/WatchTimeReporter.kt:23`).
+- Base URL: `"$url/"` where `url` is the payload `api_base_url` (`A/WatchTimeReporter.kt:21`).
 - `media_type` is `"movie"` for a movie and the literal `"episode"` for a series
-  (`A/CustomPlayerActivity.kt:1133-1155`).
+  (`A/CustomPlayerActivity.kt:980-1000`).
 - The token is the one from `config_downloader`, not the `token` key in the play payload.
 
 ## Dead code (no live caller)

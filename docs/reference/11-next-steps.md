@@ -34,15 +34,15 @@ removing it removes a call that runs.
 | Item | Where | Note |
 | --- | --- | --- |
 | `EpisodeMedia2.kt`, `MovieMedia2.kt` | whole files | the whole file is one comment; not compiled |
-| `MyCrypto` (class and file) | `MyCrypto.java` | only call is in a comment (`DowplayPlugin.java:119-123`). Holds a hard-coded key: B1 |
+| `MyCrypto` (class and file) | `MyCrypto.java` | only call was in a comment (removed in 1b.3). Holds a hard-coded key: B1 |
 | `getDownloadMediaByDownloadID`, `getMediaDownloadDataFromDB`, `checkIfMediaHasDataInMainTable`, `STATUS_UNKNOWN`, `REQUEST_FOR_PLAY_*`, `openPiPSettings`, `viewCustomControlViewBinding`, `DownloadService.isDone` | — | **removed 2026-12-14** ([PLAN](PLAN.md) 1b.2) |
 
 ### Android: NOT removable
 
 | Item | Why |
 | --- | --- |
-| Model fields never read (`startYear`, `endYear`, `the1080_url`, `the720_URL`, `lastWatching`, `itemGroups`, `url7`, `url8`, `year`, `subTitle`, `startAt`, ...) | Gson writes them: `gson.toJson(itemMedia.getInfo())` is stored as `episode_json` in the DB (`DowplayPlugin.java:225`). Removing a field changes stored data. |
-| `val isSettingsEnabled = isPiPSettingsEnabled(...)` (`CustomPlayerActivity.kt:877`), `var isTrackSupported = mappedTrackInfo?.getTrackSupport(...)` (`:702`) | value unused, but the initializer runs a call |
+| Model fields never read (`startYear`, `endYear`, `the1080_url`, `the720_URL`, `lastWatching`, `itemGroups`, `url7`, `url8`, `year`, `subTitle`, `startAt`, ...) | Gson writes them: `gson.toJson(itemMedia.getInfo())` is stored as `episode_json` in the DB (`DowplayPlugin.java:157`). Removing a field changes stored data. |
+| `val isSettingsEnabled = isPiPSettingsEnabled(...)` (`CustomPlayerActivity.kt:773`), `var isTrackSupported = mappedTrackInfo?.getTrackSupport(...)` (`:618`) | value unused, but the initializer runs a call |
 
 ### iOS: candidates (search result, then triage)
 
@@ -66,11 +66,11 @@ Internal, to check one by one before removal (search shows no use outside the de
 
 | File | Comment lines | Code-like |
 | --- | --- | --- |
-| `A/DowplayPlugin.java` | 197 | 153 |
-| `A/CustomPlayerActivity.kt` | 219 | 143 |
-| `A/DownloadCoordinator.kt` | 184 | 102 |
-| `A/DatabaseHelper.kt` | 67 | 32 |
-| `A/DownloadService.kt` | 33 | 20 |
+| `A/DowplayPlugin.java` | 197 | 153, done in 1b.3 |
+| `A/CustomPlayerActivity.kt` | 219 | 143, done in 1b.3 |
+| `A/DownloadCoordinator.kt` | 184 | 102, done in 1b.3 |
+| `A/DatabaseHelper.kt` | 67 | 32, done in 1b.3 |
+| `A/DownloadService.kt` | 33 | 20, done in 1b.3 |
 | `I/Player/VideoPlayerViewController.swift` | 147 | 92 |
 | `I/Player/Supportive/Animator.swift` | 190 | 29 |
 | `I/MediaManager.swift` | 23 | 13 |
@@ -84,7 +84,7 @@ Proof for this kind needs no device: the file's code with comments stripped must
 
 1. Android: the two `*2.kt` files + `MyCrypto` (build, APK class list) — no device run. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.1).
 2. Android: the unused functions/constants above — build + one Android run (same `p1a-run.sh`). **Done 2026-12-14**.
-3. Android: commented-out code, file by file — stripped-code check only.
+3. Android: commented-out code, file by file — stripped-code check only. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.3).
 4. iOS: internal unused items after one-by-one triage — build + iOS tests + one iOS run.
 5. iOS: commented-out code — stripped-code check only.
 
@@ -133,8 +133,8 @@ Renaming them means keeping the old ones as deprecated wrappers (the API doubles
 
 | Library | Now | Latest stable | What changes | Risk |
 | --- | --- | --- | --- | --- |
-| `androidx.media3` (exoplayer, ui, dash) | 1.4.1 | 1.11.1 (2026-09-10) | 1.10/1.11 removed deprecated symbols; 1.11 moves to Kotlin 2.2.0 in the library; `MediaSession` thread rules (not used here). minSdk of 1.9+ not confirmed from the page read. | medium: player; `DefaultDataSourceFactory` is used (`CustomPlayerActivity.kt:31`, `:112`, deprecated in media3): check it still exists in the chosen version. Kotlin 2.2 metadata may need a newer Kotlin in the host: **check before upgrading**. |
-| `com.google.code.gson:gson` | 2.10.1 | 2.15.0 | 2.11: Android min API 21 (ours 26), default R8 rules; 2.13: abstract types throw; 2.14: duplicate keys and non-ASCII digits rejected; 2.15: default `Map` is `LinkedHashMap` | low-medium: stricter parsing could reject odd server data. The DB rows are read into `Map` in 9 places (`DatabaseHelper.kt:338-720`, `DowplayPlugin.java:132`, `:179`, `CustomPlayerActivity.kt:906`): today Gson returns `LinkedTreeMap`, 2.15 returns `LinkedHashMap`; both keep insertion order (INFERENCE: same output), to be proven by the byte comparison of lists |
+| `androidx.media3` (exoplayer, ui, dash) | 1.4.1 | 1.11.1 (2026-09-10) | 1.10/1.11 removed deprecated symbols; 1.11 moves to Kotlin 2.2.0 in the library; `MediaSession` thread rules (not used here). minSdk of 1.9+ not confirmed from the page read. | medium: player; `DefaultDataSourceFactory` is used (`CustomPlayerActivity.kt:31`, `:97`, deprecated in media3): check it still exists in the chosen version. Kotlin 2.2 metadata may need a newer Kotlin in the host: **check before upgrading**. |
+| `com.google.code.gson:gson` | 2.10.1 | 2.15.0 | 2.11: Android min API 21 (ours 26), default R8 rules; 2.13: abstract types throw; 2.14: duplicate keys and non-ASCII digits rejected; 2.15: default `Map` is `LinkedHashMap` | low-medium: stricter parsing could reject odd server data. Gson's default `Map` type only matters where the code asks for `Map` through a `TypeToken`: 4 reads of stored JSON, `DatabaseHelper.kt:326`, `:341`, `:672`, `:687` (FACT). The other reads ask for `HashMap` by name (`DatabaseHelper.kt:392`, `:466`, `:474`; the 8 channel-argument reads in `DowplayPlugin.java` use `HashMap.class`) and are not affected. Today Gson returns `LinkedTreeMap`, 2.15 returns `LinkedHashMap`; both keep insertion order (INFERENCE: same output), to be proven by the byte comparison of lists |
 | `retrofit` + `converter-gson` | 2.9.0 | 2.12.0 (3.0.0 also out, only change: OkHttp 4.12 → pulls Kotlin stdlib) | 2.x line has no Android-minimum change since 2.7 | low: only the watch-time call |
 | `PRDownloader` | `MindorksOpenSource:PRDownloader:v0.6.0` (JitPack) | `amitshekhariitbhu:PRDownloader:1.0.2` (JitPack) | different coordinates; download-id and DB compatibility with 0.6.0 not documented | **high**: ids are stored in our SQLite `download_id`; keep unless there is a reason |
 | `androidx.appcompat` | 1.6.1 | 1.8.0 (2026-08-12) | compileSdk requirement to check | low |

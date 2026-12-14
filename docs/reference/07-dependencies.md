@@ -28,10 +28,10 @@ before they change.
 | `androidx.appcompat:appcompat` | `1.6.1` | :57 | `CustomPlayerActivity` (AppCompatActivity) | low |
 | `com.google.android.material:material` | `1.9.0` | :58 | themes in `res/values/themes.xml` | low |
 | `androidx.constraintlayout:constraintlayout` | `2.1.4` | :59 | `activity_custom_player.xml` | low |
-| `androidx.media3:media3-exoplayer` / `-ui` / `-exoplayer-dash` | `1.4.1` (`mediaVersion`, :48) | :61-63 | the whole player | **medium**: player behaviour, deprecated APIs (`DefaultDataSourceFactory`, `CustomPlayerActivity.kt:112`), `@UnstableApi` surface |
+| `androidx.media3:media3-exoplayer` / `-ui` / `-exoplayer-dash` | `1.4.1` (`mediaVersion`, :48) | :61-63 | the whole player | **medium**: player behaviour, deprecated APIs (`DefaultDataSourceFactory`, `CustomPlayerActivity.kt:97`), `@UnstableApi` surface |
 | `com.google.code.gson:gson` | `2.10.1` | :66 | all JSON parsing, models | low; `@SerializedName` keys must stay |
 | `com.squareup.retrofit2:retrofit` + `converter-gson` | `2.9.0` | :68-69 | watch-time call | low |
-| `com.github.MindorksOpenSource:PRDownloader` | `v0.6.0` (JitPack) | :73 | the whole download engine | **high**: its download ids are stored in the app's SQLite `download_id`, and it keeps its own database (`setDatabaseEnabled(true)`, `DownloadService.kt:67`). Replacing or upgrading it changes download behaviour. |
+| `com.github.MindorksOpenSource:PRDownloader` | `v0.6.0` (JitPack) | :73 | the whole download engine | **high**: its download ids are stored in the app's SQLite `download_id`, and it keeps its own database (`setDatabaseEnabled(true)`, `DownloadService.kt:61`). Replacing or upgrading it changes download behaviour. |
 
 ## iOS (`ios/dowplay.podspec`)
 
