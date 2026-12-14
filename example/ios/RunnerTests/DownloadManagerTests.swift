@@ -584,7 +584,7 @@ final class DownloadManagerTests: XCTestCase {
         XCTAssertTrue(waitUntil("the first episode to be stored") {
             DownloadManager.shared.episodeIsDownloaded("700019", season: "910", serise: "810")
         })
-        XCTAssertFalse(FilesManager.shared.getSeasons(forSeriseID: "810").isEmpty)
+        XCTAssertFalse(FilesManager.shared.getItemGroups(forItemCollectionID: "810").isEmpty)
 
         let index = FilesManager.shared.cache
             .appendingPathComponent("series").appendingPathComponent(signature)
@@ -596,7 +596,7 @@ final class DownloadManagerTests: XCTestCase {
             DownloadManager.shared.episodeIsDownloaded("700020", season: "920", serise: "820")
         })
 
-        XCTAssertFalse(FilesManager.shared.getSeasons(forSeriseID: "810").isEmpty,
+        XCTAssertFalse(FilesManager.shared.getItemGroups(forItemCollectionID: "810").isEmpty,
                        "the show downloaded before the damage was erased from the index")
     }
 

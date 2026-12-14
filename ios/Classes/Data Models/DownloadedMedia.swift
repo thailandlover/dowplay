@@ -63,7 +63,7 @@ public struct DownloadedMedia : Codable{
         }
     }
     
-    var itemGroups : [Season] = []
+    var itemGroups : [ItemGroup] = []
     
     //Use only if the media is not downloaded yet (in progress)
     var status : URLSessionTask.State = .completed
@@ -151,12 +151,12 @@ public struct DownloadedMedia : Codable{
     }
     
     static func getStandaloneItemByID(id : String, signature: String)throws->DownloadedMedia?{
-        var media = try FilesManager.shared.forUser(signature).getDownloadeMovieById(id)
+        var media = try FilesManager.shared.forUser(signature).getDownloadedStandaloneItemById(id)
         return media?.setUser(signature: signature)
     }
     
     static func getItemByID(id : String, season: String, series: String, signature: String)->DownloadedMedia?{
-        var media = FilesManager.shared.forUser(signature).getDownloadedEpisode(id: id, season: season, series: series)
+        var media = FilesManager.shared.forUser(signature).getDownloadedItem(id: id, itemGroup: season, itemCollection: series)
         return media?.setUser(signature: signature)
     }
     
@@ -180,9 +180,12 @@ public struct DownloadedMedia : Codable{
 
 
 
-public struct Season {
+public struct ItemGroup {
     var mediaList : [DownloadedMedia] = []
 }
+
+@available(*, deprecated, renamed: "ItemGroup")
+public typealias Season = ItemGroup
 
 
 public enum MediaSortKey {

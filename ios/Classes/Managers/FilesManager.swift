@@ -108,11 +108,11 @@ public class FilesManager {
         }
     }
     
-    public func getDownloadeMovieById(_ id : String)throws -> DownloadedMedia? {
+    public func getDownloadedStandaloneItemById(_ id : String)throws -> DownloadedMedia? {
         return try Array(self.getDMList().values).first(where: {$0.mediaId == id})
     }
     
-    public func deleteMovieBy(id : String)throws{
+    public func deleteStandaloneItemBy(id : String)throws{
         var dmListContent = try self.getDMList()
         if var deletedItem = dmListContent.removeValue(forKey: id){
             deletedItem.signature = self.userSignature
@@ -125,12 +125,12 @@ public class FilesManager {
 
     }
     
-    public func deleteEpisodeById(_ id: String, season: String, series: String){
-        if let ep = getDownloadedEpisode(id: id, season: season, series: series) {
+    public func deleteItemById(_ id: String, itemGroup season: String, itemCollection series: String){
+        if let ep = getDownloadedItem(id: id, itemGroup: season, itemCollection: series) {
             deleteItem(ep)
-            let numberOfItemsLeft = getEpisodes(seasonID: season, atSeriseId: series).count
+            let numberOfItemsLeft = getItems(itemGroupID: season, atItemCollectionId: series).count
             if numberOfItemsLeft == 0 {
-                deleteSeason(season, tvShowId: series)
+                deleteItemGroup(season, itemCollectionId: series)
             }
         }
     }
@@ -148,7 +148,7 @@ public class FilesManager {
         }
     }
     
-    public func deleteSeason(_ seasonId : String, tvShowId: String){
+    public func deleteItemGroup(_ seasonId : String, itemCollectionId tvShowId: String){
         
         if var list = try?  getItemGroupsListFile(forItemCollection: tvShowId) {
             list.removeAll(where: {$0.id == seasonId})
@@ -164,13 +164,13 @@ public class FilesManager {
             try? fm.removeItem(at: folder)
         }
         
-        let numberOfItemGroupsLeft = getSeasons(forSeriseID: tvShowId).count
+        let numberOfItemGroupsLeft = getItemGroups(forItemCollectionID: tvShowId).count
         if numberOfItemGroupsLeft == 0 {
-            deleteTvShow(tvShowId)
+            deleteItemCollection(tvShowId)
         }
     }
     
-    public func deleteTvShow(_ id: String){
+    public func deleteItemCollection(_ id: String){
         
         if var list = try? getItemCollectionsListFile() {
             list.removeAll(where: {$0.id == id})
@@ -189,15 +189,15 @@ public class FilesManager {
     
     
     
-    public func getDownloadedEpisode(id: String, season: String, series: String)->DownloadedMedia?{
-        return getEpisodes(seasonID: season, atSeriseId: series).first(where: {$0.group?.episodeId == id})
+    public func getDownloadedItem(id: String, itemGroup season: String, itemCollection series: String)->DownloadedMedia?{
+        return getItems(itemGroupID: season, atItemCollectionId: series).first(where: {$0.group?.episodeId == id})
     }
                 
-    public func getFileForMovie(mediaID: String)throws->URL?{
+    public func getFileForStandaloneItem(mediaID: String)throws->URL?{
         return try DownloadedMedia.getStandaloneItemByID(id: mediaID, signature: userSignature)?.path
     }
     
-    public func getFileForEpisode(id: String, season: String, series: String)throws->URL?{
+    public func getFileForItem(id: String, itemGroup season: String, itemCollection series: String)throws->URL?{
         return  DownloadedMedia.getItemByID(id: id, season: season, series: series, signature: userSignature)?.path
     }
     
@@ -418,7 +418,7 @@ extension FilesManager {
     }
     
     // GET Seasons for Serise
-    public func getSeasons(forSeriseID id: String)->[DownloadedMedia] {
+    public func getItemGroups(forItemCollectionID id: String)->[DownloadedMedia] {
         do{
             if let info = getItemCollectionInfo(usingID: id){
                 
@@ -440,7 +440,7 @@ extension FilesManager {
     }
         
     // GET Episodes for Season
-    public func getEpisodes(seasonID id: String, atSeriseId: String)->[DownloadedMedia] {
+    public func getItems(itemGroupID id: String, atItemCollectionId atSeriseId: String)->[DownloadedMedia] {
         do{
             let path = "\(MediaManager.MediaType.series.version_3_value)/\(userSignature)/\(atSeriseId)/\(id)/"
             let fullPath = cache.appendingPathComponent(path)

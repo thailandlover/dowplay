@@ -242,11 +242,11 @@ public class VideoPlayerViewController: UIViewController {
             var isDownloaded = false
             if type == .movie {
                 isDownloaded = try DownloadedMedia.getStandaloneItemByID(id: id,signature: settings.userSignature) != nil
-                localPath = try? FilesManager.shared.getFileForMovie(mediaID: id)
+                localPath = try? FilesManager.shared.getFileForStandaloneItem(mediaID: id)
             }else{
                 if let g = self.media?.mediaGroup {
                     isDownloaded = (DownloadedMedia.getItemByID(id: g.episodeId, season: g.seasonId, series: g.showId, signature: settings.userSignature) != nil)
-                    localPath = try? FilesManager.shared.getFileForEpisode(id: g.episodeId, season: g.seasonId, series: g.showId)
+                    localPath = try? FilesManager.shared.getFileForItem(id: g.episodeId, itemGroup: g.seasonId, itemCollection: g.showId)
                 }
             }
                         

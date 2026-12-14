@@ -59,7 +59,7 @@ public struct MediaGroup : Codable{
         
     }
     
-    public static func get(usingEpisodeID eid: String)->MediaGroup?{
+    public static func get(usingItemID eid: String)->MediaGroup?{
         if let v = UserDefaults.standard.object(forKey: "\(eid)_\(MediaManager.MediaType.series.version_3_value)_group") as? Data {
             if let obj = try? JSONDecoder().decode(MediaGroup.self, from: v){
                 return obj
@@ -67,6 +67,11 @@ public struct MediaGroup : Codable{
         }
         
         return nil
+    }
+
+    @available(*, deprecated, renamed: "get(usingItemID:)")
+    public static func get(usingEpisodeID eid: String)->MediaGroup?{
+        return get(usingItemID: eid)
     }
     
     func getObjectAsJSONDictionary() -> [String : Any]? {

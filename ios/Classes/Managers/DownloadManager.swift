@@ -244,7 +244,7 @@ public class DownloadManager: NSObject{
             media.mediaRetrivalType = .ItemInfo
         }
         media.object = object
-        media.group = group ?? MediaGroup.get(usingEpisodeID: mediaId)
+        media.group = group ?? MediaGroup.get(usingItemID: mediaId)
         media.saveDownloadStatus(taskId: taskId, signature: userSignature, url: url)
     }
 
@@ -390,8 +390,8 @@ public class DownloadManager: NSObject{
     }
 
 
-    public func getDownloadedMovie(_ id: String)-> DownloadedMedia?{
-        if var completed = try? FilesManager.shared.getDownloadeMovieById(id){
+    public func getDownloadedStandaloneItem(_ id: String)-> DownloadedMedia?{
+        if var completed = try? FilesManager.shared.getDownloadedStandaloneItemById(id){
             return completed.setUser(signature: userSignature)
         }
 
@@ -408,8 +408,8 @@ public class DownloadManager: NSObject{
 
     }
 
-    public func getDownloadedEpisode(_ id: String, seasonId: String, tvShowId: String)-> DownloadedMedia?{
-        if let completed = FilesManager.shared.getDownloadedEpisode(id: id, season: seasonId, series: tvShowId){
+    public func getDownloadedItem(_ id: String, itemGroupId seasonId: String, itemCollectionId tvShowId: String)-> DownloadedMedia?{
+        if let completed = FilesManager.shared.getDownloadedItem(id: id, itemGroup: seasonId, itemCollection: tvShowId){
             return completed
         }
 
@@ -445,10 +445,10 @@ public class DownloadManager: NSObject{
         if !configed {return}
         do{
             if type == .movie {
-                try FilesManager.shared.deleteMovieBy(id: id)
+                try FilesManager.shared.deleteStandaloneItemBy(id: id)
             }else {
                 if let sId = seasonId, let tvId = showId {
-                    FilesManager.shared.deleteEpisodeById(id, season: sId, series: tvId)
+                    FilesManager.shared.deleteItemById(id, itemGroup: sId, itemCollection: tvId)
                 }
             }
         }catch{
@@ -557,12 +557,12 @@ public class DownloadManager: NSObject{
     }
 
 
-    public func movieIsDownloaded(_ id : String)->Bool {
-        return (try? FilesManager.shared.getDownloadeMovieById(id) != nil) ?? false
+    public func standaloneItemIsDownloaded(_ id : String)->Bool {
+        return (try? FilesManager.shared.getDownloadedStandaloneItemById(id) != nil) ?? false
     }
 
-    public func episodeIsDownloaded(_ id : String, season: String, serise: String)->Bool {
-        return (FilesManager.shared.getDownloadedEpisode(id: id, season: season, series: serise) != nil)
+    public func itemIsDownloaded(_ id : String, itemGroup season: String, itemCollection serise: String)->Bool {
+        return (FilesManager.shared.getDownloadedItem(id: id, itemGroup: season, itemCollection: serise) != nil)
     }
     //MARK: - Hybrid Functions
 
@@ -621,12 +621,12 @@ public class DownloadManager: NSObject{
         return allMedia
     }
 
-    public func getAllMedia(ForSerise seriesID: String) throws -> [DownloadedMedia]{
+    public func getAllMedia(forItemCollection seriesID: String) throws -> [DownloadedMedia]{
         guard configed else {throw DownloadManagerError.managerIsNotConfiged}
         var allMedia : [DownloadedMedia] = []
         allMedia.append(contentsOf: getDownloadingItemGroups(forItemCollection: seriesID))
 
-        var localMediaList = FilesManager.shared.getSeasons(forSeriseID: seriesID)
+        var localMediaList = FilesManager.shared.getItemGroups(forItemCollectionID: seriesID)
         localMediaList = localMediaList.filter({ item in
             return !(allMedia.contains(where: {$0.mediaId == item.mediaId}))
         })
@@ -635,11 +635,11 @@ public class DownloadManager: NSObject{
         return allMedia
     }
 
-    public func getAllEpisodes(forSeason sID: String, atSeriesID id: String)throws -> [DownloadedMedia] {
+    public func getAllItems(forItemGroup sID: String, atItemCollectionID id: String)throws -> [DownloadedMedia] {
         guard configed else {throw DownloadManagerError.managerIsNotConfiged}
         var allMedia : [DownloadedMedia] = []
         allMedia.append(contentsOf: getDownloadingItems(inItemGroup: sID, forItemCollection: id))
-        allMedia.append(contentsOf:FilesManager.shared.getEpisodes(seasonID: sID, atSeriseId: id))
+        allMedia.append(contentsOf:FilesManager.shared.getItems(itemGroupID: sID, atItemCollectionId: id))
         return allMedia
     }
 
@@ -649,17 +649,17 @@ public class DownloadManager: NSObject{
         return (try? self.getAllMedia().sortMedia(sortKey, type: sortOrder).getEncodedDictionary()) ?? []
     }
 
-    public func getAllSeasonsDecoded(forSeries id: String,
-                                     sortKey : MediaSortKey = .id,
-                                     sortOrder: OrderType = .asce)-> [[String:Any]] {
-        return (try? self.getAllMedia(ForSerise: id).sortMedia(sortKey, type: sortOrder).getEncodedDictionary()) ?? []
+    public func getAllItemGroupsDecoded(forItemCollection id: String,
+                                        sortKey : MediaSortKey = .id,
+                                        sortOrder: OrderType = .asce)-> [[String:Any]] {
+        return (try? self.getAllMedia(forItemCollection: id).sortMedia(sortKey, type: sortOrder).getEncodedDictionary()) ?? []
     }
 
-    public func getAllEpisodesDecoded(forSeason sID: String,
-                                      atSeriesID id: String,
-                                      sortKey : MediaSortKey = .id,
-                                      sortOrder: OrderType = .asce)-> [[String:Any]] {
-        return (try? self.getAllEpisodes(forSeason: sID, atSeriesID: id).sortMedia(sortKey, type: sortOrder).getEncodedDictionary()) ?? []
+    public func getAllItemsDecoded(forItemGroup sID: String,
+                                   atItemCollectionID id: String,
+                                   sortKey : MediaSortKey = .id,
+                                   sortOrder: OrderType = .asce)-> [[String:Any]] {
+        return (try? self.getAllItems(forItemGroup: sID, atItemCollectionID: id).sortMedia(sortKey, type: sortOrder).getEncodedDictionary()) ?? []
     }
 
 
@@ -720,7 +720,7 @@ public class DownloadManager: NSObject{
             obj.object = object
         }
         if let  pureID = pureID {
-            obj.group = MediaGroup.get(usingEpisodeID: pureID)
+            obj.group = MediaGroup.get(usingItemID: pureID)
         }
 
         return obj
@@ -801,7 +801,7 @@ extension DownloadManager: URLSessionDelegate, URLSessionDownloadDelegate {
             UserDefaults.standard.removeObject(forKey: "\(d.mediaId ?? "")")
         }
         if let  pureID = pureID {
-            let group = MediaGroup.get(usingEpisodeID: pureID)
+            let group = MediaGroup.get(usingItemID: pureID)
             obj.group = group
             UserDefaults.standard.removeObject(forKey: "\(d.mediaId ?? "")_group")
         }
@@ -941,5 +941,55 @@ extension URLSessionTask {
         let components = mediaId?.components(separatedBy: "_") ?? []
         guard components.count > 1 else {return .movie}
         return components[1] == MediaManager.MediaType.movie.version_3_value ? .movie : .series
+    }
+}
+
+// MARK: - Deprecated names
+// The old movie / episode / season / series names, kept so host code that calls them still compiles.
+// Each one only forwards to the generic name.
+public extension DownloadManager {
+    @available(*, deprecated, renamed: "getDownloadedStandaloneItem(_:)")
+    func getDownloadedMovie(_ id: String)-> DownloadedMedia?{
+        return getDownloadedStandaloneItem(id)
+    }
+
+    @available(*, deprecated, renamed: "getDownloadedItem(_:itemGroupId:itemCollectionId:)")
+    func getDownloadedEpisode(_ id: String, seasonId: String, tvShowId: String)-> DownloadedMedia?{
+        return getDownloadedItem(id, itemGroupId: seasonId, itemCollectionId: tvShowId)
+    }
+
+    @available(*, deprecated, renamed: "standaloneItemIsDownloaded(_:)")
+    func movieIsDownloaded(_ id : String)->Bool {
+        return standaloneItemIsDownloaded(id)
+    }
+
+    @available(*, deprecated, renamed: "itemIsDownloaded(_:itemGroup:itemCollection:)")
+    func episodeIsDownloaded(_ id : String, season: String, serise: String)->Bool {
+        return itemIsDownloaded(id, itemGroup: season, itemCollection: serise)
+    }
+
+    @available(*, deprecated, renamed: "getAllMedia(forItemCollection:)")
+    func getAllMedia(ForSerise seriesID: String) throws -> [DownloadedMedia]{
+        return try getAllMedia(forItemCollection: seriesID)
+    }
+
+    @available(*, deprecated, renamed: "getAllItems(forItemGroup:atItemCollectionID:)")
+    func getAllEpisodes(forSeason sID: String, atSeriesID id: String)throws -> [DownloadedMedia] {
+        return try getAllItems(forItemGroup: sID, atItemCollectionID: id)
+    }
+
+    @available(*, deprecated, renamed: "getAllItemGroupsDecoded(forItemCollection:sortKey:sortOrder:)")
+    func getAllSeasonsDecoded(forSeries id: String,
+                              sortKey : MediaSortKey = .id,
+                              sortOrder: OrderType = .asce)-> [[String:Any]] {
+        return getAllItemGroupsDecoded(forItemCollection: id, sortKey: sortKey, sortOrder: sortOrder)
+    }
+
+    @available(*, deprecated, renamed: "getAllItemsDecoded(forItemGroup:atItemCollectionID:sortKey:sortOrder:)")
+    func getAllEpisodesDecoded(forSeason sID: String,
+                               atSeriesID id: String,
+                               sortKey : MediaSortKey = .id,
+                               sortOrder: OrderType = .asce)-> [[String:Any]] {
+        return getAllItemsDecoded(forItemGroup: sID, atItemCollectionID: id, sortKey: sortKey, sortOrder: sortOrder)
     }
 }

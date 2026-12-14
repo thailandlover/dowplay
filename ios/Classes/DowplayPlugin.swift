@@ -178,7 +178,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
         if let myArgs = args as? [String: Any],
            let media_id : String = myArgs["media_id"] as? String {
-            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedMovie(media_id)
+            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedStandaloneItem(media_id)
             
             if(results != nil){
                 result([results?.getObjectAsJSONDictionary()])
@@ -199,7 +199,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
            let media_id : String = myArgs["media_id"] as? String,
            let item_collection_id : String = myArgs["tvshow_id"] as? String,
            let item_group_id : String = myArgs["season_id"] as? String{
-            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedEpisode(media_id, seasonId: item_group_id, tvShowId: item_collection_id)
+            let results: DownloadedMedia? = DownloadManager.shared.getDownloadedItem(media_id, itemGroupId: item_group_id, itemCollectionId: item_collection_id)
             if(results != nil){
                 result([results?.getObjectAsJSONDictionary()])
             } else {
@@ -239,7 +239,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
         if let myArgs = args as? [String: Any],
            let tvShowId : String = myArgs["tvshow_id"] as? String {
-            let downloadsList : [[String : Any]] = DownloadManager.shared.getAllSeasonsDecoded(forSeries: tvShowId)
+            let downloadsList : [[String : Any]] = DownloadManager.shared.getAllItemGroupsDecoded(forItemCollection: tvShowId)
             result(downloadsList)
         } else {
             print("iOS could not extract flutter arguments in method: (tvShowSeasonsDownloadList)")
@@ -254,7 +254,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         if let myArgs = args as? [String: Any],
            let tvShowId : String = myArgs["tvshow_id"] as? String,
            let seasonId : String = myArgs["season_id"] as? String{
-            let downloadsList : [[String : Any]] = DownloadManager.shared.getAllEpisodesDecoded(forSeason: seasonId, atSeriesID: tvShowId)
+            let downloadsList : [[String : Any]] = DownloadManager.shared.getAllItemsDecoded(forItemGroup: seasonId, atItemCollectionID: tvShowId)
             result(downloadsList)
         } else {
             print("iOS could not extract flutter arguments in method: (seasonEpisodesDownloadList)")
