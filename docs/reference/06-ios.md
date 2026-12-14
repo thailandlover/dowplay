@@ -87,12 +87,25 @@ Location `example/ios/RunnerTests/`:
 
 | File | Tests | Covers |
 | --- | --- | --- |
-| `DownloadManagerTests.swift` | 31 | downloads against a local HTTP server: resume, stall, relaunch, 3-at-a-time limit, damaged index files, response key sets |
+| `DownloadManagerTests.swift` | 32 | downloads against a local HTTP server: resume, stall, relaunch, 3-at-a-time limit, damaged index files, response key sets; since B6 also `NilArgumentsTests` (every channel method answers `false` without arguments) |
 | `ResponseShapeSnapshotTests.swift` | 1 | prints the shapes of list entries (no assertions) |
 | `VideoPlayerSeekTests.swift` | 3 | the seek slider |
 | `LocalHTTPServer.swift` | 0 | test server |
 
-There are no Android tests and no Dart tests for the plugin API.
+Run: `xcodebuild test -workspace Runner.xcworkspace -scheme Runner -only-testing:RunnerTests -destination 'id=<simulator>'`
+from `example/ios` (36 tests on 2026-12-14).
+
+Dart and Android tests (added 2026-12-14, B11):
+
+| File | Tests | Covers | Run |
+| --- | --- | --- | --- |
+| `test/channel_contract_test.dart` | 14 | each `Dowplay` method sends this exact channel method and arguments, and returns the native answer unchanged | `flutter test` (see the note below) |
+| `test/public_names_test.dart` | 5 | old and new Dart names are the same types and send the same calls | same |
+| `example/android/app/src/androidTest/.../DatabaseHelperTest.kt` | 6 | the Android download index: saved rows come back in the lists (movie, show, season, episode), user/profile filter, status and progress types, delete, and an upgrade keeps every row (B9) | from `example/android`: `ANDROID_SERIAL=<emulator> gradle app:connectedDebugAndroidTest`. It deletes the example app's `downloader_db` on that device |
+
+Note: the plugin root `.dart_tool/package_config.json` was made by Flutter 3.41, so `flutter test` at the root
+needs `flutter pub get` first; on 2026-12-14 the tests were run as a temporary copy under `example/test/` with
+`flutter test --no-pub`. `example/test/widget_test.dart` is the old Flutter template and fails (B20).
 
 ## Dead code (no caller outside its own declaration)
 
