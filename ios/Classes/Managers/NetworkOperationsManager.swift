@@ -21,7 +21,7 @@ class NetworkOperationsManager {
         if settings.apiVersion == 4 {
             self.version2API(media: media,settings: settings, updateTime: time, mediaDuration: duration)
         }else{
-            let link = settings.baseURL ?? "https://thekeeapp.com/api/v3/"
+            let link = settings.baseURL ?? ""
             if  let mediaId = media.remoteId{
                 var queryItems : [URLQueryItem] = []
                 queryItems.append(URLQueryItem(name: "duration", value: "\(duration)"))
@@ -43,7 +43,7 @@ class NetworkOperationsManager {
     }
     
     private func version2API(media: Media, settings: HostAppSettings, updateTime time: Double, mediaDuration duration: Double){
-        let link = settings.baseURL ?? "https://v4.kaayapp.com/api/"
+        let link = settings.baseURL ?? ""
         if var url = URL(string: link) {
             url.appendPathComponent(settings.baseType)
             url.appendPathComponent(settings.baseVersion)

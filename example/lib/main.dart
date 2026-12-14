@@ -54,9 +54,9 @@ class _MyAppState extends State<MyApp> {
       "translation": "العربية",
       "year": "2021",
       "cover_photo":
-          "https://thekee-m.gcdn.co/images06012022/uploads/media/movies/covers/2022-10-16/w0wGiEtcApEObeNk.png",
+          "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/movies/covers/2022-10-16/w0wGiEtcApEObeNk.png",
       "poster_photo":
-          "https://thekee-m.gcdn.co/images06012022/uploads/media/movies/posters/2021-11-13/cOKqU1ftE6HQbxv6.jpg",
+          "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/movies/posters/2021-11-13/cOKqU1ftE6HQbxv6.jpg",
       "tags": [
         {"id": 57, "title": "Kids"},
         {"id": 2, "title": "Comedy"},
@@ -68,38 +68,38 @@ class _MyAppState extends State<MyApp> {
           "id": 6019,
           "name": "Dan Castellaneta",
           "image":
-              "https://thekee-m.gcdn.co/images06012022/uploads/actors/6019/818ABOIVFVFMolTI.png"
+              "${LocalConfig.imageBaseUrl}/images06012022/uploads/actors/6019/818ABOIVFVFMolTI.png"
         },
         {
           "id": 25326,
           "name": "Yeardley Smith",
           "image":
-              "https://thekee-m.gcdn.co/images06012022/uploads/actors/2021-11-13/X477M3hjEfXSv7Um.png"
+              "${LocalConfig.imageBaseUrl}/images06012022/uploads/actors/2021-11-13/X477M3hjEfXSv7Um.png"
         },
         {
           "id": 10955,
           "name": "Nancy Cartwright",
           "image":
-              "https://thekee-m.gcdn.co/images06012022/uploads/actors/10955/kNrav6MXJYTdvQbg.png"
+              "${LocalConfig.imageBaseUrl}/images06012022/uploads/actors/10955/kNrav6MXJYTdvQbg.png"
         },
         {
           "id": 13727,
           "name": "Hank Azaria",
           "image":
-              "https://thekee-m.gcdn.co/images06012022/uploads/actors/13727/ae18InPvKS9MXDLC.png"
+              "${LocalConfig.imageBaseUrl}/images06012022/uploads/actors/13727/ae18InPvKS9MXDLC.png"
         },
         {
           "id": 25327,
           "name": "Tress MacNeille",
           "image":
-              "https://thekee-m.gcdn.co/images06012022/uploads/actors/2021-11-13/47A9foEusHXvvWv2.png"
+              "${LocalConfig.imageBaseUrl}/images06012022/uploads/actors/2021-11-13/47A9foEusHXvvWv2.png"
         }
       ],
       "director_info": {
         "id": 6593,
         "name": "David Silverman",
         "image":
-            "https://thekee-m.gcdn.co/images06012022/uploads/directors/2022-10-16/z16camhTHPAt1JMh.png"
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/directors/2022-10-16/z16camhTHPAt1JMh.png"
       },
       "is_favourite": false,
       "imdb_rating": "5.6",
@@ -177,7 +177,7 @@ class _MyAppState extends State<MyApp> {
       "title": "Episode 2",
       "order": "2",
       "poster_photo":
-          "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+          "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
       "duration": "10 min",
       "download_url":
           LocalConfig.episodeUrls[1],
@@ -197,7 +197,7 @@ class _MyAppState extends State<MyApp> {
         "title": "Episode 1",
         "order": "1",
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
             LocalConfig.episodeUrls[0],
@@ -215,7 +215,7 @@ class _MyAppState extends State<MyApp> {
         "title": "Episode 2",
         "order": "2",
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
             LocalConfig.episodeUrls[1],
@@ -233,7 +233,7 @@ class _MyAppState extends State<MyApp> {
         "title": "Episode 3",
         "order": "3",
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
             LocalConfig.episodeUrls[2],
@@ -251,7 +251,7 @@ class _MyAppState extends State<MyApp> {
         "title": "Episode 4",
         "order": "4",
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "duration": "10 min",
         "download_url":
             LocalConfig.episodeUrls[3],
@@ -284,13 +284,13 @@ class _MyAppState extends State<MyApp> {
         "end_year": "1967",
         "cover_photo": null,
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/posters/2020-07-01/UJP1JIdmnijsHDX2.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/posters/2020-07-01/UJP1JIdmnijsHDX2.jpg",
         "seasons": [
           {
             "id": 3236,
             "season_id": 3747,
             "poster_photo":
-                "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+                "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
             "cover_photo": null,
             "trailer_url": null,
             "season_number": "1",
@@ -314,7 +314,7 @@ class _MyAppState extends State<MyApp> {
         "id": 3236,
         "season_id": 3747,
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "cover_photo": null,
         "trailer_url": null,
         "season_number": "1",
@@ -454,7 +454,7 @@ class _MyAppState extends State<MyApp> {
       "title": "Episode 2",
       "order": "2",
       "poster_photo":
-          "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+          "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
       "duration": "10 min",
       "download_url":
           LocalConfig.episodeUrls[1],
@@ -485,13 +485,13 @@ class _MyAppState extends State<MyApp> {
         "end_year": "1967",
         "cover_photo": null,
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/posters/2020-07-01/UJP1JIdmnijsHDX2.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/posters/2020-07-01/UJP1JIdmnijsHDX2.jpg",
         "seasons": [
           {
             "id": 3236,
             "season_id": 3747,
             "poster_photo":
-                "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+                "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
             "cover_photo": null,
             "trailer_url": null,
             "season_number": "1",
@@ -515,7 +515,7 @@ class _MyAppState extends State<MyApp> {
         "id": 3236,
         "season_id": 3747,
         "poster_photo":
-            "https://thekee-m.gcdn.co/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
+            "${LocalConfig.imageBaseUrl}/images06012022/uploads/media/series/seasons/posters/2020-07-01/ZMx47Bf3sO03FprZ.jpg",
         "cover_photo": null,
         "trailer_url": null,
         "season_number": "1",

@@ -9,6 +9,9 @@ class LocalConfig {
   /// No trailing slash: Android appends "/" itself (WatchTimeReporter.kt:23).
   static const String apiBaseUrl = 'https://example.invalid';
 
+  /// Host of the sample cover, poster and cast images. No trailing slash.
+  static const String imageBaseUrl = 'https://example.invalid';
+
   static const String accessToken = 'PUT_ACCESS_TOKEN_HERE';
   static const String userId = '0';
   static const String profileId = '0';
