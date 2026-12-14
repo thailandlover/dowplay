@@ -64,8 +64,6 @@ class NetworkOperationsManager {
             request.httpMethod = "POST"
             request.allHTTPHeaderFields = headerDir
             request.httpBody = requestDir.queryFormattedString?.data(using: .utf8)
-            //request.httpBody = try? JSONSerialization.data(withJSONObject: requestDir,options: .fragmentsAllowed)
-            //session.dataTask(with: request).resume()
             session.dataTask(with: request) { d, response, error in
                 print(error)
                 if let data = d {

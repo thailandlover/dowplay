@@ -36,7 +36,6 @@ public class VideoPlayerSettingsViewController: UIViewController {
             audioGroup.headerTitle = "Audio"
             audioGroup.optionsList = audioGroupList?.options.map({SettingsOption(name: $0.displayName, selected: $0 == audioGroupList?.defaultOption)}).compactMap({$0}) ?? []
             
-//            [SettingsOption(name: "English"),SettingsOption(name: "Arabic")]
             audioGroup.didSelectOption = { index in
                 if let option = self.audioGroupList?.options[index] {
                     self.didChangeAudioOption(option)
@@ -64,12 +63,6 @@ public class VideoPlayerSettingsViewController: UIViewController {
         if let speedGroup = SettingsGroup.createFromNib(in: .packageBundle) {
             speedGroup.headerTitle = "Playback Speed"
             speedGroup.optionsList = speedValues.map({SettingsOption(name:"x\($0)", selected: $0 == 1)})
-            /*[SettingsOption(name: "x0.25"),
-                                      SettingsOption(name: "x0.5"),
-                                      SettingsOption(name: "x1"),
-                                      SettingsOption(name: "x1.25"),
-                                      SettingsOption(name: "x1.5"),
-                                      SettingsOption(name: "x2")]*/
             
             speedGroup.didSelectOption = { index in
                 self.didChangeSpeedOption(self.speedValues[index])
@@ -110,20 +103,9 @@ public class VideoPlayerSettingsViewController: UIViewController {
         UIView.animate(withDuration: 0.245) {
             self.view.alpha = 1
         } completion: {  done in
-            //self.view.removeFromSuperview()
-            //self.view.alpha = 1
         }
         
     }
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 
 }

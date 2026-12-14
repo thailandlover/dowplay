@@ -133,9 +133,6 @@ public struct DownloadedMedia : Codable{
     }
    
     
-//    var mediaDownloadName : String {
-//        return mediaType.rawValue + "/" + "\(mediaId)"
-//    }
     
     @discardableResult
     mutating func setUser(signature: String)->DownloadedMedia {
@@ -192,7 +189,6 @@ public enum MediaSortKey {
     case name
     case id
     case seasonNumber
-    //case episodeNumber
 }
 public  enum OrderType {
     case asce

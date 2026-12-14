@@ -78,7 +78,6 @@ class SSBadgeButton: UIButton {
     required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         self.addBadgeToButon(badge: nil)
-//        fatalError("init(coder:) has not been implemented")
     }
 }
 

@@ -140,9 +140,7 @@ public class VideoPlayerViewController: UIViewController {
         let sH = UIScreen.main.bounds.height
         let sW = UIScreen.main.bounds.width
         playerLayer.frame = CGRect(origin: .zero, size: CGSize(width: sH, height: sW))
-        //playerView.bounds
         playerLayer.videoGravity = .resizeAspect
-//        playerView.backgroundColor = .red
         
         self.setPlayingItemInfo()
         settingsController = VideoPlayerSettingsViewController(nibName: "VideoPlayerSettingsViewController", bundle: .packageBundle)
@@ -185,7 +183,6 @@ public class VideoPlayerViewController: UIViewController {
         }
         
         
-        //let ll = MPVolumeView(frame: CGRect(origin: .zero, size: CGSize(width: 40,height: 40)))
         
         if let stk = btn_airPlay.superview as? UIStackView {
             routerPickerView =  AVRoutePickerView(frame: CGRect(origin: .zero, size: btn_airPlay.bounds.size))
@@ -260,7 +257,6 @@ public class VideoPlayerViewController: UIViewController {
                 btn_download.tintColor = .systemOrange
                 if DownloadManager.shared.isDownloadingMediaWithIDSuspended(id, ofType: type){
                     btn_download.tag = -1
-//                    btn_download.alpha = 0.5
                     btn_download.tintColor = .red
                     if let progress = DownloadManager.shared.getDownloadProgress(ForMediaId: id, ofMediaType: type) {
                         
@@ -330,21 +326,6 @@ public class VideoPlayerViewController: UIViewController {
         self.checkNextPreviousButtonStatsu()
         
                                
-//        let isCastConnected = GCKCastContext.sharedInstance().sessionManager.hasConnectedSession()
-//        if isCastConnected {
-//            if((GCKCastContext.sharedInstance().sessionManager.currentSession?.remoteMediaClient?.mediaStatus) != nil){
-////                if let nvc = self.navigationController {
-////
-////                    nvc.popViewController(animated: true)
-////                }else{
-////                    self.dismiss(animated: true) {
-//                        self.startCastingVideo()
-////                    }
-////                }
-//            }
-//
-//
-//        }
         
     }
     
@@ -360,12 +341,10 @@ public class VideoPlayerViewController: UIViewController {
                 pipPossibleObservation = pipController.observe(\AVPictureInPictureController.isPictureInPicturePossible,
         options: [.initial, .new]) { [weak self] _, change in
                     // Update the PiP button's enabled state.
-                    //self?.pipButton.isEnabled = change.newValue ?? false
                     self?.btn_pip.isHidden = false
                 }
             } else {
                 // PiP isn't supported by the current device. Disable the PiP button.
-                //pipButton.isEnabled = false
                 btn_pip.isHidden = true
             }
     }
@@ -415,7 +394,6 @@ public class VideoPlayerViewController: UIViewController {
                         
 
             NotificationCenter.default.addObserver(self, selector: #selector(playerDidFinishPlaying(note:)), name: NSNotification.Name.AVPlayerItemDidPlayToEndTime, object: item)
-                //.addObserver(self, selector: "playerDidFinishPlaying:", name: AVPlayerItemDidPlayToEndTimeNotification, object: item)
             self.initSubtitleStyle(forItem: item)
             player.replaceCurrentItem(with: item)
             player.automaticallyWaitsToMinimizeStalling = item.isPlaybackBufferEmpty
@@ -465,24 +443,19 @@ public class VideoPlayerViewController: UIViewController {
     
     @IBAction func jumpForwardAction(_ sender : UIButton?) {
         let currentTime = self.player.currentTime().seconds
-        //let change : Int64 = 10000000000//Int64(10 * currentTime.timescale)
-        let newSecondes = currentTime + 10//CMTimeValue(currentTime.value + change)
-        //self.player.seek(to: CMTime(value: CMTimeValue(newSecondes), timescale: currentTime.timescale))
+        let newSecondes = currentTime + 10
         self.seekToSeconds(value: newSecondes)
         setTimerToHideControllers()
     }
     
     @IBAction func jumpBackwardAction(_ sender : UIButton?) {
         let currentTime = self.player.currentTime().seconds
-//        let change : Int64 = 10000000000
-        let newSecondes = currentTime - 10 //CMTimeValue(currentTime.value - change)
-//        self.player.seek(to: CMTime(value: CMTimeValue(newSecondes), timescale: currentTime.timescale))
+        let newSecondes = currentTime - 10
         self.seekToSeconds(value: newSecondes)
         setTimerToHideControllers()
     }
     
     @IBAction func nextAction(_ sender : UIButton?) {
-//        let nextItem = player.items()[playingIndex + 1]
         
         self.setPlayingInfoForCurrentMedia()
         player.pause()
@@ -537,9 +510,7 @@ public class VideoPlayerViewController: UIViewController {
         return []
     }
         
-//    @IBAction func seekAction(_ sender : UISlider, event : UIEvent) {
 
-//    }
     
     @IBAction func sliderDown(_ sender : Any?) {
         sliderTouched = true
@@ -627,8 +598,6 @@ public class VideoPlayerViewController: UIViewController {
    
     
     @IBAction func castAction(_ sender : UIButton) {
-//        GCKCastContext.sharedInstance().presentCastDialog()
-//        GCKCastContext.sharedInstance().
     }
     
     @IBAction func airPlayAction(_ sender : UIButton) {
@@ -684,7 +653,6 @@ public class VideoPlayerViewController: UIViewController {
         
     @IBAction func resizeAction(_ sender : UIButton) {
         playerLayer.videoGravity = playerLayer.videoGravity == .resizeAspect ? .resizeAspectFill : .resizeAspect
-        //playerLayer.videoGravity = .resizeAspect
     }
     
     @IBAction func pipAction(_ sender : UIButton) {
@@ -697,7 +665,6 @@ public class VideoPlayerViewController: UIViewController {
     
     @IBAction func downloadAction(_ sender : UIButton) {
         if btn_download.tag == 0 {
-            //        DownloadManager.shared.download(link: media?.urlToPlay ?? "")
             if let url = URL(string: media?.downloadURL ?? "") {
                 if(media?.type == .series){
                     let mediaGroup : MediaGroup = MediaGroup(showId: media?.mediaGroup?.showId as! String, seasonId: media?.mediaGroup?.seasonId as! String, episodeId: media?.remoteId as! String,seasonName: media?.mediaGroup?.seasonName as! String,showName: media?.mediaGroup?.showName as! String ,data: self.myReceivedMediaGroup)
@@ -716,12 +683,6 @@ public class VideoPlayerViewController: UIViewController {
         }else if btn_download.tag == 1 {
             //should Pause
             
-//            UIView.animate(withDuration: 0.24, delay: 0, options:.repeat , animations: {
-//                self.btn_download.alpha = self.blinkStatus ? 0 : 1
-//            }) { done in
-//                self.blinkStatus = !self.blinkStatus
-//            };
-            //btn_download.alpha = 0.5
             btn_download.tintColor = .red
             btn_download.tag = -1
             DownloadManager.shared.pauseDownload(forMediaId: media?.remoteId ?? "", ofType: media?.type ?? .movie)
@@ -749,7 +710,6 @@ public class VideoPlayerViewController: UIViewController {
             }else{
                 if viewsShouldBeHidden {
                     self.setTimerToHideControllers()
-                    // self.hideViews()
                 }
             }
             return
@@ -786,19 +746,12 @@ public class VideoPlayerViewController: UIViewController {
                     self.player.currentItem?.select(f, in: group)
                 }
                 
-//                if (media?.currentWatchTime ?? 0) > 0 {
-//                    self.showContinueFromWatchingTime()
-//                }
                 
                 
                 let sH = self.playerView.bounds.height
                 let sW = self.playerView.bounds.width
                 
-//                if UIDevice.current.userInterfaceIdiom == .pad{
                     playerLayer.frame = CGRect(origin: .zero, size: CGSize(width: sW, height: sH))
-//                }else{
-//                    playerLayer.frame = CGRect(origin: .zero, size: CGSize(width: sH, height: sW))
-//                }
                 
                 
                 
@@ -853,7 +806,6 @@ public class VideoPlayerViewController: UIViewController {
         seekTimeSlider.isEnabled = true
         btn_resize.isEnabled = true
         btn_cast.isEnabled = true
-//        btn_airPlay.isEnabled = true
         btn_pip.isEnabled = true
         btn_download.isEnabled = true
         btn_settings.isEnabled = true
@@ -886,7 +838,6 @@ public class VideoPlayerViewController: UIViewController {
          func hideControllerView(){
             if vi_controllers.bottomConstraint?.constant == 0 { // still visible
                 animator.animateTo(forView: vi_controllers, bottomConstant: -(UIScreen.main.bounds.height))
-//                animator.animateTo(forView: vi_controllers, bottomConstant: -(vi_controllers.frame.height + (UIScreen.main.bounds.height - vi_controllers.frame.origin.y)))
             }
         }
         
@@ -1015,61 +966,7 @@ public class VideoPlayerViewController: UIViewController {
  
     }
     
-//    func startCastingVideo(){
-//
-//        if let title : String = media?.title,
-//           let description : String = media?.subTitle,
-//           let posterPhoto : String = media?.subTitle,
-//           let mediaUrl : String = media?.urlToPlay
-//        {
-//            let playPosition : Double = 0
-//            let tMetadata:GCKMediaMetadata = GCKMediaMetadata(metadataType: GCKMediaMetadataType.movie)
-//            tMetadata.setString(title, forKey: kGCKMetadataKeyTitle)
-//            tMetadata.setString(description,
-//                                forKey: kGCKMetadataKeySubtitle)
-//            if let url = URL(string: posterPhoto) {
-//                tMetadata.addImage(GCKImage(url: url,
-//                                            width: 480,
-//                                            height: 360))
-//            }
-//            
-//            
-//            let url = URL.init(string: mediaUrl)
-//            guard let mediaURL = url else {
-//                print("invalid mediaURL")
-//                return
-//            }
-//            let mediaInfoBuilder = GCKMediaInformationBuilder.init(contentURL: mediaURL)
-//            mediaInfoBuilder.streamType = GCKMediaStreamType.buffered;
-//            mediaInfoBuilder.contentType = "video/mp4"
-//            mediaInfoBuilder.metadata = tMetadata;
-//            
-//            let tMediaInfo = mediaInfoBuilder.build()
-//            let tMediaLoadOption = GCKMediaLoadOptions()
-//            tMediaLoadOption.autoplay = true;
-//            let playedPos : TimeInterval = playPosition
-//            tMediaLoadOption.playPosition = playedPos;
-//            
-//            let sessionManager = GCKCastContext.sharedInstance().sessionManager
-//            if let request = sessionManager.currentSession?.remoteMediaClient?.loadMedia(tMediaInfo,with:tMediaLoadOption) {
-//                request.delegate = self
-//            }
-//            GCKCastContext.sharedInstance().presentDefaultExpandedMediaControls()
-//        }
-//        
-//    }
     
-//    func requestDidComplete(_ request: GCKRequest) {
-//        print(request)
-//    }
-//
-//    func request(_ request: GCKRequest, didAbortWith abortReason: GCKRequestAbortReason) {
-//        print(abortReason)
-//    }
-//
-//    func request(_ request: GCKRequest, didFailWithError error: GCKError) {
-//        print(error)
-//    }
     
 }
 
@@ -1102,7 +999,6 @@ extension VideoPlayerViewController {
     func setMediaList(mediaList: [Media], startingIndex : Int = 0, playOnStart : Bool = true){
         self.mediaQueue = mediaList
         self.playingIndex = startingIndex
-//        self.setPlayingItem()
     }
     
     public func getPlayingMediaInfo()->[String:Any?]{

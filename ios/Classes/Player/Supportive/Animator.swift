@@ -400,7 +400,6 @@ public class UOAnimator {
         
         let option = self.animationOptions ?? .curveEaseOut
         
-//        UnitOneSignature.print("animator v1.2", level: .infomative)
         UIView.animate(withDuration:duration,
                        delay: delay,
                        usingSpringWithDamping: damping,

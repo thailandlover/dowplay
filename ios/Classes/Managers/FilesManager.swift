@@ -480,7 +480,6 @@ extension FilesManager {
     //STEP TWO <Create the required folders>
     private func checkFolders(forItemCollection: Info, andItemGroupID: String){
         do{
-//        if let g = downloadedMedia.group {
             let itemCollectionFolder = String(format: "%@/%@/%@",MediaManager.MediaType.series.version_3_value,userSignature, forItemCollection.id)
             if !checkFolderExistance(dir: itemCollectionFolder) {
                 try fm.createDirectory(at: documentsDirectory.appendingPathComponent("DownloadCache")

@@ -32,9 +32,6 @@ extension UIView {
     @IBOutlet weak var leadingConstraint : NSLayoutConstraint?{
         set(value){
             
-//            if(value?.firstAttribute != .leading){
-//                Swift.print("Trying to assign not leading constaint to leading constraint")
-//            }
             
             objc_setAssociatedObject(self, &AssociatedKeys.leadingKey, value,  objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             

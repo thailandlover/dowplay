@@ -10,7 +10,7 @@ import Network
 
 
 
-public class DownloadManager: NSObject/*, ObservableObject */{
+public class DownloadManager: NSObject{
     public static var shared = DownloadManager()
     public static var backgroundCompletionHandler : (() -> Void)?
 
@@ -44,7 +44,6 @@ public class DownloadManager: NSObject/*, ObservableObject */{
         return tasks.filter({$0.state == .running}).count
     }
 
-//    @Published var tasks: [URLSessionTask] = []
     var tasks: [URLSessionTask] = []
 
     private var configed : Bool = false

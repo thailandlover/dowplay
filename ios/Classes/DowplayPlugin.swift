@@ -2,7 +2,6 @@ import Flutter
 import UIKit
 
 public class DowplayPlugin: NSObject, FlutterPlugin {
-    // let flutterViewController: UIViewController = (UIApplication.shared.delegate?.window??.rootViewController)!;
     
         /// The view controller to present the player over.
     ///
