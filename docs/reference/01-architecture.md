@@ -30,7 +30,7 @@ lib/dowplay_method_channel.dart   MethodChannelDowplay   (MethodChannel('dowplay
 
 - Dart side: `lib/dowplay.dart:6`, `lib/dowplay_platform_interface.dart:7`, `lib/dowplay_method_channel.dart:9-12`.
 - Android dispatch: `android/src/main/java/com/dowplay/dowplay/DowplayPlugin.java:77` (channel), `:119-303` (dispatch).
-- iOS dispatch: `ios/Classes/DowplayPlugin.swift:24-28` (channel), `:30-64` (dispatch).
+- iOS dispatch: `ios/Classes/DowplayPlugin.swift:23-27` (channel), `:29-63` (dispatch).
 
 ## Platforms
 
@@ -47,7 +47,7 @@ On both platforms the only way back to Dart is the `result` of the call. There i
 download progress.
 
 - Android: the deferred replies go through the static `DowplayPlugin.myResultCallback` (see [05-android.md](05-android.md)).
-- iOS: `result(...)` inside each handler (`ios/Classes/DowplayPlugin.swift:66-374`).
+- iOS: `result(...)` inside each handler (`ios/Classes/DowplayPlugin.swift:65-373`).
 
 ## Flow: play
 

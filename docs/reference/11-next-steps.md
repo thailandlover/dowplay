@@ -61,6 +61,9 @@ Internal, to check one by one before removal (search shows no use outside the de
 `Animator.uSessionTask_mediaID`, `VideoPlayerViewController` `playerShouldPerform`, `reStore`, `setDeviceOrientation`,
 `showContinueFromWatchingTime`, `blinkStatus`, `isFlap`, `isMale`, `isPortraint`, `queuePlayer`, `UserObject`,
 `DeviceOrientation`. (`OrderType.desc` shows no use but is a public enum case: keep.)
+**Done 2026-12-14** ([PLAN](PLAN.md) 1b.4): all removed except `jsonData` / `jsonFormattedString`, which sit in a
+`public extension Dictionary` and so are public: kept. `reStore`, `isFlap`, `isMale` and `isPortraint` were members of
+`UserObject` / `DeviceOrientation` and went with them.
 
 ### Commented-out code (lines inside comments that look like code)
 
@@ -71,11 +74,11 @@ Internal, to check one by one before removal (search shows no use outside the de
 | `A/DownloadCoordinator.kt` | 184 | 102, done in 1b.3 |
 | `A/DatabaseHelper.kt` | 67 | 32, done in 1b.3 |
 | `A/DownloadService.kt` | 33 | 20, done in 1b.3 |
-| `I/Player/VideoPlayerViewController.swift` | 147 | 92 |
-| `I/Player/Supportive/Animator.swift` | 190 | 29 |
-| `I/MediaManager.swift` | 23 | 13 |
-| `I/Managers/DownloadManager.swift` | 121 | 11 |
-| `I/Player/VideoPlayerSettingsViewController.swift` | 25 | 11 |
+| `I/Player/VideoPlayerViewController.swift` | 147 | 92, done in 1b.5 (104 lines removed, 2 trailing comments cut) |
+| `I/Player/Supportive/Animator.swift` | 190 | 29, done in 1b.5 (1 line removed; the rest are `///` usage examples) |
+| `I/MediaManager.swift` | 23 | 13, done in 1b.5 (15 lines removed) |
+| `I/Managers/DownloadManager.swift` | 121 | 11, done in 1b.5 (1 line removed, 1 inline comment cut; the rest explain code) |
+| `I/Player/VideoPlayerSettingsViewController.swift` | 25 | 11, done in 1b.5 (18 lines removed) |
 
 Proof for this kind needs no device: the file's code with comments stripped must be identical before and after
 (the same `strip` used for the phase-1 checks). Real explanatory comments stay; only commented-out code goes.
@@ -85,8 +88,8 @@ Proof for this kind needs no device: the file's code with comments stripped must
 1. Android: the two `*2.kt` files + `MyCrypto` (build, APK class list) — no device run. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.1).
 2. Android: the unused functions/constants above — build + one Android run (same `p1a-run.sh`). **Done 2026-12-14**.
 3. Android: commented-out code, file by file — stripped-code check only. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.3).
-4. iOS: internal unused items after one-by-one triage — build + iOS tests + one iOS run.
-5. iOS: commented-out code — stripped-code check only.
+4. iOS: internal unused items after one-by-one triage — build + iOS tests + one iOS run. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.4).
+5. iOS: commented-out code — stripped-code check only. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.5; it shared the 1b.4 iOS run).
 
 ## 3. Phase 2: public names
 
@@ -110,7 +113,7 @@ Renaming them means keeping the old ones as deprecated wrappers (the API doubles
 
 ### Swift (`public`, reachable from a host)
 
-- Types: `Season` (`public struct`, `DownloadedMedia.swift:195`): rename + `@available(*, deprecated, renamed:)` typealias
+- Types: `Season` (`public struct`, `DownloadedMedia.swift:183`): rename + `@available(*, deprecated, renamed:)` typealias
   (same pattern as `KeeUser`).
 - Enum cases: `MediaManager.MediaType.movie` / `.series`; `MediaSortKey.seasonNumber`. A case cannot get a typealias.
   Option: new cases are not possible without changing raw values; keep the cases, or add
@@ -151,7 +154,7 @@ Seen on the original code: 2026-12-13 batch 1.10 (episode, player button), batch
 old run 2 (movie, example buttons, paused 2 s after start). Not seen in other runs with the same steps (old run 3 and
 the new-code run finished). It is not limited to episodes or to the player button.
 Code: `DownloadManager.pauseDownload(forTaskID:)` calls `task.suspend()`, `resumeDownload(forTaskID:)` calls
-`task.resume()` on a background `URLSession` download task (`Managers/DownloadManager.swift:490-525`).
+`task.resume()` on a background `URLSession` download task (`Managers/DownloadManager.swift:489-524`).
 INFERENCE (not proven): `suspend()` on a background-session task is less reliable than
-`cancel(byProducingResumeData:)` + `downloadTask(withResumeData:)`, which the code already uses elsewhere (`:131`, `:317`).
+`cancel(byProducingResumeData:)` + `downloadTask(withResumeData:)`, which the code already uses elsewhere (`:130`, `:316`).
 A fix is a behaviour change: phase 4, owner's decision.

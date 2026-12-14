@@ -6,7 +6,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 
 | File | Declares | Role |
 | --- | --- | --- |
-| `DowplayPlugin.swift` | `public class DowplayPlugin` (`I/DowplayPlugin.swift:4`) | Channel entry point and dispatch. Finds the presenter through the key window of `connectedScenes` (:16-22). |
+| `DowplayPlugin.swift` | `public class DowplayPlugin` (`I/DowplayPlugin.swift:4`) | Channel entry point and dispatch. Finds the presenter through the key window of `connectedScenes` (:15-21). |
 | `MediaManager.swift` (was `MeidaManager.swift`, batch 1.4) | `public class MediaManager` (:12), `enum MediaAction` (:144), `enum MediaType: String, Codable` (:153) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
 | `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `Season` (:195), `MediaSortKey` (:200), `OrderType` (:206), `extension [DownloadedMedia]` (:211) | Download record and list entry. |
 | `Data Models/MediaGroup.swift` | `public struct MediaGroup: Codable` (:11) | Show/season/episode identity; stored in UserDefaults. |
@@ -38,30 +38,30 @@ HostAppSettings + UserSession travel with every call that needs the user.
 
 ## Download pipeline
 
-- Background session, id `"<bundle id>.background"` (`I/Managers/DownloadManager.swift:57-58`).
-- `config(useSettings:)` (`:85`) sets the user and restores pending downloads.
-- `startDownload` (`:98`) builds `taskId` (`:107`), stores the Flutter payload in UserDefaults
-  (`:116`), and starts the task, or queues it when 3 are running (`maxActiveDownloads`, `:39`;
-  check at `:122`).
-- The next queued item starts from `startNextInQueue` (`:197`).
-- Retry starts at 10 s and doubles up to 300 s (`:26-28`, `:260-261`).
+- Background session, id `"<bundle id>.background"` (`I/Managers/DownloadManager.swift:56-57`).
+- `config(useSettings:)` (`:84`) sets the user and restores pending downloads.
+- `startDownload` (`:97`) builds `taskId` (`:106`), stores the Flutter payload in UserDefaults
+  (`:115`), and starts the task, or queues it when 3 are running (`maxActiveDownloads`, `:39`;
+  check at `:121`).
+- The next queued item starts from `startNextInQueue` (`:196`).
+- Retry starts at 10 s and doubles up to 300 s (`:26-28`, `:259-260`).
 - A stall check runs every 30 s (`stallCheckInterval`, `:32`).
-- Progress events are posted on NotificationCenter (`:757`, `:759`) for the player's download
+- Progress events are posted on NotificationCenter (`:756`, `:758`) for the player's download
   button. Flutter is not notified; it polls.
-- On finish (`:763`) the payload is read back from UserDefaults (`:799`), the file is moved into
-  `DownloadCache`, and the key is removed (`:802`).
+- On finish (`:762`) the payload is read back from UserDefaults (`:798`), the file is moved into
+  `DownloadCache`, and the key is removed (`:801`).
 - The host app must forward `handleEventsForBackgroundURLSession` into
   `DownloadManager.backgroundCompletionHandler` (`example/ios/Runner/AppDelegate.swift:15-17`);
-  it is called in `urlSessionDidFinishEvents` (`ios/Classes/Managers/DownloadManager.swift:834-841`).
+  it is called in `urlSessionDidFinishEvents` (`ios/Classes/Managers/DownloadManager.swift:833-840`).
 
 ## Player
 
 - Loaded from the nib `"VideoPlayerViewController"` in the plugin bundle (`I/MediaManager.swift:39`).
-- On close (`viewWillDisappear`, `I/Player/VideoPlayerViewController.swift:438-448`): saves the
+- On close (`viewWillDisappear`, `I/Player/VideoPlayerViewController.swift:415-425`): saves the
   playing info, locks the orientation back to portrait, reports watch time **only when
-  streaming** (`localPath == nil`, `I/Player/VideoPlayerViewController.swift:442-444`), and
-  ends the wait in `MediaManager` (`complete = true`, `I/Player/VideoPlayerViewController.swift:447`).
-- Result to Flutter: `getPlayingInfo()` (:531-539), a list of `PlayingInfo`
+  streaming** (`localPath == nil`, `I/Player/VideoPlayerViewController.swift:419-421`), and
+  ends the wait in `MediaManager` (`complete = true`, `I/Player/VideoPlayerViewController.swift:424`).
+- Result to Flutter: `getPlayingInfo()` (:503-511), a list of `PlayingInfo`
   (`type`, `id` String, `duration`, `currentTime`; :12-17).
 - The host app returns `VideoPlayerViewController.orientationLock` from
   `supportedInterfaceOrientationsFor` (`example/ios/Runner/AppDelegate.swift:19-21`).
@@ -70,7 +70,7 @@ HostAppSettings + UserSession travel with every call that needs the user.
 
 All in `ios/Classes/Managers/NetworkOperationsManager.swift` (`NOM` below):
 - `updateWatchTime` (`NOM:19`) skips when `duration` or `time` is not > 0 (`NOM:20`).
-- `apiVersion == 4` is always set for play calls (`ios/Classes/DowplayPlugin.swift:82`, `ios/Classes/DowplayPlugin.swift:146`).
+- `apiVersion == 4` is always set for play calls (`ios/Classes/DowplayPlugin.swift:81`, `ios/Classes/DowplayPlugin.swift:145`).
   Then `version2API` (`NOM:45-79`) sends POST to `baseURL + "mobile" + "v4" + "watching/add"`,
   form body `media_type` (`movie`/`episode`), `profile_id`, `media_id`, `duration`, `time`;
   headers `Accept-Language`, `Authorization: Bearer <token>`. The token here is the `token`
@@ -95,5 +95,6 @@ There are no Android tests and no Dart tests for the plugin API.
 ## Dead code (no caller outside its own declaration)
 
 `MediaManager.mediaPlayerApplyAction`, `MediaManager.getDownloadingList`,
-`HostAppSettings.default_4`, `DownloadManager.pauseDownloadForAllMedia`, `UserObject`,
-`DeviceOrientation` / `setDeviceOrientation`. Listed in [BACKLOG.md](BACKLOG.md).
+`DownloadManager.pauseDownloadForAllMedia`: public, so kept (a host app may call them).
+The internal ones (`HostAppSettings.default_4`, `UserObject`, `DeviceOrientation` / `setDeviceOrientation` and others)
+were removed in batch 1b.4, and the commented-out code in batch 1b.5 ([PLAN](PLAN.md)). Listed in [BACKLOG.md](BACKLOG.md).
