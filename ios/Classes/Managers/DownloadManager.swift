@@ -101,13 +101,13 @@ public class DownloadManager: NSObject{
                               mediaGroup: MediaGroup?,
                               object: [String:Any]? = nil,
                               shouldStart : Bool = true)->URLSessionDownloadTask?  {
-        if !configed {return nil}
-        guard !sessionIsInvalid, DownloadManager.shared === self else {return nil}
+        if !configed { print("dowplay: startDownload ignored, config_downloader was not called"); return nil }
+        guard !sessionIsInvalid, DownloadManager.shared === self else { print("dowplay: startDownload ignored, the download session is not usable"); return nil }
         let taskId = "\(id)_\(type.version_3_value)_\(userSignature)" //mediaID format (3255_movie_12_34) or (36970_series_12_34)
 
         // Match on the media id too: the same media can come back with a freshly signed URL.
         if tasks.contains(where: {$0.mediaId == taskId || $0.originalRequest?.url == url}) {
-            return nil
+            print("dowplay: startDownload ignored, \(taskId) is already downloading"); return nil
         }
 
         // Keep the payload and the group reachable whenever the transfer actually starts.

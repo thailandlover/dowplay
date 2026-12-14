@@ -10,6 +10,7 @@
 
 import XCTest
 import Network
+import Flutter
 @testable import dowplay
 
 final class DownloadManagerTests: XCTestCase {
@@ -767,5 +768,24 @@ final class DownloadManagerTests: XCTestCase {
         DownloadManager.shared.cancelAll()
         try? FileManager.default.removeItem(at: FilesManager.shared.cache)
         spin(for: 0.2)
+    }
+}
+
+/// Every channel method that reads arguments must answer, even when Dart sends none
+/// (`startDownloadMovie(null)` does). Before B6 these calls never completed on iOS.
+final class NilArgumentsTests: XCTestCase {
+
+    func testEveryMethodAnswersFalseWithoutArguments() {
+        let methods = ["play_episode", "play_movie", "config_downloader", "get_download_movie",
+                       "get_download_episode", "start_download_movie", "start_download_episode",
+                       "pause_download", "resume_download", "cancel_download",
+                       "tvshow_seasons_downloads_list", "season_episodes_downloads_list"]
+        let plugin = DowplayPlugin()
+        for method in methods {
+            var answers: [Any?] = []
+            plugin.handle(FlutterMethodCall(methodName: method, arguments: nil)) { answers.append($0) }
+            XCTAssertEqual(answers.count, 1, "\(method) must answer exactly once")
+            XCTAssertEqual(answers.first as? Bool, false, "\(method) must answer false")
+        }
     }
 }

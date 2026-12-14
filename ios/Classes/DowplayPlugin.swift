@@ -64,7 +64,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func playItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["media_type"] as? String,
@@ -125,7 +125,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func playStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let title : String = myArgs["title"] as? String,
@@ -174,7 +174,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func getDownloadStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_id : String = myArgs["media_id"] as? String {
@@ -193,7 +193,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func getDownloadItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_id : String = myArgs["media_id"] as? String,
@@ -215,7 +215,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func configDownloader(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let user_id : String = myArgs["user_id"] as? String,
@@ -235,7 +235,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func itemCollectionItemGroupsDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let tvShowId : String = myArgs["tvshow_id"] as? String {
@@ -249,7 +249,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
 
     func itemGroupItemsDownloadList(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let tvShowId : String = myArgs["tvshow_id"] as? String,
@@ -264,7 +264,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func startDownloadStandaloneItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any]
         {
@@ -285,7 +285,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func startDownloadItem(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any]{
             
@@ -319,7 +319,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func pauseDownload(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["mediaType"] as? String,
@@ -335,7 +335,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func resumeDownload(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["mediaType"] as? String,
@@ -351,7 +351,7 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
     
     func cancelDownload(call: FlutterMethodCall,result: @escaping FlutterResult){
         guard let args = call.arguments else {
-            return
+            print("iOS got no arguments in method: (\(call.method))"); return result(false)
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["mediaType"] as? String,
