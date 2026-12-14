@@ -233,6 +233,9 @@ import java.security.SecureRandom
         Status.UNKNOWN: The status of the download is unknown or could not be determined.
         */
         val downloadData = DatabaseHelper(context).getDownloadInfoFromDB(media_id, media_type)
+        if (downloadData["status"] == DownloadManagerStatus.STATUS_SUCCESSFUL) {
+            return // already finished: nothing to resume, keep the file
+        }
         val downloadId = downloadData["download_id"]
         if (downloadId.toString().trim().isNotEmpty() && downloadId != null) {
             PRDownloader.resume(downloadId.toString().toInt())
