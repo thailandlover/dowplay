@@ -28,6 +28,8 @@ android {
         targetSdkVersion 35
         versionCode flutter.versionCode
         versionName flutter.versionName
+        // On-device tests of the plugin's download index (src/androidTest).
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -48,4 +50,9 @@ repositories {
 
 flutter {
     source '../..'
+}
+
+dependencies {
+    androidTestImplementation "androidx.test.ext:junit:1.2.1"
+    androidTestImplementation "androidx.test:runner:1.6.2"
 }
