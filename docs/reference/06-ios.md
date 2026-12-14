@@ -76,8 +76,10 @@ All in `ios/Classes/Managers/NetworkOperationsManager.swift` (`NOM` below):
   headers `Accept-Language`, `Authorization: Bearer <token>`. The token here is the `token`
   key of the play payload.
 - Otherwise (v3): GET `baseURL + "media/updateCurrentTime"` (`NOM:24-41`).
-- Fallback base URLs when `baseURL` is nil: v3 `https://thekeeapp.com/api/v3/` (`NOM:24`),
-  v4 `https://v4.kaayapp.com/api/` (`NOM:46`).
+- Fallback base URL when `baseURL` is nil: an empty string for v3 (`NOM:24`) and v4 (`NOM:46`).
+  v4: `URL(string: "")` is nil, so nothing is sent; v3: the URL has no host, so the request fails
+  on the device. Through the channel `baseURL` is never nil: both play handlers require
+  `api_base_url` (`DowplayPlugin.swift:74`, `:139`).
 
 ## Tests
 
