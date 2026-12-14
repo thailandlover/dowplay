@@ -1,0 +1,43 @@
+# What `pub publish` leaves out of the package.
+# A .pubignore replaces the root .gitignore when publishing, so its rules are repeated here first.
+
+# --- from .gitignore ---
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+.idea/
+pubspec.lock
+doc/api/
+.dart_tool/
+.packages
+build/
+*.dart.js
+*.js_
+*.js.deps
+*.js.map
+.flutter-plugins
+.flutter-plugins-dependencies
+.claude/
+*.jks
+
+# --- not needed by host apps ---
+# The example app, its tests and its local links / tokens.
+/example/
+# Maintainer docs (host developers read MIGRATION.md in the repository).
+/docs/
+# Dart tests of the plugin.
+/test/
+# Local Gradle state.
+.gradle/
+# Never ship local configuration, wherever it sits.
+local_config*.dart

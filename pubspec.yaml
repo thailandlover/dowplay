@@ -1,6 +1,9 @@
 name: dowplay
 description: DowPlay plugin project.
-version: 0.0.3
+version: 0.1.0
+# Blocks an accidental publish to the public pub.dev. Replaced by the private repository URL
+# (`onepub pub private`) only when the owner publishes.
+publish_to: none
 homepage:
 
 environment:
