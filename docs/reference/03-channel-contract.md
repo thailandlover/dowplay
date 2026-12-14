@@ -96,7 +96,7 @@ The spelling `mediaRetrivalType` and `SeriseInfo` is part of the contract. Do no
 ### `cancel_download`
 - Keys sent by Dart: `mediaId`, `mediaType`, `tvshowId`, `seasonId` (`lib/dowplay_method_channel.dart:90-95`).
 - Android reads only `mediaId`, `mediaType` (`A/DowplayPlugin.java:188-199`).
-- iOS requires all four to be Strings, even for a movie (`I/DowplayPlugin.swift:356-360`). If `tvshowId` or `seasonId` is null, it returns `false` and cancels nothing.
+- iOS requires `mediaType` and `mediaId` as Strings; `tvshowId` and `seasonId` must be Strings only when `mediaType` is not `"movie"` (`I/DowplayPlugin.swift:356-369`). If either is missing for an episode, it returns `false` and cancels nothing. Before 2026-12-14 (B5) a movie needed them too.
 - Result: the full downloads list.
 
 ### `get_download_movie`
