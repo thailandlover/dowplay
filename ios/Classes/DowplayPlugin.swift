@@ -355,13 +355,17 @@ public class DowplayPlugin: NSObject, FlutterPlugin {
         }
         if let myArgs = args as? [String: Any],
            let media_type : String = myArgs["mediaType"] as? String,
-           let itemCollectionId : String = myArgs["tvshowId"] as? String,
-           let seasonId : String = myArgs["seasonId"] as? String,
            let media_id : String = myArgs["mediaId"] as? String {
             if(media_type == "movie"){
+                // A movie has no show or season, so tvshowId / seasonId may be null here.
                 DownloadManager.shared.cancelMedia(withMediaId: media_id, forType: .movie)
-            } else {
+            } else if let itemCollectionId : String = myArgs["tvshowId"] as? String,
+                      let seasonId : String = myArgs["seasonId"] as? String {
                 DownloadManager.shared.cancelMedia(withMediaId: media_id,seasonId: seasonId,showId: itemCollectionId, forType: .series)
+            } else {
+                print("iOS could not extract flutter arguments in method: (cancelDownload)")
+                result(false)
+                return
             }
             
             let downloadsList : [[String : Any]] = DownloadManager.shared.getAllMediaDecoded()
