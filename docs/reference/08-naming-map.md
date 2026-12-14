@@ -36,7 +36,7 @@ Rules:
 | Name | Kind | Status |
 | --- | --- | --- |
 | `Dowplay`, its 13 methods | class / methods | PUBLIC |
-| `EpisodeMedia`, `MovieMedia`, `DownloadEpisode`, `DownloadMovie` + their file names | classes / import paths | PUBLIC |
+| `EpisodeMedia`, `MovieMedia`, `DownloadEpisode`, `DownloadMovie` + their file names | classes / import paths | PUBLIC; since batch 2.1 deprecated `typedef`s of `ItemMedia`, `StandaloneItemMedia`, `ItemDownload`, `StandaloneItemDownload` (new files of the same names). The old files and names stay |
 | `DowplayPlatform`, `MethodChannelDowplay` | classes | PUBLIC |
 | JSON keys in the models (`media_group`, `start_at`, ...) | values | BOUNDARY |
 

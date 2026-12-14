@@ -95,6 +95,9 @@ Proof for this kind needs no device: the file's code with comments stripped must
 
 ### Dart (`lib/`)
 
+**Done 2026-12-14** ([PLAN](PLAN.md#phase-2-generic-public-names) 2.1). The old files hold only the deprecated `typedef`s and
+forwarding functions and do not `export` the new files.
+
 | Today | New | Old name kept as |
 | --- | --- | --- |
 | `class MovieMedia` (`lib/MovieMedia.dart`) | `StandaloneItemMedia` (`lib/StandaloneItemMedia.dart`) | `@Deprecated typedef MovieMedia = StandaloneItemMedia;` in the old file, which also `export`s the new one |

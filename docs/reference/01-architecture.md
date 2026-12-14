@@ -52,7 +52,7 @@ download progress.
 ## Flow: play
 
 ```
-Dart playMovie(MovieMedia) ──'play_movie'──► native
+Dart playMovie(StandaloneItemMedia) ──'play_movie'──► native
   Android: Intent → CustomPlayerActivity; result stored, answered when the player closes
   iOS:     MediaManager.openMediaPlayer (async) waits until the player closes, then result(...)
 ◄── List of {id, type, duration, currentTime}, one per media the user watched

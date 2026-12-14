@@ -8,16 +8,25 @@ their code, which breaks the rule in [README.md](README.md).
 | Import path | Declares |
 | --- | --- |
 | `package:dowplay/dowplay.dart` | `class Dowplay` (`lib/dowplay.dart:6`) |
-| `package:dowplay/EpisodeMedia.dart` | `class EpisodeMedia` (`lib/EpisodeMedia.dart:7`), `episodeMediaFromJson`, `episodeMediaToJson` |
-| `package:dowplay/MovieMedia.dart` | `class MovieMedia` (`lib/MovieMedia.dart:7`), `movieMediaFromJson`, `movieMediaToJson` |
-| `package:dowplay/DownloadEpisode.dart` | `class DownloadEpisode` (`lib/DownloadEpisode.dart:7`), `downloadEpisodeFromJson`, `downloadEpisodeToJson` |
-| `package:dowplay/DownloadMovie.dart` | `class DownloadMovie` (`lib/DownloadMovie.dart:7`), `downloadMovieFromJson`, `downloadMovieToJson` |
+| `package:dowplay/ItemMedia.dart` | `class ItemMedia` (`lib/ItemMedia.dart:7`), `itemMediaFromJson`, `itemMediaToJson` |
+| `package:dowplay/StandaloneItemMedia.dart` | `class StandaloneItemMedia` (`lib/StandaloneItemMedia.dart:7`), `standaloneItemMediaFromJson`, `standaloneItemMediaToJson` |
+| `package:dowplay/ItemDownload.dart` | `class ItemDownload` (`lib/ItemDownload.dart:7`), `itemDownloadFromJson`, `itemDownloadToJson` |
+| `package:dowplay/StandaloneItemDownload.dart` | `class StandaloneItemDownload` (`lib/StandaloneItemDownload.dart:7`), `standaloneItemDownloadFromJson`, `standaloneItemDownloadToJson` |
+| `package:dowplay/EpisodeMedia.dart` | deprecated: `typedef EpisodeMedia = ItemMedia` (`lib/EpisodeMedia.dart:4`), `episodeMediaFromJson`, `episodeMediaToJson` forwarding to the new ones |
+| `package:dowplay/MovieMedia.dart` | deprecated: `typedef MovieMedia = StandaloneItemMedia` (`lib/MovieMedia.dart:4`), `movieMediaFromJson`, `movieMediaToJson` forwarding |
+| `package:dowplay/DownloadEpisode.dart` | deprecated: `typedef DownloadEpisode = ItemDownload` (`lib/DownloadEpisode.dart:4`), `downloadEpisodeFromJson`, `downloadEpisodeToJson` forwarding |
+| `package:dowplay/DownloadMovie.dart` | deprecated: `typedef DownloadMovie = StandaloneItemDownload` (`lib/DownloadMovie.dart:4`), `downloadMovieFromJson`, `downloadMovieToJson` forwarding |
 | `package:dowplay/dowplay_platform_interface.dart` | `abstract class DowplayPlatform` (`lib/dowplay_platform_interface.dart:7`) |
 | `package:dowplay/dowplay_method_channel.dart` | `class MethodChannelDowplay` (`lib/dowplay_method_channel.dart:9`) |
 
 Notes:
 - The file names are PascalCase (`EpisodeMedia.dart`), so the import paths themselves are part of the contract.
-- `DownloadMovie` and `DownloadEpisode` are not referenced by any file in `lib/`. The example app imports and builds them (`example/lib/main.dart:5-6`, `:32`, `:138`). Host apps may do the same, so they are public API.
+- Phase 2 batch 2.1 added the generic names. The old files stay and only hold deprecated `typedef`s and forwarding
+  functions; they do not `export` the new files, so an old import brings no new name into host code. A `typedef`
+  is the same type, so `MovieMedia(...)`, `MovieMedia.fromJson(...)` and passing it to `playMovie` work as before.
+  The only visible change: `runtimeType.toString()` gives the new name (nothing in `lib/` or the example uses it).
+  How to move to the new names: [MIGRATION.md](../MIGRATION.md).
+- `StandaloneItemDownload` and `ItemDownload` (the old `DownloadMovie` / `DownloadEpisode`) are not referenced by any file in `lib/`. The example app imports and builds them (`example/lib/main.dart:5-6`, `:32`, `:138`). Host apps may do the same, so they are public API.
 
 ## class Dowplay
 
@@ -25,8 +34,8 @@ All methods forward to `DowplayPlatform.instance` (`lib/dowplay.dart:6-62`).
 
 | Dart method (`lib/dowplay.dart`) | Channel method string (`lib/dowplay_method_channel.dart`) | Arguments sent |
 | --- | --- | --- |
-| `playEpisode(EpisodeMedia)` :7 | `play_episode` :17 | `media.toJson()` |
-| `playMovie(MovieMedia)` :11 | `play_movie` :24 | `media.toJson()` |
+| `playEpisode(ItemMedia)` (was `EpisodeMedia`) :7 | `play_episode` :17 | `media.toJson()` |
+| `playMovie(StandaloneItemMedia)` (was `MovieMedia`) :11 | `play_movie` :24 | `media.toJson()` |
 | `config(Map)` :15 | `config_downloader` :31 | the map as given; returns `Future<bool?>` |
 | `getDownloadsList()` :19 | `get_downloads_list` :38 | none |
 | `getTvShowSeasonsDownloadList(Map)` :23 | `tvshow_seasons_downloads_list` :46 | the map as given |

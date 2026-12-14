@@ -50,6 +50,7 @@ matches the saved one.
 | 8 (2026-12-13) | batches 1.1–1.14 | Not rerun: 1.14 changes no Android file | Lists and `get_download_*` the same once parsed (one missing space in `get_download_movie` sits exactly at a log line split: capture artifact, as in run 5); `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
 | 9 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.2 | Lists and `get_download_*` byte-identical to production (one extra `result : true` line, the example's launch print, fell into the first capture by timing); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:38, the movie 06:07 → 06:20 (rewound from its end, quirk 21) | Not rerun: 1b.1–1b.2 change no iOS file |
 | 10 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5 | Not rerun: 1b.3–1b.5 change no live Android line (1b.3 APK bytecode identical with line numbers masked) | Lists and `get_download_*` the same once parsed (one missing space in the movie's `watching.description` sits exactly at a log line split: capture artifact, as in runs 5 and 8); `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
+| 11 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1 | Lists and `get_download_*` the same as production once the 3 app launch lines that fell into the first capture by timing are dropped (engine and example prints, as in run 9); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:35, the movie 06:21 (rewound from its end, quirk 21). The emulator was pinned with `ANDROID_SERIAL` because a phone was also connected | Lists and `get_download_*` identical once parsed, no capture artifact this time; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -109,6 +110,8 @@ What a host app does when it moves to this version. No code change.
 2. Run `flutter clean` once. Without it, a machine that already has `ios/Pods/` fails to build
    with `Build input file cannot be found` ([08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14)).
    The next `flutter build` / `flutter run` runs `pod install` by itself.
+3. Optional: the old Dart and Swift names now show deprecation warnings (warnings only, the build does not
+   fail unless the host treats warnings as errors). Moving to the new names: [MIGRATION.md](../MIGRATION.md).
 
 ## Phase 1b: Dead code removal
 
@@ -140,6 +143,14 @@ Sources: [05-android.md](05-android.md#dead-code-no-live-caller), [06-ios.md](06
 
 Add generic Dart/Swift names. Keep every old name as an alias (`typedef` / `typealias`) so
 host code still compiles. Re-run and compare.
+
+Before starting, the owner searched the host app (2026-12-14): no Xcode or Gradle setting treats warnings as
+errors, `analysis_options.yaml` does not raise `deprecated_member_use`, and no CI runs `analyze` as fatal.
+So the deprecation warnings cannot break its build.
+
+| Batch | Change | Checks | Status |
+| --- | --- | --- | --- |
+| 2.1 | Dart: new files `StandaloneItemMedia.dart`, `ItemMedia.dart`, `StandaloneItemDownload.dart`, `ItemDownload.dart` (the old classes renamed, nothing else changed, same line count) with `standaloneItemMediaFromJson` / `...ToJson` and the 3 other pairs. The old files keep only `@Deprecated typedef` + forwarding `@Deprecated` functions, and do not `export` the new files (no new name reaches host code through an old import). `dowplay.dart`, `dowplay_platform_interface.dart`, `dowplay_method_channel.dart` use the new names (only the imports and the two parameter types changed). JSON keys, channel names and the 13 `Dowplay` methods unchanged | New `test/public_names_test.dart` (5 tests): old and new names are the same types, and `playMovie`, `playEpisode`, `startDownloadMovie`, `startDownloadEpisode` send byte-identical channel calls with either name; old JSON helpers give the same strings. Passes; a copy with one deliberate difference fails. Run from `example/` because the root `.dart_tool/package_config.json` was made by Flutter 3.41 and needs `flutter pub get` (not run). The example, left on the old names, builds on both platforms; `flutter analyze` shows only `deprecated_member_use` infos (plus 2 old `avoid_print`). Upgrade check run 11 | done |
 
 ## Phase 3: Library upgrades
 
