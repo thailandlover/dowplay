@@ -16,8 +16,7 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 | `ItemMedia.kt` (was `EpisodeMedia.kt`, batch 1.13) | `internal ItemMedia` (`A/ItemMedia.kt:9`) + nested `Info`, `MediaGroup`, `Item`, `ItemsIds`, `ItemGroup`, `ItemCollection`, `LastWatching`, `NextItem`, ... | Gson model of the episode payload. |
 | `WatchTimeReporter.kt` (was `RetrofitBuildRequest.kt`) | `WatchTimeReporter` (`A/WatchTimeReporter.kt:11`) | Builds Retrofit per call, sends watch time. |
 | `ApiService.kt` | `interface ApiService` (`A/ApiService.kt:11`) | Retrofit endpoint. |
-| `MyCrypto.java` | `MyCrypto` (`A/MyCrypto.java:13`) | Dead code (only call is inside a comment, `A/DowplayPlugin.java:121-125`). See [BACKLOG.md](BACKLOG.md). |
-| `EpisodeMedia2.kt`, `MovieMedia2.kt` | nothing | The whole file is a comment. |
+| `MyCrypto.java`, `EpisodeMedia2.kt`, `MovieMedia2.kt` | removed (batch 1b.1) | Were dead code / whole-file comments. |
 
 Resources: `android/src/main/res/` (4 layouts, 18 drawables, colors, strings, themes). View
 binding is on (`android/build.gradle:32-34`), so each layout file name produces a binding class
@@ -84,8 +83,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 
 | Item | Evidence |
 | --- | --- |
-| `MyCrypto` | only call is commented (`A/DowplayPlugin.java:121-125`) |
-| `EpisodeMedia2.kt`, `MovieMedia2.kt` | whole file in a comment |
+| `MyCrypto`, `EpisodeMedia2.kt`, `MovieMedia2.kt` | removed in batch 1b.1 |
 | `DownloadCoordinator.getDownloadMediaByDownloadID` (`A/DownloadCoordinator.kt:434`) | declaration is the only hit |
 | `DatabaseHelper.getMediaDownloadDataFromDB` (`A/DatabaseHelper.kt:530`) | declaration is the only hit |
 | `DatabaseHelper.checkIfMediaHasDataInMainTable` (`A/DatabaseHelper.kt:599`) | only call is commented (`A/DownloadService.kt:84-85`) |

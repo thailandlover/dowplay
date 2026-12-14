@@ -89,7 +89,7 @@ Proof for this kind needs no device: the file's code with comments stripped must
 
 ### Proposed batches for 1b
 
-1. Android: the two `*2.kt` files + `MyCrypto` (build, APK class list) — no device run.
+1. Android: the two `*2.kt` files + `MyCrypto` (build, APK class list) — no device run. **Done 2026-12-14** ([PLAN](PLAN.md) 1b.1).
 2. Android: the unused functions/constants above — build + one Android run (same `p1a-run.sh`).
 3. Android: commented-out code, file by file — stripped-code check only.
 4. iOS: internal unused items after one-by-one triage — build + iOS tests + one iOS run.

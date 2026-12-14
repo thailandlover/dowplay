@@ -126,6 +126,10 @@ Swift `public` items with no caller in the plugin stay unless the owner decides:
 
 Sources: [05-android.md](05-android.md#dead-code-no-live-caller), [06-ios.md](06-ios.md#dead-code-no-caller-outside-its-own-declaration), [BACKLOG.md](BACKLOG.md) B10. Removing `MyCrypto` does not remove its key from the git history (B1).
 
+| Batch | Removed | Size | Checks | Status |
+| --- | --- | --- | --- | --- |
+| 1b.1 | Android files `EpisodeMedia2.kt`, `MovieMedia2.kt` (whole file a comment) and `MyCrypto.java` (`DecryptExample` is package-private and `getSHA256` private, so nothing in it is callable from outside the package; its only call is in a comment, `DowplayPlugin.java:121-125`). The owner searched the host app: no `MyCrypto` in its Java/Kotlin code (the host's own Dart class `MyCrypto` is unrelated) | 3 files, 342 lines | APK built before and after: the class list differs only by `com/dowplay/dowplay/MyCrypto`; the other 78 plugin classes have identical bytecode (dexdump, string-pool indices and code addresses masked). No device run: no live line changes | done |
+
 ## Phase 2: Generic public names
 
 Add generic Dart/Swift names. Keep every old name as an alias (`typedef` / `typealias`) so

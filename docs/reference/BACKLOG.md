@@ -7,7 +7,7 @@ Status values: `open`, `decided`, `done`.
 
 | # | Issue | Evidence | Risk if left | Status |
 | --- | --- | --- | --- | --- |
-| B1 | Hard-coded AES key and IV in dead code | `android/src/main/java/com/dowplay/dowplay/MyCrypto.java:15-17`; only call is commented (`DowplayPlugin.java:121-125`) | Key material in the source | open |
+| B1 | Hard-coded AES key and IV in dead code | `android/src/main/java/com/dowplay/dowplay/MyCrypto.java:15-17`; only call is commented (`DowplayPlugin.java:121-125`) | Key material in the source | done (file removed, batch 1b.1). The key stays in the git history |
 | B2 | A keystore file sits in the repo root | `dowplay.jks`; not listed in `.gitignore`. Whether it is committed is UNKNOWN (git was not run). | Signing key exposure | open |
 | B3 | iOS stores the play payload, token included, in UserDefaults and in the download records, and returns it to Flutter in `object` | `ios/Classes/DowplayPlugin.swift:153` (`info: myArgs`), `ios/Classes/Managers/DownloadManager.swift:116` | Token at rest on the device | open |
 | B4 | Comments in Android contain what look like real `user_id` / `profile_id` values | `android/src/main/java/com/dowplay/dowplay/DowplayPlugin.java:128` | INFERENCE: personal data in source | open |
