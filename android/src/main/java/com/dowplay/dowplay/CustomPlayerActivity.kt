@@ -69,7 +69,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
     ///////////////////////////////////////////////////////////////////////////////////////////////
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        registerSystemBack()
         Log.d("current stats screen:", "onCreate")
         setContentView(viewBinding.root)
 
@@ -1066,11 +1066,11 @@ class CustomPlayerActivity() : AppCompatActivity() {
         addToWatchingListAPI()
     }
 
-    override fun onBackPressed() {
-        releasePlayer()
-        moveTaskToBack(true)
-        Log.d("current stats screen:", "onBackPressed")
-    }
+    // System back runs the on-screen back arrow, so the play result reaches Flutter. A dispatcher
+    // callback, unlike onBackPressed, is also called where predictive back is on (Android 16+).
+    private fun registerSystemBack() = onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() { Log.d("current stats screen:", "onBackPressed"); viewBinding.backButton.performClick() }
+    })
 
 
     private var playWhenReady = true
