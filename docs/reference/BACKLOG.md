@@ -15,7 +15,7 @@ Status values: `open`, `decided`, `done`.
 | B6 | iOS handlers never call `result` when arguments are nil | `ios/Classes/DowplayPlugin.swift:66-68` and every handler | Dart future hangs | open |
 | B7 | iOS group UserDefaults keys are never removed (key mismatch) | `ios/Classes/Managers/DownloadManager.swift:806` vs `ios/Classes/Data Models/MediaGroup.swift:57` | Slow UserDefaults growth | open |
 | B8 | Android `onBackPressed` does not answer the play call | `android/src/main/java/com/dowplay/dowplay/CustomPlayerActivity.kt:1069-1073` | Dart future may never complete | open |
-| B9 | Android database `onUpgrade` drops every table | `android/src/main/java/com/dowplay/dowplay/DatabaseHelper.kt:65-70` | Any future schema change wipes users' download index | open |
+| B9 | Android database `onUpgrade` drops every table | `android/src/main/java/com/dowplay/dowplay/DatabaseHelper.kt:65-70` | Any future schema change wipes users' download index | done 2026-12-14: `onUpgrade` no longer drops the tables; it is empty, with a comment to add one migration step per version. No effect today: the version is still `1`, so Android never calls it. Upgrade check run 14 |
 | B10 | Dead code on both platforms | [05-android.md](05-android.md#dead-code-no-live-caller), [06-ios.md](06-ios.md#dead-code-no-caller-outside-its-own-declaration) | Noise; no runtime effect | open |
 | B11 | No Android tests and no Dart tests for the plugin API | [06-ios.md](06-ios.md#tests) | Changes on Android cannot be checked automatically | open |
 | B12 | Docs in `docs/IOS_DOWNLOADS_FIX.md` are behind the code (test count) | the file says 27/28 tests; `DownloadManagerTests.swift` has 31 | Misleading docs | open |

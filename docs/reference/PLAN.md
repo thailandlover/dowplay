@@ -53,6 +53,7 @@ matches the saved one.
 | 11 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1 | Lists and `get_download_*` the same as production once the 3 app launch lines that fell into the first capture by timing are dropped (engine and example prints, as in run 9); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:35, the movie 06:21 (rewound from its end, quirk 21). The emulator was pinned with `ANDROID_SERIAL` because a phone was also connected | Lists and `get_download_*` identical once parsed, no capture artifact this time; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
 | 12 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1–2.2 | Lists and `get_download_*` the same as production once the example's launch line `result : true`, which fell into the first capture by timing, is dropped (as in run 9); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:48, the movie 06:29 (rewound from its end, quirk 21) | Lists and `get_download_*` identical once parsed; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode play. The first capture was cut by an AXe input block (tool); rerun after clearing it |
 | 13 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1–2.2, 3.1 | Lists and `get_download_*` the same as production once the example's launch line `result : true` is dropped (as in runs 9 and 12); fields identical; DB file byte-identical, files present with the same sizes. Airplane mode: the episode plays to 00:40, the movie 06:18 (rewound from its end, quirk 21) | Not rerun: 3.1 changes no iOS file |
+| 14 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1–2.2, 3.1, backlog B9 + B19 | Lists and `get_download_*` the same as production once the 3 app launch lines are dropped (as in run 11); fields identical; DB rows identical, DB file byte-identical, files present with the same sizes. Airplane mode: the episode plays to 00:37, the movie 06:17 (rewound from its end, quirk 21). The first install hit an emulator "Process system isn't responding" dialog (tool); redone from the snapshot | Not rerun: B9 changes no iOS file; B19 only swaps an unreachable fallback (iOS tests 35/35) |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -174,6 +175,13 @@ breaks without a clear cause, bisect then. PRDownloader is kept as it is.
 ## Phase 4: Backlog
 
 Items in [BACKLOG.md](BACKLOG.md), one decision at a time.
+
+| Item | Change | Checks | Status |
+| --- | --- | --- | --- |
+| B2 | `dowplay.jks` deleted (the owner ran `git rm`; no Gradle file used it); `.gitignore` ignores `*.jks` | Search: no reference to the file | done |
+| B13 | None: the token in the git history is identical to the one in `local_config.dart`, whose `exp` claim is 2024-05-01 | Compared locally, no network | closed |
+| B19 | Example image URLs read their host from `LocalConfig.imageBaseUrl` (the built strings are unchanged); `06-ios.md` reworded; iOS fallbacks at `NetworkOperationsManager.swift:24` and `:46` are now `""`. Through the channel both are unreachable (the play handlers require `api_base_url`) | No domain left in any file but the git-ignored `local_config.dart`. iOS tests 35/35, example builds on both platforms, `flutter analyze` only the old infos | done |
+| B9 | Android `DatabaseHelper.onUpgrade` no longer drops the 3 tables; it is empty with a comment. The database version stays `1`, so it is never called | Example builds. Upgrade check run 14. iOS untouched | done |
 
 ## Commits
 

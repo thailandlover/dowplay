@@ -68,7 +68,7 @@ SQLite (`android/src/main/java/com/dowplay/dowplay/DatabaseHelper.kt`):
 | Item | Value | Line |
 | --- | --- | --- |
 | Database name | `downloader_db` | :24 |
-| Database version | `1`. `onUpgrade` drops all tables and recreates them, so **raising the version deletes every user's download index**. | :25, :66-71 |
+| Database version | `1`. `onUpgrade` is empty since 2026-12-14 (B9; it used to drop all tables). Raising the version needs a migration step in `onUpgrade` (`if (oldVersion < 2) { ... }`), never a drop. | :25, :65-68 |
 | Tables | `downloader_table`, `seasons_table`, `episodes_table` | :28-30 |
 | Columns | `download_id`, `status`, `progress`, `video_path`, `name`, `media_type`, `media_id`, `media_data`, `episode_data`, `user_id`, `profile_id`, `season_id`, `episode_id`, `col_order` | :33-53 |
 | Schema | `onCreate` (`CREATE TABLE` statements) | :60-62 |
