@@ -13,7 +13,7 @@ no-behaviour-change refactor keeps every item here. Fixing one is a separate dec
 | 5 | iOS `cancel_download` returns `false` and cancels nothing when `tvshowId` or `seasonId` is null, even for a movie | `ios/Classes/DowplayPlugin.swift:356-360` |
 | 6 | iOS handlers never answer when `call.arguments` is nil | `ios/Classes/DowplayPlugin.swift:66-68` (same guard in every handler) |
 | 7 | iOS unknown method answers `false`; Android answers `notImplemented` | `ios/Classes/DowplayPlugin.swift:59-61`, `android/.../DowplayPlugin.java:218` |
-| 8 | iOS sort order `.asce` actually sorts descending (`>`) | `ios/Classes/Data Models/DownloadedMedia.swift:213` |
+| 8 | iOS sort order `.asce` actually sorts descending (`>`) | `ios/Classes/Data Models/DownloadedMedia.swift:216` |
 | 9 | iOS removes `"<taskId>_group"` but writes `"<episodeId>_series_group"`, so group keys are never removed | `ios/Classes/Managers/DownloadManager.swift:806`, `ios/Classes/Data Models/MediaGroup.swift:57` |
 | 10 | iOS reports watch time on close only while streaming, not for a downloaded file | `ios/Classes/Player/VideoPlayerViewController.swift:419-421` |
 | 11 | Android system back (`onBackPressed`) does not answer the play call; the on-screen back button does | `android/.../CustomPlayerActivity.kt:1069-1073` vs `:289-294` |

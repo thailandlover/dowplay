@@ -7,21 +7,21 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 | File | Declares | Role |
 | --- | --- | --- |
 | `DowplayPlugin.swift` | `public class DowplayPlugin` (`I/DowplayPlugin.swift:4`) | Channel entry point and dispatch. Finds the presenter through the key window of `connectedScenes` (:15-21). |
-| `MediaManager.swift` (was `MeidaManager.swift`, batch 1.4) | `public class MediaManager` (:12), `enum MediaAction` (:144), `enum MediaType: String, Codable` (:153) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
-| `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `Season` (:195), `MediaSortKey` (:200), `OrderType` (:206), `extension [DownloadedMedia]` (:211) | Download record and list entry. |
+| `MediaManager.swift` (was `MeidaManager.swift`, batch 1.4) | `public class MediaManager` (:12), `enum MediaAction` (:129), `enum MediaType: String, Codable` (:138) | Opens the player and waits for it to close. `MediaType` holds the stored raw values. |
+| `Data Models/DownloadedMedia.swift` | `enum MediaRetrivalType` (:10), `public struct DownloadedMedia: Codable` (:17), `ItemGroup` (:183, was `Season`, kept as a deprecated `typealias` at :188, batch 2.2), `MediaSortKey` (:191), `OrderType` (:196), `extension [DownloadedMedia]` (:201) | Download record and list entry. |
 | `Data Models/MediaGroup.swift` | `public struct MediaGroup: Codable` (:11) | Show/season/episode identity; stored in UserDefaults. |
 | `Data Models/HostAppSettings.swift` | `public struct HostAppSettings` (:11) | User, language, API base URL and version. |
 | `Data Models/UserSession.swift` (was `KeeUser.swift`, batch 1.7) | `public struct UserSession` (:11); deprecated `typealias KeeUser` (:21) | userID, profileID, token. |
 | `Data Models/Media.swift` | `public struct Media` (:10) | One playable item. |
-| `Managers/DownloadManager.swift` | `public class DownloadManager: NSObject` (:13), delegate extension (:755), `extension URLSessionTask` (:901) | Background session, tasks, queue (max 3), retry, stall watchdog, list building. |
-| `Managers/FilesManager.swift` | `public class FilesManager` (:11), `struct Info: Codable` (:597) | Every path on disk, state files with `.bak`/`.corrupt`. |
-| `Managers/NetworkOperationsManager.swift` | `class NetworkOperatinosManager` (:11, misspelled), `extension Dictionary` (:85) | Watch-time report. |
-| `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DownloadManagerError` (:1177, was `DonwloadManagerError`, kept as a deprecated `typealias` at :1190), `DebugLabel` (:1192), `DeviceOrientation` (:1234), `UserObject` (:1277) | The player screen. |
+| `Managers/DownloadManager.swift` | `public class DownloadManager: NSObject` (:13), delegate extension (:754), `extension URLSessionTask` (:900), deprecated old method names (:947, batch 2.2) | Background session, tasks, queue (max 3), retry, stall watchdog, list building. |
+| `Managers/FilesManager.swift` | `public class FilesManager` (:11), `struct Info: Codable` (:596) | Every path on disk, state files with `.bak`/`.corrupt`. |
+| `Managers/NetworkOperationsManager.swift` | `class NetworkOperationsManager` (:11), `public extension Dictionary` (:83) | Watch-time report. |
+| `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DownloadManagerError` (:1028, was `DonwloadManagerError`, kept as a deprecated `typealias` at :1041), `DebugLabel` (:1043). `DeviceOrientation` and `UserObject` removed in batch 1b.4 | The player screen. |
 | `Player/VideoPlayerSettingsViewController.swift` | `public class VideoPlayerSettingsViewController` (:11) | Audio / subtitle / speed panel. |
 | `Player/SettingsGroup.swift`, `Player/SettingsOptionView.swift` | `SettingsGroup` (:10), `SettingsOptionView` (:10), `SettingsOption` (:56) | Settings UI, loaded from xibs. |
-| `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:86), `extension Bundle` (:105) | Helpers; `globalPackageBundle = "org.cocoapods.dowplay"` (:5). |
-| `Player/Supportive/Animator.swift` | `AssociatedKeys` (:12), `UOAnimator` (:44), `ConstraintsWrapper` (:584), `ThreadObjectWrapper` (:598) | Animation helper. |
-| `Player/Supportive/UIExtensions.swift` | `NibLoadable` (:118) and UIKit extensions | Nib loading by class name (:129). |
+| `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:85), `extension Bundle` (:104) | Helpers; `globalPackageBundle = "org.cocoapods.dowplay"` (:5). |
+| `Player/Supportive/Animator.swift` | `AssociatedKeys` (:12), `UOAnimator` (:42), `ConstraintsWrapper` (:581), `ThreadObjectWrapper` (:595) | Animation helper. |
+| `Player/Supportive/UIExtensions.swift` | `NibLoadable` (:115) and UIKit extensions | Nib loading by class name (:125). |
 
 ## Relationships
 

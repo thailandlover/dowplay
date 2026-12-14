@@ -113,8 +113,13 @@ the example, left on the old names, must still build (it then shows deprecation 
 
 Decision needed: the 13 `Dowplay` methods (`playMovie`, `startDownloadEpisode`, ...) also carry movie/episode words.
 Renaming them means keeping the old ones as deprecated wrappers (the API doubles for a while).
+Owner's decision (2026-12-14): keep them as they are for now.
 
 ### Swift (`public`, reachable from a host)
+
+**Done 2026-12-14** ([PLAN](PLAN.md#phase-2-generic-public-names) 2.2) for `Season`, the `DownloadManager` methods,
+`MediaGroup.get(usingEpisodeID:)` and `FilesManager` (renamed with no alias: proven unreachable). Kept as they are, by the
+owner's decision: the enum cases and the `MediaGroup` properties (stored keys).
 
 - Types: `Season` (`public struct`, `DownloadedMedia.swift:183`): rename + `@available(*, deprecated, renamed:)` typealias
   (same pattern as `KeeUser`).

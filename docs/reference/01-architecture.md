@@ -24,7 +24,7 @@ lib/dowplay_method_channel.dart   MethodChannelDowplay   (MethodChannel('dowplay
 │ DowplayPlugin.swift ── dispatch ──┬─► MediaManager ─► VideoPlayerViewController
 │                                   └─► DownloadManager (background URLSession)
 │                                          └─► FilesManager (files on disk)│
-│ VideoPlayerViewController ─► NetworkOperatinosManager (watch time)       │
+│ VideoPlayerViewController ─► NetworkOperationsManager (watch time)       │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 

@@ -29,7 +29,7 @@ element list) by `get_download_movie` / `get_download_episode`.
 | `tempPath` | absolute file path | file URL string (only present when set) |
 | `name`, `mediaType`, `mediaId` | yes | yes (`mediaType` is `"movie"` or `"series"`) |
 | `object` | movie only: `{media_id, sub_title, profile_id, url, user_id, media_type, title, info}` (`A/DatabaseHelper.kt:314-328`) | the payload Flutter sent when the download started (removed when nil) |
-| `group` | series only: `{episodeId:"", showId, seasonName:"", showName, seasonId:"", info: media_group}` (`A/DatabaseHelper.kt:329-343`) | `{showId, seasonId, episodeId, seasonName, showName, info}` (`I/Data Models/MediaGroup.swift:72-81`) |
+| `group` | series only: `{episodeId:"", showId, seasonName:"", showName, seasonId:"", info: media_group}` (`A/DatabaseHelper.kt:329-343`) | `{showId, seasonId, episodeId, seasonName, showName, info}` (`I/Data Models/MediaGroup.swift:77-86`) |
 
 The spelling `mediaRetrivalType` and `SeriseInfo` is part of the contract. Do not correct it.
 
@@ -71,12 +71,12 @@ The spelling `mediaRetrivalType` and `SeriseInfo` is part of the contract. Do no
 ### `tvshow_seasons_downloads_list`
 - Key: `tvshow_id`.
 - Android: `A/DowplayPlugin.java:124-131`. Entries have `progress: 0`, `status: 0`, `mediaRetrivalType: "SeasonInfo"`, `mediaId: <seasonId>`, `mediaType: "series"` (`A/DatabaseHelper.kt:378-383`).
-- iOS: `getAllSeasonsDecoded(forSeries:)` (`I/DowplayPlugin.swift:236-248`).
+- iOS: `getAllItemGroupsDecoded(forItemCollection:)` (was `getAllSeasonsDecoded(forSeries:)`, batch 2.2) (`I/DowplayPlugin.swift:236-248`).
 
 ### `season_episodes_downloads_list`
 - Keys: `tvshow_id`, `season_id`.
 - Android: `A/DowplayPlugin.java:133-140`. Entries: `mediaRetrivalType: "EpisodeInfo"`, `mediaType: "series"`, `mediaId: <episodeId>`, `object: {profile_id, media_type, user_id, media_group, info}`, `group: {showId, seasonId, showName, seasonName:"", episodeId, info}` (`A/DatabaseHelper.kt:451-492`).
-- iOS: `getAllEpisodesDecoded(forSeason:atSeriesID:)` (`I/DowplayPlugin.swift:250-263`).
+- iOS: `getAllItemsDecoded(forItemGroup:atItemCollectionID:)` (was `getAllEpisodesDecoded(forSeason:atSeriesID:)`, batch 2.2) (`I/DowplayPlugin.swift:250-263`).
 
 ### `start_download_movie`
 - Keys read: Android parses the map into `StandaloneItemMedia` (was `MovieMedia`, batch 1.12) and uses `info.download_url`, `title`, `media_type`, `media_id`, `user_id`, `profile_id` (`A/DowplayPlugin.java:142-149`). iOS force-casts `url`, `media_id` (must be an Int in a String), `title` (`I/DowplayPlugin.swift:271-273`).

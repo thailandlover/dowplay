@@ -76,3 +76,39 @@ await Dowplay().playMovie(media);
 - Deprecation warnings do not stop a build. They only fail one if your project treats warnings as
   errors, for example `deprecated_member_use: error` in `analysis_options.yaml` or
   `flutter analyze --fatal-infos` in CI.
+
+## Swift (iOS)
+
+Only matters if your iOS code calls dowplay directly. The usual `AppDelegate` hooks did not change:
+`DownloadManager.shared`, `DownloadManager.backgroundCompletionHandler`, `saveDownloadStatus()` and
+`VideoPlayerViewController.orientationLock`.
+
+| Old (deprecated) | New |
+| --- | --- |
+| `Season` | `ItemGroup` |
+| `DownloadManager.getDownloadedMovie(_:)` | `getDownloadedStandaloneItem(_:)` |
+| `DownloadManager.getDownloadedEpisode(_:seasonId:tvShowId:)` | `getDownloadedItem(_:itemGroupId:itemCollectionId:)` |
+| `DownloadManager.movieIsDownloaded(_:)` | `standaloneItemIsDownloaded(_:)` |
+| `DownloadManager.episodeIsDownloaded(_:season:serise:)` | `itemIsDownloaded(_:itemGroup:itemCollection:)` |
+| `DownloadManager.getAllMedia(ForSerise:)` | `getAllMedia(forItemCollection:)` |
+| `DownloadManager.getAllEpisodes(forSeason:atSeriesID:)` | `getAllItems(forItemGroup:atItemCollectionID:)` |
+| `DownloadManager.getAllSeasonsDecoded(forSeries:sortKey:sortOrder:)` | `getAllItemGroupsDecoded(forItemCollection:sortKey:sortOrder:)` |
+| `DownloadManager.getAllEpisodesDecoded(forSeason:atSeriesID:sortKey:sortOrder:)` | `getAllItemsDecoded(forItemGroup:atItemCollectionID:sortKey:sortOrder:)` |
+| `MediaGroup.get(usingEpisodeID:)` | `MediaGroup.get(usingItemID:)` |
+
+Xcode offers a fix-it on each warning that applies the new name.
+
+Before:
+
+```swift
+let done = DownloadManager.shared.episodeIsDownloaded(id, season: seasonId, serise: showId)
+```
+
+After:
+
+```swift
+let done = DownloadManager.shared.itemIsDownloaded(id, itemGroup: seasonId, itemCollection: showId)
+```
+
+Not renamed: the `MediaManager.MediaType` cases (`.movie`, `.series`), `MediaSortKey.seasonNumber`, and the
+`MediaGroup` properties (`showId`, `seasonId`, `episodeId`, `seasonName`, `showName`).
