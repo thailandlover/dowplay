@@ -1,5 +1,5 @@
-import 'package:dowplay/EpisodeMedia.dart';
-import 'package:dowplay/MovieMedia.dart';
+import 'package:dowplay/ItemMedia.dart';
+import 'package:dowplay/StandaloneItemMedia.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -12,14 +12,14 @@ class MethodChannelDowplay extends DowplayPlatform {
   final methodChannel = const MethodChannel('dowplay');
 
   @override
-  Future<dynamic> playEpisode(EpisodeMedia media) async {
+  Future<dynamic> playEpisode(ItemMedia media) async {
     final dynamic result = await methodChannel.invokeMethod<dynamic>(
         'play_episode', media.toJson());
     return result;
   }
 
   @override
-  Future<dynamic> playMovie(MovieMedia media) async {
+  Future<dynamic> playMovie(StandaloneItemMedia media) async {
     final dynamic result =
         await methodChannel.invokeMethod<dynamic>('play_movie', media.toJson());
     return result;

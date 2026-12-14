@@ -1,14 +1,14 @@
-import 'package:dowplay/EpisodeMedia.dart';
-import 'package:dowplay/MovieMedia.dart';
+import 'package:dowplay/ItemMedia.dart';
+import 'package:dowplay/StandaloneItemMedia.dart';
 
 import 'dowplay_platform_interface.dart';
 
 class Dowplay {
-  Future<dynamic> playEpisode(EpisodeMedia media) {
+  Future<dynamic> playEpisode(ItemMedia media) {
     return DowplayPlatform.instance.playEpisode(media);
   }
 
-  Future<dynamic> playMovie(MovieMedia media) {
+  Future<dynamic> playMovie(StandaloneItemMedia media) {
     return DowplayPlatform.instance.playMovie(media);
   }
 
