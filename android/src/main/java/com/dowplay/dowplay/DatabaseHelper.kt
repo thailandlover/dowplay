@@ -64,7 +64,9 @@ class DatabaseHelper(innerContext: Context) :
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Never drop tables here: they hold the users' downloads.
-        // Add one ALTER/CREATE step per version, e.g. if (oldVersion < 2) { ... }
+        // Raising DATABASE_VERSION needs one migration step per version, for example:
+        // if (oldVersion < 2) { db.execSQL("ALTER TABLE ... ADD COLUMN ...") }
+        // Android calls this only when DATABASE_VERSION goes up; it is 1 today.
     }
 
     fun saveDownloadDataInDB(
