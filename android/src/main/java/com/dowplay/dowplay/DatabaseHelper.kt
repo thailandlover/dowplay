@@ -63,10 +63,8 @@ class DatabaseHelper(innerContext: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $main_table")
-        db.execSQL("DROP TABLE IF EXISTS $item_groups_table")
-        db.execSQL("DROP TABLE IF EXISTS $items_table")
-        onCreate(db)
+        // Never drop tables here: they hold the users' downloads.
+        // Add one ALTER/CREATE step per version, e.g. if (oldVersion < 2) { ... }
     }
 
     fun saveDownloadDataInDB(
