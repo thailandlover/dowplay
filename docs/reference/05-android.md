@@ -45,7 +45,10 @@ the older call then never gets an answer).
 
 Player answers from `returnDataAfterClosePlayer` (`A/CustomPlayerActivity.kt:278-281`), which
 runs on the back button (`:289-294`) and on closing the PiP window (`:1012-1017`). The system
-back (`onBackPressed`, `:1069-1073`) calls `moveTaskToBack` and does not answer.
+back is an `OnBackPressedCallback` registered in `onCreate` (`:72`, `:1069-1073`) that clicks that back
+button, so it answers and closes the player the same way (since 2026-12-14, B8). Before, `onBackPressed`
+called `moveTaskToBack`: the user landed on the home screen, nothing answered, no watch time was sent, and
+the stale player came back when the app was reopened.
 
 ## Download flow
 

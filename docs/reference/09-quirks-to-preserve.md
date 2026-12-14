@@ -16,7 +16,7 @@ no-behaviour-change refactor keeps every item here. Fixing one is a separate dec
 | 8 | iOS sort order `.asce` actually sorts descending (`>`) | `ios/Classes/Data Models/DownloadedMedia.swift:216` |
 | 9 | iOS removes `"<taskId>_group"` but writes `"<episodeId>_series_group"`, so group keys are never removed | `ios/Classes/Managers/DownloadManager.swift:806`, `ios/Classes/Data Models/MediaGroup.swift:57` |
 | 10 | iOS reports watch time on close only while streaming, not for a downloaded file | `ios/Classes/Player/VideoPlayerViewController.swift:419-421` |
-| 11 | Android system back (`onBackPressed`) does not answer the play call; the on-screen back button does | `android/.../CustomPlayerActivity.kt:1069-1073` vs `:289-294` |
+| 11 | ~~Android system back (`onBackPressed`) does not answer the play call; the on-screen back button does~~ Fixed 2026-12-14 (B8): system back clicks the on-screen back button | `android/.../CustomPlayerActivity.kt:72`, `:1069-1073` → `:289-294` |
 | 12 | Start-download URL key differs: Android `info.download_url`, iOS `url` (movies) | `android/.../DowplayPlugin.java:148`, `ios/Classes/DowplayPlugin.swift:271` |
 | 13 | Watch-time token: Android uses `access_token` from `config_downloader`; iOS uses `token` from the play payload | `android/.../CustomPlayerActivity.kt:986`, `ios/Classes/DowplayPlugin.swift:73`, `:80-81` |
 | 14 | Episode `media_type` sent to the server is `"episode"`, while the stored/returned value is `"series"` | `android/.../CustomPlayerActivity.kt:994`, `ios/Classes/MediaManager.swift:142-149` |
