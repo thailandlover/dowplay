@@ -56,12 +56,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     private var player: ExoPlayer? = null
 
-    /*
-     var videoUris = listOf(
-         Uri.parse("https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"),
-         Uri.parse("https://thekee.gcdn.co/video/m-159n/English/Animation&Family/Klaus.2019.1080pAr.mp4"),
-         Uri.parse("https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4")
-     )*/
     var videoMediaID = arrayOf<String>()
     var videoUris = arrayOf<String>()
     var videoTitle = arrayOf<String>()
@@ -69,10 +63,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     val standaloneItemType: String = "movie"
     val itemCollectionType: String = "series"
-    /*listOf(
-       "Video 1","Klaus","Video 2"
-    )*/
-    //var currentVideoIndex = 0
 
     lateinit var trackSelection: DefaultTrackSelector
 
@@ -101,11 +91,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 val rangeHeader = "bytes=$nextRangeStartBytes-${nextRangeStartBytes + 25 * 1024 * 1024 - 1}"
                 httpDataSource.setRequestProperty("Range", rangeHeader)
                 nextRangeStartBytes += 25 * 1024 * 1024
-                //old code mediaVersion v-1.3.1
-                /*val httpDataSource = DefaultHttpDataSource()
-                val rangeHeader = "bytes=$nextRangeStartBytes-${nextRangeStartBytes + 25 * 1024 * 1024 - 1}"
-                httpDataSource.setRequestProperty("Range", rangeHeader)
-                nextRangeStartBytes += 25 * 1024 * 1024*/
                 return httpDataSource
             }
         }
@@ -116,33 +101,16 @@ class CustomPlayerActivity() : AppCompatActivity() {
     private fun initializePlayer() {
         player = null
         /////////////////////////////
-        /*val loadControl: LoadControl = DefaultLoadControl.Builder()
-            .setAllocator(DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE))
-            .setBufferDurationsMs(
-                15000, // Min buffer duration
-                30000, // Max buffer duration
-                5000,  // Buffer for playback
-                5000   // Buffer for rebuffering
-            )
-            .setTargetBufferBytes(-1)
-            .setPrioritizeTimeOverSizeThresholds(true).build()*/
 
         trackSelection = DefaultTrackSelector(this).apply {
             setParameters(buildUponParameters().setMaxVideoSizeSd())
-            // Enable hardware acceleration
-            //setParameters(buildUponParameters().setRendererDisabled(C.TRACK_TYPE_VIDEO, false))
         }
         player = ExoPlayer.Builder(this)
-            //.setVideoScalingMode(2) //MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT
             .setAudioAttributes(AudioAttributes.DEFAULT, false)
             .setTrackSelector(trackSelection)
             .setMediaSourceFactory(chunkVideoStream())
-            //.setLoadControl(loadControl)
             .build()
             .also { exoPlayer ->
-                //val mediaItem = MediaItem.fromUri("https://thekee.gcdn.co/video/m-159n/English/Animation&Family/Klaus.2019.1080pAr.mp4")
-                //val mediaItem = MediaItem.fromUri("/data/user/0/com.dowplay.dowplay_example/files/downplay/qvapqtuqtd0fgokeenfelnqli.mp4")
-                //val mediaItemTest = MediaItem.fromUri("https://thekee.gcdn.co")
                 //////////////////////
 
                 val mediaItem = videoUris.map { MediaItem.fromUri(it) }
@@ -150,14 +118,11 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 exoPlayer.setMediaItems(mediaItem)
                 exoPlayer.seekToDefaultPosition(startVideoPosition)
 
-                // Set the wake mode to keep the player awake
-                //exoPlayer.setWakeMode(C.WAKE_MODE_LOCAL);
 
                 exoPlayer.prepare()
                 exoPlayer.play()
                 viewBinding.playerView.keepScreenOn = true
                 viewBinding.playerView.player = exoPlayer
-                //val bufferSize = 10 * 1024 * 1024 // 10 MB
                 player?.playWhenReady = true
             }
         seekToLastWatching()
@@ -170,18 +135,15 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 if (mediaType == standaloneItemType) {
                     standaloneItemMedia?.info?.watching?.currentTime?.toLong()?.let {
                         player?.seekTo(it * 1000)
-                        //print("B7b creent time :::: " + it * 1000)
                     }
                 } else if (mediaType == itemCollectionType) {
                     itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.watching?.currentTime?.toLong()
                         ?.let {
                             player?.seekTo(it * 1000)
-                            //print("B7b creent time :::: " + it * 1000)
                         }
                 }
             } else {
                 player?.seekTo(playbackPosition)
-                //print("B7b creent time :::: $playbackPosition")
             }
         }catch (e:Exception){
             Toast.makeText(
@@ -196,9 +158,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
     private fun playerEvent() {
         player?.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(@Player.State state: Int) {
-                /*if(player?.duration == player?.currentPosition){
-                    next()
-                }*/
                 when (state) {
                     Player.STATE_READY -> {
                         // The player is able to immediately play from its current position. The player will be playing if getPlayWhenReady() is true, and paused otherwise.
@@ -229,7 +188,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                     Player.STATE_ENDED -> {
                         // The player has finished playing the media.
                         viewBinding.playPauseButton.setImageResource(R.drawable.play_icon)
-                        //player?.pause()
                     }
                     else -> {
                         // Other things
@@ -301,15 +259,12 @@ class CustomPlayerActivity() : AppCompatActivity() {
         durationL: Double,
         currentTimeL: Double
     ) {
-        // if (mediaType == series) {
         val isIdNotFound = watchedMediaDataArray.none { it["id"] == idL }
 
         if (isIdNotFound) {
-            //println("ID $idToCheck not found in the array.")
             val result = lastMediaWatchingData(idL, typeMedia, durationL, currentTimeL)
             watchedMediaDataArray += result
         } else {
-            //println("ID $idToCheck found in the array.")
             for (map in watchedMediaDataArray) {
                 if (map["id"] == idL) {
                     map["duration"] = durationL
@@ -317,33 +272,13 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 }
             }
         }
-        //}
     }
 
     fun returnDataAfterClosePlayer() {
-        /*if (mediaType == movie) {
-            /*"{type: movie, duration: " + player?.duration?.div(1000)
-                .toString() + ", currentTime: " + (player?.currentPosition?.div(1000)).toString() + "}"*/
-
-            val result = lastMediaWatchingData(
-                standaloneItemMedia?.mediaID?.toInt() ?: 0,
-                standaloneItemType,
-                player?.duration?.div(1000)?.toDouble() ?: 0.0,
-                (player?.currentPosition?.div(1000))?.toDouble() ?: 0.0
-            )
-
-            var watchedItemArray: List<HashMap<String, Any>> = listOf(result)
-            if(DowplayPlugin.myResultCallback != null) {
-                DowplayPlugin.myResultCallback.success(watchedItemArray)
-                DowplayPlugin.myResultCallback = null
-            }
-        } else {*/
         if (DowplayPlugin.myResultCallback != null) {
-            //Log.d("Player Result::: ",watchedMediaDataArray.toString())
             DowplayPlugin.myResultCallback.success(watchedMediaDataArray)
             DowplayPlugin.myResultCallback = null
         }
-        // }
     }
 
     ////////////////////////////////////////////////////////////////////////////////
@@ -356,7 +291,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             addToWatchingListAPI()
             returnDataAfterClosePlayer()
             finishAndRemoveTask()
-            //finish()
         }
         viewBinding.fullScreenScale.setOnClickListener {
             vibratePhone()
@@ -470,8 +404,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             addToWatchingListAPI()
             startVideoPosition = (startVideoPosition - 1 + videoUris.size) % videoUris.size
             setGreenColorForDownloadButtonIfIsDownloaded(mediaType)
-            //player?.seekToPreviousMediaItem()
-            //player?.seekToDefaultPosition(startVideoPosition)
             viewBinding.videoSubTitle.text = videoSubTitle[startVideoPosition]
             playbackPosition = 0L
             //////////////////////////
@@ -497,8 +429,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             addToWatchingListAPI()
             startVideoPosition = (startVideoPosition + 1) % videoUris.size
             setGreenColorForDownloadButtonIfIsDownloaded(mediaType)
-            //player?.seekToNextMediaItem()
-            //player?.seekToDefaultPosition(startVideoPosition)
             viewBinding.videoSubTitle.text = videoSubTitle[startVideoPosition]
             playbackPosition = 0L
             ////////////////////////
@@ -552,14 +482,9 @@ class CustomPlayerActivity() : AppCompatActivity() {
         try {
             var mappedTrackInfo: MappingTrackSelector.MappedTrackInfo =
                 Assertions.checkNotNull(trackSelection.currentMappedTrackInfo);
-            //var parameters: DefaultTrackSelector.Parameters = trackSelection?.parameters!!
             for (rendererIndex in 0 until mappedTrackInfo.rendererCount) {
-                //var trackType: Int = mappedTrackInfo.getRendererType(rendererIndex)
                 var trackGroupArray = mappedTrackInfo.getTrackGroups(rendererIndex)
                 onTracksChanged(trackGroupArray, trackSelection, bindingMF, rendererIndex)
-                /*var isRendererDisabled = parameters.getRendererDisabled(rendererIndex);
-                var selectionOverride =
-                parameters.getSelectionOverride(rendererIndex, trackGroupArray)*/
 
             }
 
@@ -569,7 +494,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             bindingMF.audioRadioGroup.setOnCheckedChangeListener { _, checkedId ->
                 if (checkedId == bindingMF.englishAudioRadioButton.id) {
                     builder.setMaxVideoSizeSd()
-                        //.setPreferredTextLanguage("en")
                         .setPreferredAudioLanguage("en")
                     trackSelection.setParameters(builder)
                     radioButtonAudioSelected = 0
@@ -577,7 +501,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                         true
                 } else if (checkedId == bindingMF.arabicAudioRadioButton.id) {
                     builder.setMaxVideoSizeSd()
-                        //.setPreferredTextLanguage("ar")
                         .setPreferredAudioLanguage("ar")
                     trackSelection.setParameters(builder)
                     radioButtonAudioSelected = 1
@@ -589,7 +512,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 if (checkedId == bindingMF.englishSubtitleRadioButton.id) {
                     builder.setMaxVideoSizeSd()
                         .setPreferredTextLanguage("en")
-                    //.setPreferredAudioLanguage("en")
                     trackSelection.setParameters(builder)
                     radioButtonSubtitleSelected = 0
                     (bindingMF.subtitleRadioGroup.getChildAt(radioButtonSubtitleSelected) as RadioButton).isChecked =
@@ -597,7 +519,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 } else if (checkedId == bindingMF.arabicSubtitleRadioButton.id) {
                     builder.setMaxVideoSizeSd()
                         .setPreferredTextLanguage("ar")
-                    //.setPreferredAudioLanguage("ar")
                     trackSelection.setParameters(builder)
                     radioButtonSubtitleSelected = 1
                     (bindingMF.subtitleRadioGroup.getChildAt(radioButtonSubtitleSelected) as RadioButton).isChecked =
@@ -605,7 +526,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 } else if (checkedId == bindingMF.offSubtitleRadioButton.id) {
                     builder.setMaxVideoSizeSd()
                         .setPreferredTextLanguage(null)
-                    //.setPreferredAudioLanguage("ar")
                     trackSelection.setParameters(builder)
                     radioButtonSubtitleSelected = 2
                     (bindingMF.subtitleRadioGroup.getChildAt(radioButtonSubtitleSelected) as RadioButton).isChecked =
@@ -669,10 +589,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
         bindingMF: SettingBinding,
         rendererIndex: Int
     ) {
-        //var audios = 0;
-        //var subtitlesTracks = 0;
-        //Log.d("TAG", "Track Changed " + trackGroups.length)
-        //Log.d("TAG", "Track selection : " + trackSelections.length)
         val mappedTrackInfo: MappingTrackSelector.MappedTrackInfo? =
             trackSelection.currentMappedTrackInfo
         if (mappedTrackInfo != null) {
@@ -704,10 +620,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                         arrayIndex,
                         groupIndex
                     ) == C.FORMAT_HANDLED
-                    /*Log.d(
-                        "Booom2023",
-                        "Aaaaaaa:::item " + groupIndex + ": trackName: " + trackName + ", isTrackSupported: " + isTrackSupported
-                    )*/
                     /////
                     val sampleMimeType =
                         trackGroups[arrayIndex].getFormat(groupIndex).sampleMimeType
@@ -722,7 +634,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                             bindingMF.viewAudio.visibility = View.VISIBLE
                         }
                         if (trackName.lowercase().contains("Arabic".lowercase())) {
-                            //print("Bom Arabic")
                             bindingMF.audioTitle.visibility = View.VISIBLE
                             bindingMF.arabicAudioRadioButton.visibility = View.VISIBLE
                             bindingMF.viewAudio.visibility = View.VISIBLE
@@ -748,11 +659,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             }
             ///////////////////////////////////////////////////////////////////////////////////////
         }
-        /*if (!bindingMF.audioTitle.isVisible && !bindingMF.subtitleTitle.isVisible) {
-            bindingMF.noSettingsForVideoTitle.visibility = View.VISIBLE
-        } else {
-            bindingMF.noSettingsForVideoTitle.visibility = View.GONE
-        }*/
     }
 
     private fun setPlayerLanguage(lang: String, bindingMF: SettingBinding?) {
@@ -798,11 +704,8 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 false
             )
         } else {
-            //episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.id.toString()
 
             val gson = Gson()
-            /*val jsonObjectEpisodeInfo =
-                gson.toJsonTree(episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)).asJsonObject*/
             val itemJson =
                 gson.toJson(itemMedia?.mediaGroup?.items?.get(startVideoPosition))
 
@@ -842,7 +745,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 if (currentLanguage == "en") "Video was downloaded" else "تم تحميل الفيديو",
                 Toast.LENGTH_LONG
             ).show()
-            //viewBinding.downloadButton.setColorFilter(Color.parseColor("#ffffff"));
         }
     }
 
@@ -867,12 +769,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
     ////////////////////////
     @RequiresApi(Build.VERSION_CODES.N)
     private fun showVideoAsPictureOnPicture() {
-        // if (isInPictureInPictureMode)
-        /*this.enterPictureInPictureMode().also {
-            viewBinding.topController.visibility = View.GONE
-            viewBinding.bottomController.visibility = View.GONE
-            viewBinding.playerView.hideController()
-        }*/
         val supportsPiP = isPiPSupported(this@CustomPlayerActivity)
         val isSettingsEnabled = isPiPSettingsEnabled(this@CustomPlayerActivity)
 
@@ -884,15 +780,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
                     .setAspectRatio(aspectRatio)
                     .build()
                 enterPictureInPictureMode(params)
-            } /*else if (supportsPiP && !isSettingsEnabled) {
-                // Picture-in-picture settings are disabled, guide the user to enable them manually
-                openPiPSettings(activity)
-            } */ else {
-                /*Toast.makeText(
-                    this,
-                    if (currentLanguage == "en") "Picture-in-Picture mode not supported" else "جهازك لا يدعم خاصية PIP",
-                    Toast.LENGTH_LONG
-                ).show()*/
+            } else {
             }
             viewBinding.topController.visibility = View.GONE
             viewBinding.bottomController.visibility = View.GONE
@@ -901,15 +789,8 @@ class CustomPlayerActivity() : AppCompatActivity() {
     }
 
     //////////////////////////////////////////////////////////////////
-    /*fun getValueFromJson(json: String, key: String): Any? {
-        val gson = Gson()
-        val mapType: Type = object : com.google.gson.reflect.TypeToken<Map<String, Any>>() {}.type
-        val map: Map<String, Any> = gson.fromJson(json, mapType)
-        return map[key]
-    }*/
 
     private var standaloneItemMedia: StandaloneItemMedia? = null
-    //private var m: StandaloneItemMedia? = null
     private var itemMedia: ItemMedia? = null
     private var mediaType: String = ""
     private var startVideoPosition: Int = 0
@@ -918,30 +799,16 @@ class CustomPlayerActivity() : AppCompatActivity() {
     private var jsonPlayItemData: String? = null
     private var isReadyPlayer = false
     private fun initToGetDataFromIntentAndTypeMedia() {
-        //System.out.println("Bom Gson::: "+json);
-        //print("Bom 101:::")
         try{
         jsonPlayStandaloneItemData = intent.getStringExtra("PlayMovieData")
         jsonPlayItemData = intent.getStringExtra("PlayEpisodeData")
         if (jsonPlayStandaloneItemData != null) {
 
-            //Log.d("B7b::: String Json", jsonPlayMovieData.toString())
             ////////////////////////////////////////////
-            /*val gson = Gson()
-            val jsonString = """{"id": 1, "name": "John","info":{"gpa": "5.567"}}"""
-            var person = gson.fromJson(jsonString, Person::class.java)*/
             ///////////////////////////////////////////
             standaloneItemMedia = Gson().fromJson(jsonPlayStandaloneItemData, StandaloneItemMedia::class.java)
-            /*m = gson.fromJson(jsonPlayMovieData,StandaloneItemMedia::class.java)
-            Log.d("B7b::: movieM title:", "${m?.title}")
-            Log.d("B7b::: movieM mt:", "${m?.mediaType}")
-            Log.d("B7b::: movieM mt:", "${m?.info?.mediaUrl}")
-            //Log.d("B7b::: movieM murl:", "${movieMedia?.info?.mediaURL}")*/
 
-            //val klaxon2 = Klaxon().parse<StandaloneItemMedia>(jsonPlayMovieData!!)
-            //Log.d("B7b::: Klaxon title:", "${klaxon2?.title}")
 
-            //movieMedia = StandaloneItemMedia.fromJson(jsonPlayMovieData!!)
             ////////////////////////////////////////////
 
             mediaType = standaloneItemMedia?.mediaType ?: standaloneItemType
@@ -956,23 +823,18 @@ class CustomPlayerActivity() : AppCompatActivity() {
             ////////////////////////
             setGreenColorForDownloadButtonIfIsDownloaded(mediaType)
         } else if (jsonPlayItemData != null) {
-            //episodeMedia = EpisodeMedia.fromJson(jsonPlayEpisodeData.toString())
             itemMedia = Gson().fromJson(jsonPlayItemData, ItemMedia::class.java)
-            //Log.d("B7b::: String Json", jsonPlayEpisodeData.toString())
             mediaType = itemMedia?.mediaType ?: itemCollectionType
             currentLanguage = itemMedia?.lang ?: "en"
             setPlayerLanguage(currentLanguage, null)
-            //Log.d("B7b::: mediaType:", "${mediaType}")
 
 
             viewBinding.videoTitle.text = itemMedia?.mediaGroup?.itemCollection?.title.toString()
 
             for ((index, item) in itemMedia?.mediaGroup?.items?.withIndex()!!) {
-                //println("Item $index is $item")
                 videoMediaID += arrayOf(item?.id.toString())
                 videoUris += (item?.mediaUrl.toString())
                 videoSubTitle += (item?.title.toString())
-                //Log.d("Path URL MEDIA:",item.mediaURL.toString())
             }
             val index =
                 itemMedia?.mediaGroup?.items?.indexOfFirst { info -> info?.id == itemMedia?.info?.id }
@@ -980,11 +842,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             if (0 > startVideoPosition) {
                 startVideoPosition = 0
             }
-            //print("what the hell ? " + startVideoPosition)
-            /*startVideoPosition = episodeMedia?.info?.order?.toIntOrNull() ?: 0
-            if (startVideoPosition > 0) {
-                startVideoPosition -= 1
-            }*/
             //////
             viewBinding.videoTitle.text = itemMedia?.mediaGroup?.itemCollection?.title.toString()
             viewBinding.videoSubTitle.text = videoSubTitle[startVideoPosition]
@@ -1038,7 +895,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.id.toString(),
                 mediaType
             )
-            //videoUris[startVideoPosition] = downloadInfo["video_path"].toString()
         } else {
             downloadInfo = DatabaseHelper(applicationContext).getDownloadInfoFromDB(
                 standaloneItemMedia?.mediaId.toString(),
@@ -1046,7 +902,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
             )
         }
         //////////
-        //Log.d("1122334455","${downloadInfo["status"]}")*/
         if (downloadInfo["status"] == DownloadManagerStatus.STATUS_SUCCESSFUL && downloadInfo["status"] != null) {
             if (downloadInfo["video_path"].toString() != "" && downloadInfo["video_path"] != null) {
                 videoUris[startVideoPosition] = downloadInfo["video_path"].toString()
@@ -1104,19 +959,12 @@ class CustomPlayerActivity() : AppCompatActivity() {
                 exoPositionView.visibility = View.VISIBLE
                 exoDurationView.visibility = View.VISIBLE
                 exoContentTimeBar.visibility = View.VISIBLE
-                //exoContentTimeBar.setBackgroundColor(0X42000000)
-                //viewBinding.downloadButton.setColorFilter( ContextCompat.getColor(context, R.color.green_download));
-                //viewBinding.playerView.showController()
-                //Log.d("Heel-VISIBLE", "Bom")
             } else {
                 viewBinding.topController.visibility = View.GONE
                 viewBinding.bottomController.visibility = View.GONE
                 exoPositionView.visibility = View.GONE
                 exoDurationView.visibility = View.GONE
                 exoContentTimeBar.visibility = View.GONE
-                //exoContentTimeBar.setBackgroundColor(Color.TRANSPARENT)
-                //viewBinding.playerView.hideController()
-                //Log.d("Heel-GONE", "Bom")
             }
             callAddWatchedMediaDataToTheList()
         })
@@ -1128,13 +976,11 @@ class CustomPlayerActivity() : AppCompatActivity() {
         ) {
             if (mediaType == standaloneItemType) {
                 //movie
-                //Log.d("Bom this is time: ", (player?.currentPosition?.div(1000)).toString())
                 WatchTimeReporter().createRequestForAddWatching(
                     standaloneItemMedia?.apiBaseUrl.toString(),
                     standaloneItemMedia?.profileId.toString(),
                     standaloneItemType,
                     standaloneItemMedia?.mediaId.toString(),
-                    //movieMedia?.info?.watching?.duration.toString(),
                     player?.duration?.div(1000).toString(),
                     (player?.currentPosition?.div(1000)).toString(),
                     DowplayPlugin.accessToken,
@@ -1148,7 +994,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
                     "episode",
                     itemMedia?.mediaGroup?.items?.get(startVideoPosition)?.id.toString(),
                     player?.duration?.div(1000).toString(),
-                    //episodeMedia?.mediaGroup?.episodes?.get(startVideoPosition)?.watching?.duration.toString(),
                     (player?.currentPosition?.div(1000)).toString(),
                     DowplayPlugin.accessToken,
                     currentLanguage
@@ -1166,7 +1011,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
         }
         if (lifecycle.currentState == Lifecycle.State.CREATED) {
             //user clicked on close button of PiP window
-            //Log.d("PiP-is-close", "PiP is close by click on close button")
             vibratePhone()
             addToWatchingListAPI()
             returnDataAfterClosePlayer()
@@ -1175,18 +1019,14 @@ class CustomPlayerActivity() : AppCompatActivity() {
             if (isInPictureInPictureMode) {
                 // user clicked on minimize button
                 addToWatchingListAPI()
-                //returnDataAfterClosePlayer()
-                //Log.d("PiP-is-minimize", "PiP is minimize by click on full screen button")
             } else {
                 // user clicked on maximize button of PiP window
-                //Log.d("PiP-is-maximize", "PiP is maximize by click on full screen button")
             }
         }
     }
 
     public override fun onStart() {
         super.onStart()
-        //Log.d("current stats screen:", "onStart")
         if (exoplayerIsNotRun) {
             initToGetDataFromIntentAndTypeMedia()
         }
@@ -1197,8 +1037,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     public override fun onResume() {
         super.onResume()
-        //Log.d("current playbackPosi", "> $playbackPosition")
-        //Log.d("current stats screen:", "onResume")
         hideSystemUi()
         if ((Util.SDK_INT <= 23)) {
             initializePlayer()
@@ -1208,9 +1046,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.N)
     public override fun onPause() {
         super.onPause()
-        //addToWatchingList()
-        //player?.currentPosition
-        //Log.d("current stats screen:", "onPause")
         showVideoAsPictureOnPicture()
         if (Util.SDK_INT <= 23) {
             releasePlayer()
@@ -1220,8 +1055,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.N)
     public override fun onStop() {
         super.onStop()
-        //Log.d("current stats screen:", "onStop")
-        //showVideoAsPictureOnPicture()
         addToWatchingListAPI()
         if (Util.SDK_INT > 23) {
             releasePlayer()
@@ -1230,12 +1063,7 @@ class CustomPlayerActivity() : AppCompatActivity() {
 
     public override fun onDestroy() {
         super.onDestroy()
-        //Log.d("current stats screen:", "onDestroy")
         addToWatchingListAPI()
-        //finish()
-        /*if (Util.SDK_INT > 23) {
-            releasePlayer()
-        }*/
     }
 
     override fun onBackPressed() {

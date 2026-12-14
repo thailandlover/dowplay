@@ -25,7 +25,6 @@ class DownloadService : Service() {
     val allDownloadIdsStatus = HashMap<String, Int>()
     var canReturnResultToFlutter = true
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        //val notificationManager = getSystemService(NotificationManager::class.java)
         ///////////////
         Thread {
             val notificationManager =
@@ -57,11 +56,6 @@ class DownloadService : Service() {
                     intent.getBooleanExtra("can_return_result_to_flutter", true)
                 val lang = intent.getStringExtra("lang")
 
-                //Log.d("Bom Info", url.toString())
-                //Log.d("Bom Info", dirPath.toString())
-                //Log.d("Bom Info", fileName.toString())
-                //Log.d("Bom Info", fullPath.toString())
-                //Log.d("Bom Info", mediaType.toString())
 
                 val config = PRDownloaderConfig.newBuilder()
                     .setDatabaseEnabled(true)
@@ -80,8 +74,6 @@ class DownloadService : Service() {
                             mediaId.toString(),
                             mediaType.toString()
                         )
-                        /*val hasOldData =
-                            DatabaseHelper(this).checkIfMediaHasDataInMainTable(mediaId.toString())*/
                         val downloadIdDB = downloadData["download_id"]
                         Log.d("WWWWWWWWL:", downloadIdDB.toString())
                         if (downloadIdDB.toString().trim().isEmpty() || downloadIdDB == null) {
@@ -161,7 +153,6 @@ class DownloadService : Service() {
                         val progressPercent = progress.currentBytes * 100 / progress.totalBytes
 
                         if (progressPercent.toInt() != currentProgressPercent.toInt()) {
-                            //Log.d("Bom::: ", "Download progress: ${progressPercent.toInt()}%")
                             currentProgressPercent = progressPercent.toDouble()
                             updateStatusDownloadInDB(
                                 downloadId,
@@ -180,11 +171,6 @@ class DownloadService : Service() {
                                 .setContentText(if (mediaType == "series") ("$itemGroupName-$itemName") else (""))
                                 .setSmallIcon(R.drawable.play_icon)
                                 .setAutoCancel(true)
-                                /* .addAction(
-                                     R.drawable.cancel_button_icon,
-                                     "Cancel",
-                                     cancelPendingIntent
-                                 )*/
 
                                 .setProgress(100, progress, false)
                                 .build()
@@ -260,7 +246,6 @@ class DownloadService : Service() {
             .setSmallIcon(R.drawable.play_icon)
             .setAutoCancel(true)
             .build()
-//        startForeground(downloadId, notification)
         // For Android 10 (API 29) and above, set the foreground service type
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(downloadId, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -305,14 +290,6 @@ class DownloadService : Service() {
     }
 
     override fun onDestroy() {
-        /*if (!isDone) {
-            updateStatusDownloadInDB(
-                mediaType.toString(),
-                DownloadManagerStatus.STATUS_FAILED,
-                currentProgressPercent
-            )
-            stopService()
-        }*/
         PRDownloader.cancelAll()
         stopService()
         super.onDestroy()

@@ -47,140 +47,6 @@ import java.security.SecureRandom
     var myRequestCode = 1997
     var permissionToDownload = false
 
-//    private fun showDownloadStatePermission() {
-//        if ((ContextCompat.checkSelfPermission(
-//                context,
-//                Manifest.permission.READ_EXTERNAL_STORAGE
-//            ) != PackageManager.PERMISSION_GRANTED
-//                    || ContextCompat.checkSelfPermission(
-//                context,
-//                Manifest.permission.WRITE_EXTERNAL_STORAGE
-//            ) != PackageManager.PERMISSION_GRANTED)
-//            && (ContextCompat.checkSelfPermission(
-//                context,
-//                Manifest.permission.READ_MEDIA_VIDEO
-//            ) != PackageManager.PERMISSION_GRANTED
-//                    || ContextCompat.checkSelfPermission(
-//                context,
-//                Manifest.permission.READ_MEDIA_IMAGES
-//            ) != PackageManager.PERMISSION_GRANTED)
-//        ) {
-//            val permissionsArray = arrayOf(
-//                Manifest.permission.READ_EXTERNAL_STORAGE,
-//                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-//                Manifest.permission.READ_MEDIA_VIDEO,
-//                Manifest.permission.READ_MEDIA_IMAGES,
-//                Manifest.permission.POST_NOTIFICATIONS
-//            )
-//            if (ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.READ_EXTERNAL_STORAGE
-//                )
-//                || ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-//                )
-//                || ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.READ_MEDIA_VIDEO
-//                )
-//                || ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.READ_MEDIA_IMAGES
-//                )
-//                || ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.POST_NOTIFICATIONS
-//                )
-//            ) {
-//
-//                if (lLang.equals("en", ignoreCase = true)) {
-//                    showExplanationForMediaFilePermission(
-//                        "Permission Needed",
-//                        "Media and file access must be granted to start downloading movies and series through the app permissions option",
-//                        permissionsArray,
-//                        true
-//                    )
-//                } else {
-//                    showExplanationForMediaFilePermission(
-//                        "منح الإذن",
-//                        "يجب منح صلاحية الوصول للوسائط والملفات لبدء تحميل الافلام والمسلسلات من خلال خيار اذونات التطبيق",
-//                        permissionsArray,
-//                        true
-//                    )
-//                }
-//            } else {
-//                if (lLang.equals("en", ignoreCase = true)) {
-//                    showExplanationForMediaFilePermission(
-//                        "Permission Needed",
-//                        "You must grant access to media and files to start downloading movies and series",
-//                        permissionsArray,
-//                        false
-//                    )
-//                } else {
-//                    showExplanationForMediaFilePermission(
-//                        "منح الإذن",
-//                        "يجب منح صلاحية الوصول للوسائط والملفات لبدء تحميل الافلام والمسلسلات",
-//                        permissionsArray,
-//                        false
-//                    )
-//                }
-//            }
-//        } else {
-//            permissionToDownload = true
-//        }
-//        ////////////////////////////////////////////////
-//        ////////////////////////////////////////////////
-//        if (ContextCompat.checkSelfPermission(
-//                context,
-//                Manifest.permission.POST_NOTIFICATIONS
-//            ) != PackageManager.PERMISSION_GRANTED
-//        ) {
-//            if (ActivityCompat.shouldShowRequestPermissionRationale(
-//                    lactivity,
-//                    Manifest.permission.POST_NOTIFICATIONS
-//                )
-//            ) {
-//                if (lLang.equals("en", ignoreCase = true)) {
-//                    showExplanationForMediaFilePermission(
-//                        "Permission Needed",
-//                        "Alerts must be granted to be able to receive notifications through the app permissions option",
-//                        arrayOf(
-//                            Manifest.permission.POST_NOTIFICATIONS
-//                        ),
-//                        true
-//                    )
-//                } else {
-//                    showExplanationForMediaFilePermission(
-//                        "منح الإذن",
-//                        "يجب منح صلاحية التنبيهات حتى تتمكن من استقبال الإشعارات من خلال خيار اذونات التطبيق",
-//                        arrayOf(
-//                            Manifest.permission.POST_NOTIFICATIONS
-//                        ), true
-//                    )
-//                }
-//
-//            } else {
-//                if (lLang.equals("en", ignoreCase = true)) {
-//                    showExplanationForMediaFilePermission(
-//                        "Permission Needed",
-//                        "Alerts must be granted to be able to receive notifications",
-//                        arrayOf(
-//                            Manifest.permission.POST_NOTIFICATIONS
-//                        ), false
-//                    )
-//                } else {
-//                    showExplanationForMediaFilePermission(
-//                        "منح الإذن",
-//                        "يجب منح صلاحية التنبيهات حتى تتمكن من استقبال الإشعارات",
-//                        arrayOf(
-//                            Manifest.permission.POST_NOTIFICATIONS
-//                        ), false
-//                    )
-//                }
-//            }
-//        }
-//    }
 
     private fun showDownloadStatePermission() {
         // Storage permissions are NOT needed — files are saved to context.filesDir (private storage),
@@ -256,28 +122,6 @@ import java.security.SecureRandom
 
         /////////////////////////
         builder.setView(customDialog)
-        /*.setTitle(title)
-        .setMessage(message)
-        .setPositiveButton(
-            android.R.string.ok
-        ) { dialog, id ->
-            if (openSettingScreen) {
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                val uri = Uri.fromParts("package", context.packageName, null)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                intent.data = uri
-                context.startActivity(intent)
-            } else {
-                ActivityCompat.requestPermissions(
-                    lactivity,
-                    arrayOf(
-                        Manifest.permission.READ_EXTERNAL_STORAGE,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE
-                    ),
-                    myRequestCode
-                )
-            }
-        }*/
         currentDialog = builder.create()
         currentDialog.show()
     }
@@ -302,12 +146,7 @@ import java.security.SecureRandom
     ): Int {
         showDownloadStatePermission()
         if (permissionToDownload) {
-            //PRDownloader.initialize(context);
             // Enabling database for resume support even after the application is killed:
-            //val url1 = "https://thekee.gcdn.co/video/m-159n/English/Animation&Family/The.Simpsons.in.Plusaversary.2021.1080.mp4"
-            //var url1 = "https://thekee.gcdn.co/video/m-159n/English/Drama/Deathwatch.2002.1080p.V1.mp4"
-            //for save in public pkg app
-            //var dirPath = "${context.getExternalFilesDir(null)}"
             //for save in private pkg app
 
             val downloadInfo = DatabaseHelper(context).getDownloadInfoFromDB(
@@ -342,8 +181,6 @@ import java.security.SecureRandom
                 }
                 val dirPath = context.filesDir.path + "/downplay"
                 val videoName = generateRandomToken(50) + ".mp4"
-                //println("Bom Dir: $dirPath")
-                //println("Bom Dir: ${"$dirPath/$videoName"}")
                 val intent = Intent(context, DownloadService::class.java).apply {
                     putExtra("url", url)
                     putExtra("dir_path", dirPath)

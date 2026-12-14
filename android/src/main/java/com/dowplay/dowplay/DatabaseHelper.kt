@@ -47,7 +47,6 @@ class DatabaseHelper(innerContext: Context) :
         //id, tv_show_id, season_id, name, order
         //Col for episodes
         //id, tv_show_id, season_id, episode_id, name, order
-        //const val COL_tv_show_id: String = "tv_show_id"
         const val COL_item_group_id: String = "season_id"
         const val COL_item_id: String = "episode_id"
         const val COL_order: String = "col_order"
@@ -166,10 +165,6 @@ class DatabaseHelper(innerContext: Context) :
         download_id: Int,
         status: Int,
         progress: Double,
-        //name: String,
-        //media_type: String,
-        //media_id: Int,
-        //media_data: String
     ): Int {
         val dbHelper = DatabaseHelper(context)
         val db = dbHelper.writableDatabase
@@ -178,10 +173,6 @@ class DatabaseHelper(innerContext: Context) :
             put(COL_download_id, download_id)
             put(COL_status, status)
             put(COL_progress, progress)
-            //put(COL_name, name)
-            //put(COL_media_type, media_type)
-            //put(COL_media_id, media_id)
-            //put(COL_media_data, media_data)
         }
         print("Bom::: $progress - $values")
         val selection = "download_id = ?"
@@ -270,7 +261,6 @@ class DatabaseHelper(innerContext: Context) :
             allDownloadData.add(mapData)
         }
 
-        //Log.d("Sqlite Data:", "$mapData")
 
         cursor.close()
         db.close()
@@ -312,9 +302,6 @@ class DatabaseHelper(innerContext: Context) :
             val userId = cursor.getString(cursor.getColumnIndex(COL_user_id))
             val profileId = cursor.getString(cursor.getColumnIndex(COL_profile_id))
             ///////////////////////////////////
-            //mapData["download_id"] = downloadId
-            //mapData["user_id"] = userId
-            //mapData["profile_id"] = profileId
             mapData["status"] = status
             mapData["mediaRetrivalType"] = if (mediaType == "movie") "MovieInfo" else "SeriseInfo"
             mapData["progress"] = progress
@@ -339,7 +326,6 @@ class DatabaseHelper(innerContext: Context) :
                 val map: Map<String, Any> = gson.fromJson(mediaGroupObject, mapType)
                 mapDataInfo["info"] = map
                 mapData["object"] = mapDataInfo
-                //Log.d("Movie-SSSS::::",gson.toJson(mapData))
             } else {
                 ////////////////////////////////////////////////////////////////////////////////////////////////////
                 // Parse the JSON string
@@ -355,13 +341,10 @@ class DatabaseHelper(innerContext: Context) :
                 val map: Map<String, Any> = gson.fromJson(mediaGroupObject, mapType)
                 mapDataInfo["info"] = map
                 mapData["group"] = mapDataInfo
-                //Log.d("Serise-SSSS::::",gson.toJson(mapData))
             }
             allDownloadData += mapData
         }
 
-        //Log.d("Sqlite Data:", "${allDownloadData[0]["media_type"]}")
-        //Log.d("Sqlite Data:", "${allDownloadData[1]["media_type"]}")
 
         cursor.close()
         db.close()
@@ -398,8 +381,6 @@ class DatabaseHelper(innerContext: Context) :
             mapData["mediaRetrivalType"] = "SeasonInfo"
             mapData["mediaId"] = itemGroupId
             mapData["mediaType"] = "series"
-            //mapData["season_id"] = seasonId
-            //mapData["order"] = order
 
             if (isFirstTime) {
                 allInfoDataForThisMedia =
@@ -422,8 +403,6 @@ class DatabaseHelper(innerContext: Context) :
             mapData["group"] = mapDataInfo
             allDownloadData += mapData
         }
-        //Log.d("Sqlite Data:", "" + allDownloadData)
-        //Log.d("Sqlite Data:", gson.toJson(allDownloadData))
 
         cursor.close()
         db.close()
@@ -490,21 +469,18 @@ class DatabaseHelper(innerContext: Context) :
             val mapDataGroup = HashMap<String, Any>()
             val mapDataInfo = HashMap<String, Any>()
             /////////////////////////////////////////
-            //Log.d("Test:::", episodeData)
             try {
                 val jsonObject = JsonParser.parseString(itemData).asJsonObject
                 mapInfo = gson.fromJson(jsonObject, mapType)
             }catch (e:Exception){
                 Log.d("Error in episodeData:", ""+e.message)
             }
-            //Log.d("A7a is good:::", gson.toJson(mapInfo))
             /////////////////////////////////////////
             mapDataInfo["profile_id"] = "" + allInfoDataForThisMedia[0]["profile_id"]
             mapDataInfo["media_type"] = "series"
             mapDataInfo["user_id"] = "" + allInfoDataForThisMedia[0]["user_id"]
             mapDataInfo["media_group"] = mapGroup
             mapDataInfo["info"] = mapInfo
-            //Log.d("mapDataInfo[info]", gson.toJson(mapDataInfo["info"]))
             mapData["object"] = mapDataInfo
             /////////////////////////////////////////
             mapDataGroup["showId"] = mediaId
@@ -513,13 +489,9 @@ class DatabaseHelper(innerContext: Context) :
             mapDataGroup["seasonName"] = ""
             mapDataGroup["episodeId"] = itemId
             mapDataGroup["info"] = mapGroup
-            //Log.d("mapDataGroup[info]", gson.toJson(mapDataGroup["info"]))
             mapData["group"] = mapDataGroup
-            //Log.d("Serise-SSSS::::", gson.toJson(mapData))
             allDownloadData += mapData
         }
-        //Log.d("Serise-SSSS::::", gson.toJson(allDownloadData))
-        //Log.d("Sqlite Data:", "$allDownloadData")
 
         cursor.close()
         db.close()
@@ -556,7 +528,6 @@ class DatabaseHelper(innerContext: Context) :
             downloadData["video_path"] = videoPath
         }
 
-        //Log.d("Sqlite Data:", "$downloadData")
 
         cursor.close()
         db.close()
@@ -612,7 +583,6 @@ class DatabaseHelper(innerContext: Context) :
         val db = dbHelper.readableDatabase
         val table = items_table
         val columns = arrayOf("COUNT(*)")
-        //AND $COL_season_id = ?
         val selection = "$COL_media_id = ? AND $COL_item_group_id = ?"
         val selectionArgs = arrayOf(item_collection_id, item_group_id)
         val cursor = db.query(table, columns, selection, selectionArgs, null, null, null)
@@ -666,9 +636,6 @@ class DatabaseHelper(innerContext: Context) :
         val allDownloadData = ArrayList<HashMap<String, Any>>()
         if (cursor.moveToFirst()) {
             val mapData = HashMap<String, Any>()
-            //val downloadId = cursor.getInt(cursor.getColumnIndex(COL_download_id))
-            //val status = cursor.getInt(cursor.getColumnIndex(COL_status))
-            //val progress = cursor.getInt(cursor.getColumnIndex(COL_progress))
             val videoPath = cursor.getString(cursor.getColumnIndex(COL_video_path))
             val name = cursor.getString(cursor.getColumnIndex(COL_name))
             val mediaType = cursor.getString(cursor.getColumnIndex(COL_media_type))
@@ -705,7 +672,6 @@ class DatabaseHelper(innerContext: Context) :
                 val map: Map<String, Any> = gson.fromJson(mediaGroupObject, mapType)
                 mapDataInfo["info"] = map
                 mapData["object"] = mapDataInfo
-                //Log.d("Movie-SSSS::::",gson.toJson(mapData))
             } else {
                 ////////////////////////////////////////////////////////////////////////////////////////////////////
                 // Parse the JSON string

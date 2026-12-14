@@ -16,8 +16,6 @@ class WatchTimeReporter {
                       authorization: String,
                       acceptLanguage: String){
 
-        /*Log.d("Send Post Data Watch","profileId $profileId mediaId $mediaId mediaType $mediaType duration $duration time $time" +
-                "url $url acceptLanguage $acceptLanguage authorization $authorization")*/
 
         try {
             val fullApiUrl = "$url/"
@@ -49,13 +47,11 @@ class WatchTimeReporter {
                     response: Response<ResponseBody>
                 ) {
                     // handle success
-                    //Log.d("onResponse is success", "Watching API: $response")
                     Log.d("onResponse is success", "Watching API: Added")
                 }
 
                 override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
                     // handle failure
-                    //Log.d("onFailure is failure", "Watching API: ${t.message}")
                     Log.d("onFailure is failure", "Watching API: Not Added")
                 }
             })
