@@ -21,7 +21,6 @@ public struct HostAppSettings {
     var acceptType : String = ""
         
     static var `default` = HostAppSettings(lang: "en")
-    static var default_4 = HostAppSettings(lang: "en", apiVersion: 4)
     
     
     var userSignature : String {

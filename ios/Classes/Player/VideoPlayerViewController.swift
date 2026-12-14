@@ -26,7 +26,6 @@ public class VideoPlayerViewController: UIViewController {
     public static var orientationLock = UIInterfaceOrientationMask.portrait
     public var controllersStayTime : Double = 5
     var routerPickerView :  AVRoutePickerView!
-    private var queuePlayer : AVQueuePlayer?
     private var playerLayer : AVPlayerLayer!
     @IBOutlet weak private var playerView : UIView!
     
@@ -651,15 +650,6 @@ public class VideoPlayerViewController: UIViewController {
         hideContinueFromWatchingTime()
     }
     
-    private func showContinueFromWatchingTime(){
-        continueWatchingAction.setTitle("Continue", for: .normal)
-        continueWatchingAction.tag = 0
-        continueWatchingTitle.text = "Continue from where you stopped"
-        animator.animateTo(forView: continueWatchingAlert, leadingConstant: 12)
-        continueWatchingAlert.isHidden = false
-        
-    }
-    
     private func hideContinueFromWatchingTime(){
         animator.animateTo(forView: continueWatchingAlert, leadingConstant: -(continueWatchingAlert.frame.width + 100)) {
             self.continueWatchingAlert.isHidden = true
@@ -705,7 +695,6 @@ public class VideoPlayerViewController: UIViewController {
            }
     }
     
-    var blinkStatus:Bool = false
     @IBAction func downloadAction(_ sender : UIButton) {
         if btn_download.tag == 0 {
             //        DownloadManager.shared.download(link: media?.urlToPlay ?? "")
@@ -1127,38 +1116,6 @@ extension VideoPlayerViewController {
  
         return playingMediaInfo
     }
-    
-    func playerShouldPerform(action : PlayerAction, userInfo : [String:Any]?) {
-        switch action {
-                   
-        case .playAction:
-            self.play()
-        case .pauseAction:
-            self.pause()
-        case .nextAction:
-            self.nextAction(nil)
-        case .previousAction:
-            self.previousAction(nil)
-        case .jumpFAction:
-            self.jumpForwardAction(nil)
-        case .jumpBAction:
-            self.jumpBackwardAction(nil)
-        case .seekToTime:
-            if let seekValue = userInfo?[.KVP_seekToValue] as? Double {
-                self.seekTo(value: seekValue)
-            }
-        }
-    }
-}
-
-enum PlayerAction : String {
-    case playAction = "Play"
-    case pauseAction = "pause"
-    case nextAction = "Next"
-    case previousAction = "Previous"
-    case jumpFAction = "Jump Forward"
-    case jumpBAction = "Jump Backward"
-    case seekToTime = "Seek To"
 }
 
 extension String{
@@ -1168,8 +1125,6 @@ extension String{
     static var KVP_duration = "mediaDuration"
     static var KVP_isPlaying = "isPlaying"
     static var KVP_playbackSpeed = "playbackSpeed"
-    
-    static var KVP_seekToValue = "seekingValue"
 }
 
 
@@ -1194,100 +1149,6 @@ class DebugLabel : UILabel {
         didSet{
             self.isHidden = (text ?? "").isEmpty
         }
-    }
-}
-
-
-
-
-
-extension UIViewController {
-    
-    func setDeviceOrientation(orientation: UIInterfaceOrientationMask) {
-        if #available(iOS 16.0, *) {
-            let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene
-            windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: orientation))
-        } else {
-            UIDevice.current.setValue(orientation.toUIInterfaceOrientation.rawValue, forKey: "orientation")
-        }
-    }
-}
-
-extension UIInterfaceOrientationMask {
-    var toUIInterfaceOrientation: UIInterfaceOrientation {
-        switch self {
-        case .portrait:
-            return UIInterfaceOrientation.portrait
-        case .portraitUpsideDown:
-            return UIInterfaceOrientation.portraitUpsideDown
-        case .landscapeRight:
-            return UIInterfaceOrientation.landscapeRight
-        case .landscapeLeft:
-            return UIInterfaceOrientation.landscapeLeft
-        default:
-            return UIInterfaceOrientation.unknown
-        }
-    }
-}
-
-@available(iOS 13.0, *)
-final class DeviceOrientation {
-    
-    static let shared: DeviceOrientation = DeviceOrientation()
-    
-    // MARK: - Private methods
-    
-    
-    private var windowScene: UIWindowScene? {
-        return UIApplication.shared.connectedScenes.first as? UIWindowScene
-    }
-    
-    // MARK: - Public methods
-    
-    func set(orientation: UIInterfaceOrientationMask) {
-        if #available(iOS 16.0, *) {
-            windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: orientation))
-        } else {
-            UIDevice.current.setValue(orientation.toUIInterfaceOrientation.rawValue, forKey: "orientation")
-        }
-    }
-    
-    var isLandscape: Bool {
-        if #available(iOS 16.0, *) {
-            return windowScene?.interfaceOrientation.isLandscape ?? false
-        }
-        return UIDevice.current.orientation.isLandscape
-    }
-    
-    var isPortraint: Bool {
-        if #available(iOS 16.0, *) {
-            return windowScene?.interfaceOrientation.isPortrait ?? false
-        }
-        return UIDevice.current.orientation.isPortrait
-    }
-    
-    var isFlap: Bool {
-        if #available(iOS 16.0, *) {
-            return false
-        }
-        return UIDevice.current.orientation.isFlat
-    }
-}
-
-class UserObject : Codable{
-     var isMale : Int?
-     var name : String?
-     var age : Int?
-    func store(key: String){
-        if let data = try? JSONEncoder().encode(self){
-            UserDefaults.standard.set(data, forKey: key)
-        }
-    }
-    static func reStore(key: String) -> UserObject?{
-        if let data = UserDefaults.standard.object(forKey: key) as? Data{
-            return try? JSONDecoder().decode(UserObject.self, from: data)
-        }
-        return nil
     }
 }
 

@@ -153,15 +153,6 @@ public struct DownloadedMedia : Codable{
         try FilesManager.shared.forUser(signature).registerDownloadedMedia(self)
     }
     
-    func remove(signature: String) throws{
-        if mediaType == .movie{
-            try FilesManager.shared.forUser(signature).deleteMovieBy(id: mediaId)
-        }else{
-            FilesManager.shared.forUser(signature).deleteItem(self)
-        }
-        
-    }
-    
     static func getStandaloneItemByID(id : String, signature: String)throws->DownloadedMedia?{
         var media = try FilesManager.shared.forUser(signature).getDownloadeMovieById(id)
         return media?.setUser(signature: signature)

@@ -18,8 +18,6 @@ struct AssociatedKeys {
     static var centerYKey: UInt8 = 6
     static var heightKey: UInt8 = 7
     static var widthKey: UInt8 = 8
-    
-    static var uSessionTask_mediaID: UInt8 = 10
 }
 
 ///Create basic and simple animations
