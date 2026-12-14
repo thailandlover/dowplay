@@ -126,6 +126,14 @@ What a host app does when it moves to this version. No code change.
 5. Behaviour fixes from the backlog (B5, B6, B8, B16, B17, B19) are listed for host developers in
    [MIGRATION.md, Behaviour changes in 0.1.0](../MIGRATION.md#behaviour-changes-in-010). None changes stored data.
 
+Packaging for a private pub repository (prepared 2026-12-14, not published): `pubspec.yaml` has `version: 0.1.0`
+and `publish_to: none`, so an accidental `pub publish` cannot reach the public pub.dev; the owner replaces it
+with the private repository URL only when publishing. `.pubignore` repeats the root `.gitignore` rules (a
+`.pubignore` replaces it when publishing) and leaves out `example/`, `docs/`, `test/` and any
+`local_config*.dart`. `CHANGELOG.md` has the 0.1.0 entry. Still open, owner's decisions: the package name, the
+`LICENSE` text (still the template), and the publish itself. `ios/dowplay.podspec` (`0.0.4`) and
+`android/build.gradle` (`0.0.3`) keep their own version strings, untouched.
+
 ## Phase 1b: Dead code removal
 
 Remove code that never runs. An item is removed only with proof that:
@@ -194,6 +202,7 @@ Items in [BACKLOG.md](BACKLOG.md), one decision at a time.
 | B6 + B16 | iOS: the 12 `guard let args = call.arguments` guards print the method and answer `false` instead of a bare `return` (B6); `DownloadManager.startDownload` prints why it ignores a request (not configured, session not usable, already downloading), with the same `nil` as before (B16: `nil` also means queued). Each edit replaces one line, so line numbers are unchanged. Behaviour change (B6), approved by the owner | New XCTest `NilArgumentsTests` in `DownloadManagerTests.swift`: every method with nil arguments answers `false` exactly once. On the old `DowplayPlugin.swift` it fails ("answered 0 times"); on the new one it passes; all iOS tests 36/36. Upgrade check run 18. Android untouched | done |
 | B10 | None: closed after a new scan on both platforms (names used only at their declaration). Everything left is public iOS API, stored Gson fields, calls inside unused locals, or members used by the system, xibs or tests | Scan output triaged by hand | closed |
 | B11 | New `test/channel_contract_test.dart` (14 tests: exact channel method and arguments of every `Dowplay` method, answer passed through). New on-device `example/android/app/src/androidTest/kotlin/com/dowplay/dowplay_example/DatabaseHelperTest.kt` (6 tests on `DatabaseHelper`); `example/android/app/build.gradle` gets `testInstrumentationRunner` and `androidx.test.ext:junit` 1.2.1 + `androidx.test:runner` 1.6.2 as `androidTestImplementation` (example only, nothing ships to hosts). No plugin code changed | Dart 19/19 (14 new + 5) run as a copy under `example/test/`; a copy expecting one wrong key fails. Android 6/6 on the emulator only (`ANDROID_SERIAL`); with the pre-B9 `DatabaseHelper.kt` the upgrade test fails (`expected:<2> but was:<0>`). The example still builds. No upgrade check: no plugin file changed | done |
+| B20 | `example/test/widget_test.dart` deleted (old Flutter template, failed, tested nothing of the plugin), on the owner's decision | Nothing references it | done |
 
 ## Commits
 
