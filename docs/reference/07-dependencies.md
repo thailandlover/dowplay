@@ -20,18 +20,18 @@ before they change.
 | --- | --- | --- | --- | --- |
 | AGP (buildscript classpath) | `8.4.1` | :13 | build | INFERENCE: the host's AGP is what actually builds the app |
 | Kotlin plugin | no version here | :26 | build | The version comes from the host (example: `1.9.23`, `example/android/build.gradle:2`) |
-| `compileSdk` | `34` | :30 | build | |
+| `compileSdk` | `36` (was `34`; raised in batch 3.1 because media3 1.11.1 needs 36 and `androidx.core` 1.16.0 needs 35) | :30 | build only; `minSdk 26` unchanged | |
 | `minSdk` | `26` | :45 | build | **Raising it breaks hosts with a lower minSdk** |
 | Java / JVM target | `17` | :37-41 | build | |
 | `viewBinding` | `true` | :33 | layouts → binding classes | |
 | Repositories | `google()`, `mavenCentral()`, `jitpack.io`, `jcenter()` | :5-10, :17-24, :49-54 | | `rootProject.allprojects` (:17-24) adds these repositories to the **host's** root project. `jcenter()` is read-only/sunset (INFERENCE). |
-| `androidx.appcompat:appcompat` | `1.6.1` | :57 | `CustomPlayerActivity` (AppCompatActivity) | low |
-| `com.google.android.material:material` | `1.9.0` | :58 | themes in `res/values/themes.xml` | low |
-| `androidx.constraintlayout:constraintlayout` | `2.1.4` | :59 | `activity_custom_player.xml` | low |
-| `androidx.media3:media3-exoplayer` / `-ui` / `-exoplayer-dash` | `1.4.1` (`mediaVersion`, :48) | :61-63 | the whole player | **medium**: player behaviour, deprecated APIs (`DefaultDataSourceFactory`, `CustomPlayerActivity.kt:97`), `@UnstableApi` surface |
-| `com.google.code.gson:gson` | `2.10.1` | :66 | all JSON parsing, models | low; `@SerializedName` keys must stay |
-| `com.squareup.retrofit2:retrofit` + `converter-gson` | `2.9.0` | :68-69 | watch-time call | low |
-| `com.github.MindorksOpenSource:PRDownloader` | `v0.6.0` (JitPack) | :73 | the whole download engine | **high**: its download ids are stored in the app's SQLite `download_id`, and it keeps its own database (`setDatabaseEnabled(true)`, `DownloadService.kt:61`). Replacing or upgrading it changes download behaviour. |
+| `androidx.appcompat:appcompat` | `1.8.0` (was `1.6.1`, batch 3.1) | :57 | `CustomPlayerActivity` (AppCompatActivity) | low |
+| `com.google.android.material:material` | `1.14.0` (was `1.9.0`, batch 3.1) | :58 | themes in `res/values/themes.xml` | low |
+| `androidx.constraintlayout:constraintlayout` | `2.2.2` (was `2.1.4`, batch 3.1) | :59 | `activity_custom_player.xml` | low |
+| `androidx.media3:media3-exoplayer` / `-ui` / `-exoplayer-dash` | `1.11.1` (`mediaVersion`, :48; was `1.4.1`, batch 3.1) | :61-63 | the whole player | **medium**: player behaviour, deprecated APIs (`DefaultDataSourceFactory`, `CustomPlayerActivity.kt:97`), `@UnstableApi` surface |
+| `com.google.code.gson:gson` | `2.15.0` (was `2.10.1`, batch 3.1) | :66 | all JSON parsing, models | low; `@SerializedName` keys must stay |
+| `com.squareup.retrofit2:retrofit` + `converter-gson` | `2.12.0` (was `2.9.0`, batch 3.1; still OkHttp 3.14.9) | :68-69 | watch-time call | low |
+| `com.github.MindorksOpenSource:PRDownloader` | `v0.6.0` (JitPack; kept on purpose in batch 3.1, owner's decision) | :73 | the whole download engine | **high**: its download ids are stored in the app's SQLite `download_id`, and it keeps its own database (`setDatabaseEnabled(true)`, `DownloadService.kt:61`). Replacing or upgrading it changes download behaviour. |
 
 ## iOS (`ios/dowplay.podspec`)
 

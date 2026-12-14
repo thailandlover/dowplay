@@ -153,6 +153,9 @@ owner's decision: the enum cases and the `MediaGroup` properties (stored keys).
 | `constraintlayout` | 2.1.4 | 2.2.2 (2026-07-29) | maintenance mode; 2.2.x is a parity release, no API change noted | low |
 | `plugin_platform_interface` (Dart) | ^2.1.8 | 2.1.8 (no newer) | 2.1.7 set Dart 3.0 as its minimum while `pubspec.yaml:7` says `>=2.19.2 <3.0.0`. FACT: it resolves today, `example/pubspec.lock:156` has 2.1.8 with Dart 3.13.5, because Dart 3 reads an upper bound of `<3.0.0` (lower bound ≥2.12) as `<4.0.0`. So the real minimum is already Dart 3.x (plugin_platform_interface needs 3.0; `flutter_lints ^6.0.0` is a dev dependency only). Proposal: set `sdk: '>=3.0.0 <4.0.0'` to state the truth; no host that builds today is affected (INFERENCE, to confirm with a build) | low |
 
+**Done 2026-12-14 as one batch** ([PLAN](PLAN.md#phase-3-library-upgrades) 3.1, owner's decision: all at once, split only if
+a fault shows up): every row above except PRDownloader (kept). The Dart `sdk` line is not changed yet.
+
 Order proposal: retrofit (smallest surface) → gson → appcompat/material/constraintlayout → media3 → PRDownloader last
 (or never). Each one: build, the Android run (`p1a-run.sh`), upgrade check.
 

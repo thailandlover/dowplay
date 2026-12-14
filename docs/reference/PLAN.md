@@ -52,6 +52,7 @@ matches the saved one.
 | 10 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5 | Not rerun: 1b.3–1b.5 change no live Android line (1b.3 APK bytecode identical with line numbers masked) | Lists and `get_download_*` the same once parsed (one missing space in the movie's `watching.description` sits exactly at a log line split: capture artifact, as in runs 5 and 8); `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
 | 11 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1 | Lists and `get_download_*` the same as production once the 3 app launch lines that fell into the first capture by timing are dropped (engine and example prints, as in run 9); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:35, the movie 06:21 (rewound from its end, quirk 21). The emulator was pinned with `ANDROID_SERIAL` because a phone was also connected | Lists and `get_download_*` identical once parsed, no capture artifact this time; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode open with the green download icon and play |
 | 12 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1–2.2 | Lists and `get_download_*` the same as production once the example's launch line `result : true`, which fell into the first capture by timing, is dropped (as in run 9); fields identical; DB rows, files and full DB dump identical. Airplane mode: the episode plays to 00:48, the movie 06:29 (rewound from its end, quirk 21) | Lists and `get_download_*` identical once parsed; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode play. The first capture was cut by an AXe input block (tool); rerun after clearing it |
+| 13 (2026-12-14) | batches 1.1–1.14, 1b.1–1b.5, 2.1–2.2, 3.1 | Lists and `get_download_*` the same as production once the example's launch line `result : true` is dropped (as in runs 9 and 12); fields identical; DB file byte-identical, files present with the same sizes. Airplane mode: the episode plays to 00:40, the movie 06:18 (rewound from its end, quirk 21) | Not rerun: 3.1 changes no iOS file |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -113,6 +114,10 @@ What a host app does when it moves to this version. No code change.
    The next `flutter build` / `flutter run` runs `pod install` by itself.
 3. Optional: the old Dart and Swift names now show deprecation warnings (warnings only, the build does not
    fail unless the host treats warnings as errors). Moving to the new names: [MIGRATION.md](../MIGRATION.md).
+4. Android: the newer libraries (batch 3.1) need the host app to compile with `compileSdk` 36 or higher and
+   Android Gradle Plugin 8.6.0 or higher (read from the libraries' AAR metadata; media3 1.11.1 sets 36,
+   `androidx.core` 1.16.0 sets 35 and AGP 8.6.0). `minSdk` and `targetSdk` are not affected. The host app checked
+   on 2026-12-14 has `compileSdk 37`, AGP 8.11.1 and Kotlin 2.2.20, so it needs no change.
 
 ## Phase 1b: Dead code removal
 
@@ -158,6 +163,13 @@ So the deprecation warnings cannot break its build.
 
 One library per step, in [07-dependencies.md](07-dependencies.md). Any setting that raises
 a minimum on the host app needs a decision first. Re-run and compare after each.
+
+The owner decided (2026-12-14) to do all Android libraries in one batch and test once; if something
+breaks without a clear cause, bisect then. PRDownloader is kept as it is.
+
+| Batch | Change | Checks | Status |
+| --- | --- | --- | --- |
+| 3.1 | Android only, `android/build.gradle`: `compileSdk` 34 → 36; media3 (`mediaVersion`) 1.4.1 → 1.11.1; appcompat 1.6.1 → 1.8.0; material 1.9.0 → 1.14.0; constraintlayout 2.1.4 → 2.2.2; gson 2.10.1 → 2.15.0; retrofit + converter-gson 2.9.0 → 2.12.0. No source change needed (`DefaultDataSourceFactory` is deprecated, not removed). The highest AAR metadata minimums are `minCompileSdk` 36 (media3) and `minAndroidGradlePluginVersion` 8.6.0 (`androidx.core` 1.16.0); the checked host (compileSdk 37, AGP 8.11.1, Kotlin 2.2.20) already meets them. minSdk 26 / targetSdk 35 of the APK unchanged (`aapt`). iOS untouched, so no iOS run | Android run, new (`n3`, part 1 rerun as `n3p`) vs old (`o1b2` part 1, `o1b2b` parts 2-3, the same Android behaviour as this batch's old side: 1b.3 had identical bytecode and 2.x was proven equal). Part 1: movie result identical, 4 watch-time requests on both; the episode `currentTime` (209 vs 317) and its download state at capture time (done vs 88%) differ by timing only. Part 2: DB rows, files and output identical after done and after cancel; the full DB dump identical with the signed link parameters masked, so the stored Gson JSON is byte-identical (same `\u003d` / `\u0026` escaping). After pause only the progress at that moment differs (0.30 vs 0.34). Part 3: both play, 4 watch-time requests on both. Tool faults, not the code: the old rerun `o3` failed (launcher hang, then uiautomator found no labels) and the first new part 1 lost the episode step. Upgrade check run 13 | done |
 
 ## Phase 4: Backlog
 
