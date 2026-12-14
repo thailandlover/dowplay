@@ -11,7 +11,7 @@ no-behaviour-change refactor keeps every item here. Fixing one is a separate dec
 | 3 | Android `get_download_movie` / `get_download_episode` return `status` and `progress` as Strings; the list methods return numbers | `android/.../DatabaseHelper.kt:651-653` vs `:305-307` |
 | 4 | Android season rows always have `progress: 0`, `status: 0` | `android/.../DatabaseHelper.kt:379-380` |
 | 5 | ~~iOS `cancel_download` returns `false` and cancels nothing when `tvshowId` or `seasonId` is null, even for a movie~~ Fixed 2026-12-14 (B5): a movie no longer needs them; an episode still does | `ios/Classes/DowplayPlugin.swift:356-369` |
-| 6 | iOS handlers never answer when `call.arguments` is nil | `ios/Classes/DowplayPlugin.swift:66-68` (same guard in every handler) |
+| 6 | ~~iOS handlers never answer when `call.arguments` is nil~~ Fixed 2026-12-14 (B6): they answer `false` | `ios/Classes/DowplayPlugin.swift:66-68` (same guard in every handler) |
 | 7 | iOS unknown method answers `false`; Android answers `notImplemented` | `ios/Classes/DowplayPlugin.swift:59-61`, `android/.../DowplayPlugin.java:218` |
 | 8 | iOS sort order `.asce` actually sorts descending (`>`) | `ios/Classes/Data Models/DownloadedMedia.swift:216` |
 | 9 | iOS removes `"<taskId>_group"` but writes `"<episodeId>_series_group"`, so group keys are never removed | `ios/Classes/Managers/DownloadManager.swift:806`, `ios/Classes/Data Models/MediaGroup.swift:57` |

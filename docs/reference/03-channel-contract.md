@@ -13,7 +13,7 @@ Short paths in this file:
 | --- | --- | --- |
 | How arguments are read | `gson.toJson(call.arguments)` → `HashMap` → `(String) object.get(key)` (e.g. `A/DowplayPlugin.java:91-97`). INFERENCE: Gson parses numbers as Double, so a key read with `(String)` must arrive as a String. | `myArgs["key"] as? String` inside `if let` (e.g. `I/DowplayPlugin.swift:220-224`); some handlers use `as!` force casts. |
 | Unknown method | `result.notImplemented()` (`A/DowplayPlugin.java:218`) | prints and `result(false)` (`I/DowplayPlugin.swift:59-61`) |
-| Bad arguments | No check. A wrong type throws (INFERENCE: ClassCastException). | Typed `if let` fails → `result(false)`. `call.arguments == nil` → bare `return`, `result` is never called, so the Dart future never completes (`I/DowplayPlugin.swift:66-68` and the same guard in every handler). |
+| Bad arguments | No check. A wrong type throws (INFERENCE: ClassCastException). | Typed `if let` fails → `result(false)`. `call.arguments == nil` → prints the method name and `result(false)` (`I/DowplayPlugin.swift:66-68` and the same guard in every handler; since 2026-12-14, B6. Before, a bare `return` left the Dart future pending forever). |
 | `result.error` / `FlutterError` | never used | never used |
 
 ## Shared result shape: a download list entry

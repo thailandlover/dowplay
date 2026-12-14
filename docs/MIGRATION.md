@@ -112,3 +112,33 @@ let done = DownloadManager.shared.itemIsDownloaded(id, itemGroup: seasonId, item
 
 Not renamed: the `MediaManager.MediaType` cases (`.movie`, `.series`), `MediaSortKey.seasonNumber`, and the
 `MediaGroup` properties (`showId`, `seasonId`, `episodeId`, `seasonName`, `showName`).
+
+## Behaviour changes in 0.1.0
+
+These are fixes, not renames, so they apply whichever names you use. Saved downloads are kept;
+none of them touches stored data.
+
+### Build requirement (Android)
+
+The host app must compile with `compileSdk` 36 or higher and Android Gradle Plugin 8.6.0 or higher.
+`minSdk` and `targetSdk` are not affected.
+
+### Android
+
+| Situation | Before | Now |
+| --- | --- | --- |
+| System back (gesture or button) in the player | The app went to the background (home screen), the `playMovie` / `playEpisode` future never completed, no watch time was sent, and the player was still there when the app was reopened | Same as the player's own back arrow: the player closes, the app screen shows, the future completes with `duration` / `currentTime`, and watch time is sent. Also works with predictive back (Android 16, `targetSdk` 36) |
+| `resumeDownload` on a download that already finished | The file and its entry were deleted | Nothing happens; the returned list still has it as finished (`status` 3, `progress` 1.0) |
+
+### iOS
+
+| Situation | Before | Now |
+| --- | --- | --- |
+| `cancelDownload` for a movie with `tvShowId` / `seasonId` set to `null` | Returned `false` and the download went on | Cancels the movie and returns the list, as on Android. An episode still needs both ids as Strings, and still returns `false` without them |
+| `startDownloadMovie(null)` / `startDownloadEpisode(null)` | The future never completed | Returns `false` (every channel method now answers when it gets no arguments) |
+| A download request that is ignored (`config` not called, unusable session, same media already downloading) | Silent | Same answer as before, plus a line in the device log starting with `dowplay: startDownload ignored` |
+| Watch time with no `api_base_url` | Fell back to a hard-coded server address | Nothing is sent. Through the Flutter API this cannot happen: the play methods already require `api_base_url`. Only a native app that opens `VideoPlayerViewController` itself without settings is affected |
+
+If your app worked around any of the old behaviours (for example a timeout on `playMovie`, or never
+calling `resumeDownload` on a finished item), the workaround can stay; it is not needed any more.
+
