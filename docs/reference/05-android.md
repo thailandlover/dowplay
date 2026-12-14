@@ -6,8 +6,8 @@ Source: `android/src/main/java/com/dowplay/dowplay/` (`A/` below).
 
 | File | Declares | Role |
 | --- | --- | --- |
-| `DowplayPlugin.java` | `DowplayPlugin` (`A/DowplayPlugin.java:41`) extends `FlutterActivity`, implements `FlutterPlugin`, `MethodCallHandler`, `ActivityAware` | Channel entry point and dispatch. Holds the static `accessToken` (:53) and `myResultCallback` (:86). |
-| `CustomPlayerActivity.kt` | `CustomPlayerActivity` (`A/CustomPlayerActivity.kt:54`) : `AppCompatActivity` | Media3 player screen: PiP, audio/subtitle/speed settings, download button, watch-time report, result to Flutter. |
+| `DowplayPlugin.java` | `DowplayPlugin` (`A/DowplayPlugin.java:41`) extends `FlutterActivity`, implements `FlutterPlugin`, `MethodCallHandler`, `ActivityAware` | Channel entry point and dispatch. Holds the static `accessToken` (:53) and `myResultCallback` (:84). |
+| `CustomPlayerActivity.kt` | `CustomPlayerActivity` (`A/CustomPlayerActivity.kt:51`) : `AppCompatActivity` | Media3 player screen: PiP, audio/subtitle/speed settings, download button, watch-time report, result to Flutter. |
 | `DownloadCoordinator.kt` (was `DownloaderDowPlay.kt`, batch 1.6) | `DownloadCoordinator` (`A/DownloadCoordinator.kt:26`) | Download facade: permission dialog, start/pause/resume/cancel, list queries passed to `DatabaseHelper`. |
 | `DownloadService.kt` | `DownloadService` (`A/DownloadService.kt:19`) : `Service` | Foreground service that runs PRDownloader and writes progress/status to SQLite. |
 | `DatabaseHelper.kt` | `DatabaseHelper` (`A/DatabaseHelper.kt:14`) : `SQLiteOpenHelper` | The download index, and the maps returned to Flutter. |
@@ -39,13 +39,13 @@ Static state shared across classes: DowplayPlugin.accessToken, DowplayPlugin.myR
 ## Deferred result
 
 `play_movie`, `play_episode`, `start_download_movie`, `start_download_episode` store `result`
-in the static `DowplayPlugin.myResultCallback` (`A/DowplayPlugin.java:153`, `:165`, `:209`,
-`:232`) and answer later from another class. A new call overwrites a stored one (INFERENCE:
+in the static `DowplayPlugin.myResultCallback` (`A/DowplayPlugin.java:151`, `:163`, `:207`,
+`:230`) and answer later from another class. A new call overwrites a stored one (INFERENCE:
 the older call then never gets an answer).
 
-Player answers from `returnDataAfterClosePlayer` (`A/CustomPlayerActivity.kt:347-351`), which
-runs on the back button (`:360-366`) and on closing the PiP window (`:1182-1188`). The system
-back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
+Player answers from `returnDataAfterClosePlayer` (`A/CustomPlayerActivity.kt:341-345`), which
+runs on the back button (`:354-360`) and on closing the PiP window (`:1167-1173`). The system
+back (`onBackPressed`, `:1241-1245`) calls `moveTaskToBack` and does not answer.
 
 ## Download flow
 
@@ -57,16 +57,16 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
    `media_data`, `user_id`, `profile_id`, `season_id`, `episode_id`, `season_order`,
    `episode_order`, `season_name`, `episode_name`, `episode_json`,
    `can_return_result_to_flutter`, `lang`.
-3. `DownloadService` initialises PRDownloader with its database enabled (`A/DownloadService.kt:68`),
-   runs as a foreground `dataSync` service (`:266-270`), one notification channel per
-   download id (`:251-257`), returns `START_NOT_STICKY` (`:244`).
+3. `DownloadService` initialises PRDownloader with its database enabled (`A/DownloadService.kt:67`),
+   runs as a foreground `dataSync` service (`:265-269`), one notification channel per
+   download id (`:250-256`), returns `START_NOT_STICKY` (`:243`).
 4. Progress and status go to SQLite; the first start or error answers Flutter.
 
 ## Player
 
 - Media3 ExoPlayer with a custom `DataSource.Factory` that adds a `Range` header and moves it
-  forward 25 MB on each `createDataSource` call (`A/CustomPlayerActivity.kt:100-119`).
-- Built with `DefaultDataSourceFactory` + `DefaultMediaSourceFactory` (`:118-119`).
+  forward 25 MB on each `createDataSource` call (`A/CustomPlayerActivity.kt:94-113`).
+- Built with `DefaultDataSourceFactory` + `DefaultMediaSourceFactory` (`:112-113`).
 
 ## Network
 
@@ -76,7 +76,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 - Fields: `profile_id`, `media_type`, `media_id`, `duration`, `time` (`A/ApiService.kt:20-24`).
 - Base URL: `"$url/"` where `url` is the payload `api_base_url` (`A/WatchTimeReporter.kt:23`).
 - `media_type` is `"movie"` for a movie and the literal `"episode"` for a series
-  (`A/CustomPlayerActivity.kt:1148-1170`).
+  (`A/CustomPlayerActivity.kt:1133-1155`).
 - The token is the one from `config_downloader`, not the `token` key in the play payload.
 
 ## Dead code (no live caller)
@@ -84,11 +84,7 @@ back (`onBackPressed`, `:1256-1260`) calls `moveTaskToBack` and does not answer.
 | Item | Evidence |
 | --- | --- |
 | `MyCrypto`, `EpisodeMedia2.kt`, `MovieMedia2.kt` | removed in batch 1b.1 |
-| `DownloadCoordinator.getDownloadMediaByDownloadID` (`A/DownloadCoordinator.kt:434`) | declaration is the only hit |
-| `DatabaseHelper.getMediaDownloadDataFromDB` (`A/DatabaseHelper.kt:530`) | declaration is the only hit |
-| `DatabaseHelper.checkIfMediaHasDataInMainTable` (`A/DatabaseHelper.kt:599`) | only call is commented (`A/DownloadService.kt:84-85`) |
-| `DownloadManagerStatus.STATUS_UNKNOWN` (`A/DownloadManagerStatus.kt:10`) | declaration is the only hit |
-| `DowplayPlugin.REQUEST_FOR_PLAY_STANDALONE_ITEM`, `REQUEST_FOR_PLAY_ITEM` (`A/DowplayPlugin.java:84-85`, were `REQUEST_FOR_PLAY_MOVIE` / `_EPISODE`) | only uses are inside a commented-out `onActivityResult` (`A/DowplayPlugin.java:87-115`) |
+| `DownloadCoordinator.getDownloadMediaByDownloadID`, `DatabaseHelper.getMediaDownloadDataFromDB`, `DatabaseHelper.checkIfMediaHasDataInMainTable`, `DownloadManagerStatus.STATUS_UNKNOWN`, `DowplayPlugin.REQUEST_FOR_PLAY_STANDALONE_ITEM` / `REQUEST_FOR_PLAY_ITEM`, `CustomPlayerActivity.openPiPSettings`, `CustomPlayerActivity.viewCustomControlViewBinding`, `DownloadService` local `isDone` | removed in batch 1b.2 |
 
 Removing dead code does not change behaviour, but it is a separate decision. It is listed in
 [BACKLOG.md](BACKLOG.md).

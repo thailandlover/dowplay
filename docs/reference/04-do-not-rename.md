@@ -75,7 +75,7 @@ SQLite (`android/src/main/java/com/dowplay/dowplay/DatabaseHelper.kt`):
 
 Values stored in those columns:
 - `media_type`: `"movie"` / `"series"`.
-- `status`: `0` running, `1` paused, `2` failed, `3` successful (`DownloadManagerStatus.kt:6-10`).
+- `status`: `0` running, `1` paused, `2` failed, `3` successful (`DownloadManagerStatus.kt:6-9`).
 - `progress`: fraction 0..1.
 - `download_id`: the PRDownloader id. INFERENCE: PRDownloader computes it; a different PRDownloader could compute a different id for the same file.
 - `media_data`: the raw JSON Flutter sent. Read back by key (`sub_title`, `url`, `info`, `media_group`), so those keys are stored contracts too.
@@ -132,5 +132,5 @@ Codable keys written to disk (changing a property name or raw value breaks decod
 ## 9. Server
 
 - Path `mobile/v4/watching/add`; form fields `profile_id`, `media_type`, `media_id`, `duration`, `time`.
-- `media_type` sent for an episode is `"episode"` (Android `CustomPlayerActivity.kt:1163`, iOS `version_4_value` in `MediaManager.swift:157-164`).
+- `media_type` sent for an episode is `"episode"` (Android `CustomPlayerActivity.kt:1148`, iOS `version_4_value` in `MediaManager.swift:157-164`).
 - Default fallback URLs on iOS (`NetworkOperationsManager.swift:24`, `:46`).
