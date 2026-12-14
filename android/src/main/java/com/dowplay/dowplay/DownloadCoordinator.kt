@@ -431,16 +431,6 @@ import java.security.SecureRandom
         }
     }
 
-    fun getDownloadMediaByDownloadID(
-        media_id: String,
-        media_type: String
-    ): ArrayList<HashMap<String, Any>> {
-        return DatabaseHelper(context).getDownloadDataFromDbByMediaIdAndMediaType(
-            media_id,
-            media_type
-        )
-    }
-
     fun getDownloadMediaInfo(user_id: String, profile_id: String, mediaId:String, mediaType:String, itemGroupId: String, itemCollection: String): List<HashMap<String, Any>> {
         return DatabaseHelper(context).getDownloadDataFromDB(user_id, profile_id,mediaId, mediaType,itemGroupId,itemCollection)
     }

@@ -81,8 +81,6 @@ public class DowplayPlugin extends FlutterActivity implements FlutterPlugin, Met
     }
 /////////////////////////////////
 
-    private static final int REQUEST_FOR_PLAY_STANDALONE_ITEM = 1998;
-    private static final int REQUEST_FOR_PLAY_ITEM = 1999;
     static Result myResultCallback = null;
 /*
     @Override

@@ -4,11 +4,9 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.PictureInPictureParams
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
-import android.net.Uri
 import android.os.*
 import android.os.PowerManager.WakeLock
 import android.provider.Settings
@@ -41,7 +39,6 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.DefaultTrackNameProvider
 import androidx.media3.ui.PlayerView
 import com.dowplay.dowplay.databinding.ActivityCustomPlayerBinding
-import com.dowplay.dowplay.databinding.CustomControlViewBinding
 import com.dowplay.dowplay.databinding.SettingBinding
 import com.google.gson.Gson
 
@@ -57,9 +54,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
         ActivityCustomPlayerBinding.inflate(layoutInflater)
     }
 
-    private val viewCustomControlViewBinding by lazy(LazyThreadSafetyMode.NONE) {
-        CustomControlViewBinding.inflate(layoutInflater)
-    }
     private var player: ExoPlayer? = null
 
     /*
@@ -868,15 +862,6 @@ class CustomPlayerActivity() : AppCompatActivity() {
         } else {
             true
         }
-    }
-
-    // Open device settings to enable picture-in-picture settings
-    fun openPiPSettings(context: Context) {
-        val packageName = context.packageName
-        val intent =
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
     }
 
     ////////////////////////

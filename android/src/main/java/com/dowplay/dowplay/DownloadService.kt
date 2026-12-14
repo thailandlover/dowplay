@@ -33,7 +33,6 @@ class DownloadService : Service() {
             var isFirstTimeToReturnResult = true
             var downloadId: Int = 0
             var currentProgressPercent: Double = 0.0
-            var isDone: Boolean = false
             var mediaType: String? = null
             if (intent != null) {
                 val url = intent.getStringExtra("url")
