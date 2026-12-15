@@ -4,7 +4,7 @@
 
 ```
 Host app (Flutter)
-  │  import 'package:dowplay/dowplay.dart', 'package:dowplay/EpisodeMedia.dart', ...
+  │  import 'package:basoma_vid/dowplay.dart', 'package:basoma_vid/EpisodeMedia.dart', ...
   │  Dowplay().playEpisode(media) / startDownloadMovie(item) / ...
   ▼
 lib/dowplay.dart                  class Dowplay          (thin forwarder)
@@ -38,7 +38,7 @@ lib/dowplay_method_channel.dart   MethodChannelDowplay   (MethodChannel('dowplay
 | --- | --- |
 | Android | Full implementation |
 | iOS | Full implementation |
-| macOS, Linux, Windows | Template stubs that only answer `getPlatformVersion` (`macos/Classes/DowplayPlugin.swift:13`, `linux/dowplay_plugin.cc:27`, `windows/dowplay_plugin.cpp:43`). No Dart code calls `getPlatformVersion`. |
+| macOS, Linux, Windows | Not supported. Their template stubs (they only answered `getPlatformVersion`) were removed with the package rename to `basoma_vid` (2026-12-15). |
 
 ## Native never calls Flutter
 

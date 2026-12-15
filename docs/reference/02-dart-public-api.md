@@ -7,17 +7,17 @@ their code, which breaks the rule in [README.md](README.md).
 
 | Import path | Declares |
 | --- | --- |
-| `package:dowplay/dowplay.dart` | `class Dowplay` (`lib/dowplay.dart:6`) |
-| `package:dowplay/ItemMedia.dart` | `class ItemMedia` (`lib/ItemMedia.dart:7`), `itemMediaFromJson`, `itemMediaToJson` |
-| `package:dowplay/StandaloneItemMedia.dart` | `class StandaloneItemMedia` (`lib/StandaloneItemMedia.dart:7`), `standaloneItemMediaFromJson`, `standaloneItemMediaToJson` |
-| `package:dowplay/ItemDownload.dart` | `class ItemDownload` (`lib/ItemDownload.dart:7`), `itemDownloadFromJson`, `itemDownloadToJson` |
-| `package:dowplay/StandaloneItemDownload.dart` | `class StandaloneItemDownload` (`lib/StandaloneItemDownload.dart:7`), `standaloneItemDownloadFromJson`, `standaloneItemDownloadToJson` |
-| `package:dowplay/EpisodeMedia.dart` | deprecated: `typedef EpisodeMedia = ItemMedia` (`lib/EpisodeMedia.dart:4`), `episodeMediaFromJson`, `episodeMediaToJson` forwarding to the new ones |
-| `package:dowplay/MovieMedia.dart` | deprecated: `typedef MovieMedia = StandaloneItemMedia` (`lib/MovieMedia.dart:4`), `movieMediaFromJson`, `movieMediaToJson` forwarding |
-| `package:dowplay/DownloadEpisode.dart` | deprecated: `typedef DownloadEpisode = ItemDownload` (`lib/DownloadEpisode.dart:4`), `downloadEpisodeFromJson`, `downloadEpisodeToJson` forwarding |
-| `package:dowplay/DownloadMovie.dart` | deprecated: `typedef DownloadMovie = StandaloneItemDownload` (`lib/DownloadMovie.dart:4`), `downloadMovieFromJson`, `downloadMovieToJson` forwarding |
-| `package:dowplay/dowplay_platform_interface.dart` | `abstract class DowplayPlatform` (`lib/dowplay_platform_interface.dart:7`) |
-| `package:dowplay/dowplay_method_channel.dart` | `class MethodChannelDowplay` (`lib/dowplay_method_channel.dart:9`) |
+| `package:basoma_vid/dowplay.dart` | `class Dowplay` (`lib/dowplay.dart:6`) |
+| `package:basoma_vid/ItemMedia.dart` | `class ItemMedia` (`lib/ItemMedia.dart:7`), `itemMediaFromJson`, `itemMediaToJson` |
+| `package:basoma_vid/StandaloneItemMedia.dart` | `class StandaloneItemMedia` (`lib/StandaloneItemMedia.dart:7`), `standaloneItemMediaFromJson`, `standaloneItemMediaToJson` |
+| `package:basoma_vid/ItemDownload.dart` | `class ItemDownload` (`lib/ItemDownload.dart:7`), `itemDownloadFromJson`, `itemDownloadToJson` |
+| `package:basoma_vid/StandaloneItemDownload.dart` | `class StandaloneItemDownload` (`lib/StandaloneItemDownload.dart:7`), `standaloneItemDownloadFromJson`, `standaloneItemDownloadToJson` |
+| `package:basoma_vid/EpisodeMedia.dart` | deprecated: `typedef EpisodeMedia = ItemMedia` (`lib/EpisodeMedia.dart:4`), `episodeMediaFromJson`, `episodeMediaToJson` forwarding to the new ones |
+| `package:basoma_vid/MovieMedia.dart` | deprecated: `typedef MovieMedia = StandaloneItemMedia` (`lib/MovieMedia.dart:4`), `movieMediaFromJson`, `movieMediaToJson` forwarding |
+| `package:basoma_vid/DownloadEpisode.dart` | deprecated: `typedef DownloadEpisode = ItemDownload` (`lib/DownloadEpisode.dart:4`), `downloadEpisodeFromJson`, `downloadEpisodeToJson` forwarding |
+| `package:basoma_vid/DownloadMovie.dart` | deprecated: `typedef DownloadMovie = StandaloneItemDownload` (`lib/DownloadMovie.dart:4`), `downloadMovieFromJson`, `downloadMovieToJson` forwarding |
+| `package:basoma_vid/dowplay_platform_interface.dart` | `abstract class DowplayPlatform` (`lib/dowplay_platform_interface.dart:7`) |
+| `package:basoma_vid/dowplay_method_channel.dart` | `class MethodChannelDowplay` (`lib/dowplay_method_channel.dart:9`) |
 
 Notes:
 - The file names are PascalCase (`EpisodeMedia.dart`), so the import paths themselves are part of the contract.
@@ -64,5 +64,5 @@ These keys are what native reads, so they are part of the channel contract.
 
 ## SDK constraint
 
-`pubspec.yaml:7-8`: `sdk: '>=2.19.2 <3.0.0'`, `flutter: ">=2.5.0"`. Changing these changes
+`pubspec.yaml:10-11`: `sdk: '>=2.19.2 <3.0.0'`, `flutter: ">=2.5.0"`. Changing these changes
 which host apps can resolve the package. See [07-dependencies.md](07-dependencies.md).

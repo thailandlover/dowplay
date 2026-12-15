@@ -44,7 +44,7 @@ Rules:
 
 | Name | Where | Status |
 | --- | --- | --- |
-| `DowplayPlugin` | `pubspec.yaml:26` | BOUNDARY (plugin registration) |
+| `DowplayPlugin` | `pubspec.yaml:29` | BOUNDARY (plugin registration) |
 | `CustomPlayerActivity`, `DownloadService` | manifest | BOUNDARY |
 | `DownloadCoordinator` (was `DownloaderDowPlay`, batch 1.6), `DatabaseHelper`, `DownloadManagerStatus` (was `DownloadManagerSTATUS`, batch 1.5), `WatchTimeReporter` (was `RetrofitBuildRequest`, batch 1.2), `ApiService` | class names | INTERNAL |
 | `StandaloneItemMedia` (was `MovieMedia`, batch 1.12), `ItemMedia` and nested `Item`, `ItemGroup`, `ItemCollection`, `NextItem` (were `EpisodeMedia`, `Episode`, `Season`, `TvShow`, `NextEpisode`, batch 1.13), `ItemsIds`, `LastWatching` | Kotlin class names | INTERNAL (Gson maps by `@SerializedName`) |
@@ -61,7 +61,7 @@ Rules:
 
 | Name | Where | Status |
 | --- | --- | --- |
-| `DowplayPlugin` | `pubspec.yaml:28` | BOUNDARY |
+| `DowplayPlugin` | `pubspec.yaml:31` | BOUNDARY |
 | `DownloadManager`, `.backgroundCompletionHandler`, `.shared`, `.saveDownloadStatus()` | host AppDelegate | PUBLIC |
 | `VideoPlayerViewController`, `.orientationLock` | host AppDelegate | PUBLIC (also nib name, `MediaManager.swift:39`) |
 | `UserSession` (was `KeeUser`, batch 1.7; old name kept as a deprecated `typealias`) | `Data Models/UserSession.swift:11` | `public` type, but its properties and memberwise init are internal (`UserSession.swift:12-14`). INFERENCE: a host cannot build one, so it is effectively INTERNAL. |

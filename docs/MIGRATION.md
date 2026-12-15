@@ -17,10 +17,10 @@ You can move one file at a time, and a project can mix old and new names while i
 
 | Old (deprecated) | New | New import |
 | --- | --- | --- |
-| `MovieMedia` | `StandaloneItemMedia` | `package:dowplay/StandaloneItemMedia.dart` |
-| `EpisodeMedia` | `ItemMedia` | `package:dowplay/ItemMedia.dart` |
-| `DownloadMovie` | `StandaloneItemDownload` | `package:dowplay/StandaloneItemDownload.dart` |
-| `DownloadEpisode` | `ItemDownload` | `package:dowplay/ItemDownload.dart` |
+| `MovieMedia` | `StandaloneItemMedia` | `package:basoma_vid/StandaloneItemMedia.dart` |
+| `EpisodeMedia` | `ItemMedia` | `package:basoma_vid/ItemMedia.dart` |
+| `DownloadMovie` | `StandaloneItemDownload` | `package:basoma_vid/StandaloneItemDownload.dart` |
+| `DownloadEpisode` | `ItemDownload` | `package:basoma_vid/ItemDownload.dart` |
 
 The fields, constructor parameters, `fromJson` / `toJson` and JSON keys are the same.
 
@@ -45,7 +45,7 @@ The fields, constructor parameters, `fromJson` / `toJson` and JSON keys are the 
 Before:
 
 ```dart
-import 'package:dowplay/MovieMedia.dart';
+import 'package:basoma_vid/MovieMedia.dart';
 
 final media = MovieMedia(
   title: title, subTitle: subTitle, url: url, mediaId: id, mediaType: 'movie',
@@ -58,7 +58,7 @@ await Dowplay().playMovie(media);
 After (only the import and the type name change):
 
 ```dart
-import 'package:dowplay/StandaloneItemMedia.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
 
 final media = StandaloneItemMedia(
   title: title, subTitle: subTitle, url: url, mediaId: id, mediaType: 'movie',
@@ -112,6 +112,36 @@ let done = DownloadManager.shared.itemIsDownloaded(id, itemGroup: seasonId, item
 
 Not renamed: the `MediaManager.MediaType` cases (`.movie`, `.series`), `MediaSortKey.seasonNumber`, and the
 `MediaGroup` properties (`showId`, `seasonId`, `episodeId`, `seasonName`, `showName`).
+
+## Package name in 0.1.0 (required)
+
+From 0.1.0 the package is `basoma_vid` (was `dowplay`) and comes from a private pub repository, not
+from git. Unlike the generic names above, this change is not optional. Ask the package owner for the
+repository URL and how to sign in to it.
+
+1. `pubspec.yaml`: replace the `dowplay` git dependency with:
+
+   ```yaml
+   dependencies:
+     basoma_vid:
+       hosted: <private repository URL>
+       version: ^0.1.0
+   ```
+
+2. Dart: every import `package:dowplay/...` becomes `package:basoma_vid/...`. The file names after the
+   slash and the class names stay the same (`package:basoma_vid/dowplay.dart` still declares `Dowplay`).
+3. iOS native code: `import dowplay` becomes `import basoma_vid` (usually only in `AppDelegate.swift`).
+4. Run `flutter pub get`, then `pod install` in `ios/`. Flutter regenerates `GeneratedPluginRegistrant`
+   by itself; `Podfile.lock` changes from `dowplay` to `basoma_vid`.
+
+What did not change, so saved downloads are kept: the `Dowplay` class and its methods, the channel
+name, the Android package `com.dowplay.dowplay`, the plugin class `DowplayPlugin`, every storage name
+and path, and the iOS background download session id (it comes from the host app's bundle id). This
+was checked by installing the new version over a production build that had downloads, on Android and
+iOS: the downloads were all there and played.
+
+The plugin no longer declares macOS, Linux or Windows. Those were template stubs that only answered
+`getPlatformVersion`; no download or player feature ever ran there.
 
 ## Behaviour changes in 0.1.0
 

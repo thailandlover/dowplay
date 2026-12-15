@@ -33,11 +33,11 @@ before they change.
 | `com.squareup.retrofit2:retrofit` + `converter-gson` | `2.12.0` (was `2.9.0`, batch 3.1; still OkHttp 3.14.9) | :68-69 | watch-time call | low |
 | `com.github.MindorksOpenSource:PRDownloader` | `v0.6.0` (JitPack; kept on purpose in batch 3.1, owner's decision) | :73 | the whole download engine | **high**: its download ids are stored in the app's SQLite `download_id`, and it keeps its own database (`setDatabaseEnabled(true)`, `DownloadService.kt:61`). Replacing or upgrading it changes download behaviour. |
 
-## iOS (`ios/dowplay.podspec`)
+## iOS (`ios/basoma_vid.podspec`)
 
 | Item | Value | Line |
 | --- | --- | --- |
-| Pod name | `dowplay` | :6 |
+| Pod name | `basoma_vid` (was `dowplay`) | :6 |
 | Version | `0.0.4` | :7 |
 | Dependencies | `Flutter` only | :17 |
 | Resources | `Assets/*.xcassets`, `Assets/*.xib` (plain `resources`, not `resource_bundles`) | :18 |

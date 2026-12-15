@@ -19,7 +19,7 @@ Source: `ios/Classes/` (`I/` below). Resources: `ios/Assets/` (4 xibs + `Assets.
 | `Player/VideoPlayerViewController.swift` | `struct PlayingInfo` (:12), `public class VideoPlayerViewController` (:20), `DownloadManagerError` (:1028, was `DonwloadManagerError`, kept as a deprecated `typealias` at :1041), `DebugLabel` (:1043). `DeviceOrientation` and `UserObject` removed in batch 1b.4 | The player screen. |
 | `Player/VideoPlayerSettingsViewController.swift` | `public class VideoPlayerSettingsViewController` (:11) | Audio / subtitle / speed panel. |
 | `Player/SettingsGroup.swift`, `Player/SettingsOptionView.swift` | `SettingsGroup` (:10), `SettingsOptionView` (:10), `SettingsOption` (:56) | Settings UI, loaded from xibs. |
-| `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:85), `extension Bundle` (:104) | Helpers; `globalPackageBundle = "org.cocoapods.dowplay"` (:5). |
+| `Player/Extension.swift` | `SSBadgeButton` (:7), `AppUtility` (:85), `extension Bundle` (:104) | Helpers; `globalPackageBundle = "org.cocoapods.basoma-vid"` (:5; CocoaPods writes the `_` of the pod name as `-`). |
 | `Player/Supportive/Animator.swift` | `AssociatedKeys` (:12), `UOAnimator` (:42), `ConstraintsWrapper` (:581), `ThreadObjectWrapper` (:595) | Animation helper. |
 | `Player/Supportive/UIExtensions.swift` | `NibLoadable` (:115) and UIKit extensions | Nib loading by class name (:125). |
 
@@ -105,7 +105,7 @@ Dart and Android tests (added 2026-12-14, B11):
 
 Note: the plugin root `.dart_tool/package_config.json` was made by Flutter 3.41, so `flutter test` at the root
 needs `flutter pub get` first; on 2026-12-14 the tests were run as a temporary copy under `example/test/` with
-`flutter test --no-pub`. `example/test/widget_test.dart` is the old Flutter template and fails (B20).
+`flutter test --no-pub`. The example has no tests of its own: its old Flutter template test was deleted (B20).
 
 ## Dead code (no caller outside its own declaration)
 

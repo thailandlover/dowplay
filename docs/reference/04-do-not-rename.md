@@ -11,7 +11,8 @@ Unsafe:  private const val seasons_table = "seasons_table"   →  ... = "groups_
 
 ## 1. Dart (host apps compile against these)
 
-- Package name `dowplay` (`pubspec.yaml:1`).
+- Package name `basoma_vid` (`pubspec.yaml:1`). Renamed from `dowplay` in 0.1.0 (owner's decision,
+  2026-12-15); host apps change their dependency and imports once ([MIGRATION.md](../MIGRATION.md#package-name-in-010-required)).
 - Import paths and class names listed in [02-dart-public-api.md](02-dart-public-api.md).
 - Every `Dowplay` method name and parameter list (`lib/dowplay.dart:7-61`).
 - Model field names and the JSON keys they map to.
@@ -25,11 +26,11 @@ Unsafe:  private const val seasons_table = "seasons_table"   →  ... = "groups_
 
 | Name | Where it is pinned |
 | --- | --- |
-| Android package `com.dowplay.dowplay` | `pubspec.yaml:25`, `android/build.gradle:1`, `:29` |
-| Android plugin class `DowplayPlugin` | `pubspec.yaml:26` |
-| iOS/macOS/Linux plugin class `DowplayPlugin`, Windows `DowplayPluginCApi` | `pubspec.yaml:28-34` |
-| iOS pod / Swift module name `dowplay` | `ios/dowplay.podspec:6`; host apps write `import dowplay` (`example/ios/Runner/AppDelegate.swift:3`) |
-| iOS bundle id `org.cocoapods.dowplay` | `ios/Classes/Player/Extension.swift:5`. INFERENCE: CocoaPods derives it from the pod name; it is used to load the xibs and images. |
+| Android package `com.dowplay.dowplay` | `pubspec.yaml:28`, `android/build.gradle:1`, `:29` |
+| Android plugin class `DowplayPlugin` | `pubspec.yaml:29` |
+| iOS plugin class `DowplayPlugin` | `pubspec.yaml:31` (macOS, Linux and Windows were removed on 2026-12-15) |
+| iOS pod / Swift module name `basoma_vid` (was `dowplay`, renamed with the package) | `ios/basoma_vid.podspec:6`; host apps write `import basoma_vid` (`example/ios/Runner/AppDelegate.swift:3`) |
+| iOS bundle id `org.cocoapods.basoma-vid` | `ios/Classes/Player/Extension.swift:5`; used to load the xibs and images. FACT: CocoaPods sets `org.cocoapods.${PRODUCT_NAME:rfc1034identifier}`, which writes the `_` of the pod name as `-` (seen in the built `basoma_vid.framework/Info.plist`). It must follow any pod rename, or the player cannot load its screens. |
 
 ## 4. iOS public Swift API used by host app native code
 
@@ -49,7 +50,7 @@ The type names `DownloadManager` and `VideoPlayerViewController` are therefore p
 
 Host app check (main host app, 2026-12-12): its Android code references only
 `com.dowplay.dowplay.DowplayPlugin`, from the generated `GeneratedPluginRegistrant`. Its iOS
-code uses `import dowplay` and the four symbols above, nothing else.
+code uses `import dowplay` (now `import basoma_vid`) and the four symbols above, nothing else.
 
 ## 5. Android manifest components
 

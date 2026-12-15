@@ -58,6 +58,7 @@ matches the saved one.
 | 16 (2026-12-14) | as run 15, plus backlog B5 | Not rerun: B5 changes no Android file | Lists and `get_download_*` identical once parsed; fields and file list identical; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode play. One AXe input block on the way (tool), cleared |
 | 17 (2026-12-14) | as run 16, plus backlog B8 | Lists, fields and state the same as production once the launch line `result : true` is dropped; DB rows identical, DB file byte-identical, files present with the same sizes. Movie and episode play over the production state (B8 test, network on, owner's OK) | Not rerun: B8 changes no iOS file |
 | 18 (2026-12-14) | as run 17, plus backlog B6 + B16 | Not rerun: B6 / B16 change no Android file | Lists and `get_download_*` identical once parsed; fields and file list identical; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode play |
+| 19 (2026-12-15) | as run 18, plus the package rename to `basoma_vid` and the removed desktop stubs | Lists, fields and state the same as production once the launch line `result : true` is dropped; DB rows identical, DB file byte-identical, both files present with the same sizes. Airplane mode: the episode plays (result at 00:28), the movie plays (rewound to its end, quirk 21) | Lists and `get_download_*` identical once parsed; fields and file list identical; `DownloadCache` byte-identical to production; UserDefaults identical; movie and episode play. The app now carries `basoma_vid.framework` only; the player nib and its images load from it; no `Unknown class` in the full log |
 
 ## Phase 0: Baseline (a working reference to compare against)
 
@@ -110,10 +111,12 @@ One name per batch, using the vocabulary in [08](08-naming-map.md#vocabulary-agr
 | 1.14 | iOS group: every internal code name with movie/episode/season/series/tv show (53 names, 154 uses in 5 files: `DowplayPlugin.swift`, `DownloadedMedia.swift`, `FilesManager.swift`, `DownloadManager.swift`, `VideoPlayerViewController.swift`). `MediaRetrivalType` cases `SeriseInfo`/`SeasonInfo`/`EpisodeInfo`/`MovieInfo` → `ItemCollectionInfo`/`ItemGroupInfo`/`ItemInfo`/`StandaloneItemInfo` (raw values written out and unchanged; the enum is internal); `playEpisode`/`playMovie` → `playItem`/`playStandaloneItem`; `startDownload*`, `getDownload*`, list functions, `FilesManager` private helpers, `DownloadedMedia.seasons` → `itemGroups` (not in its `CodingKeys`), locals and labels of internal functions. Same token-aware tool as 1.13; string text and comments untouched. Not touched: every `public` name and label (phase 2), `MediaGroup` Codable properties, `MediaType.movie`/`.series`, `Season`, `MediaSortKey.seasonNumber`, `moviePlayback` (Apple API), all strings, xibs, tests | 154 in 5 files | iOS build; iOS tests 35/35; built framework has the new names only (old names only inside log strings). Old and new code, same script, from a fresh install: player download button for movie and episode (start, pause, resume); the example's start episode, start movie, pause, resume, cancel; play from downloads; watch-time requests through the local listener. Lists, `get_download_*` and file names identical after every step (random CFNetwork temp names masked; paused progress is timing). B18 hit the old code in 2 of 3 runs, so a third old run was made; it completed and matched the new run. Upgrade check run 8 | done |
 
 ## Release notes for 0.1.0
-
+What a host app does when it moves to this version. The only code change is the package name in step 1.
 What a host app does when it moves to this version. No code change.
 
-1. Update the dowplay `ref` in `pubspec.yaml`.
+1. Replace the dowplay git dependency with `basoma_vid` from the private repository, and change the imports
+   (`package:dowplay/` → `package:basoma_vid/`, Swift `import dowplay` → `import basoma_vid`):
+   [MIGRATION.md, Package name in 0.1.0](../MIGRATION.md#package-name-in-010-required).
 2. Run `flutter clean` once. Without it, a machine that already has `ios/Pods/` fails to build
    with `Build input file cannot be found` ([08](08-naming-map.md#ios-file-names-tested-2026-12-12-batch-14)).
    The next `flutter build` / `flutter run` runs `pod install` by itself.
@@ -130,9 +133,22 @@ Packaging for a private pub repository (prepared 2026-12-14, not published): `pu
 and `publish_to: none`, so an accidental `pub publish` cannot reach the public pub.dev; the owner replaces it
 with the private repository URL only when publishing. `.pubignore` repeats the root `.gitignore` rules (a
 `.pubignore` replaces it when publishing) and leaves out `example/`, `docs/`, `test/` and any
-`local_config*.dart`. `CHANGELOG.md` has the 0.1.0 entry. Still open, owner's decisions: the package name, the
-`LICENSE` text (still the template), and the publish itself. `ios/dowplay.podspec` (`0.0.4`) and
-`android/build.gradle` (`0.0.3`) keep their own version strings, untouched.
+`local_config*.dart`. `README.md` and `CHANGELOG.md` are empty on purpose (private package; the changes are in
+[MIGRATION.md](../MIGRATION.md)). `LICENSE` is a proprietary all-rights-reserved notice (holder chosen by the
+owner). `ios/basoma_vid.podspec` (`0.0.4`) and `android/build.gradle` (`0.0.3`) keep their own version strings, untouched.
+Still open: the publish itself (the owner runs `onepub pub private`, then a dry run, then the publish).
+
+Package rename to `basoma_vid` (2026-12-15, owner's decision): `pubspec.yaml` `name`; the podspec renamed to
+`ios/basoma_vid.podspec` with `s.name = 'basoma_vid'`; every `package:dowplay/` import (lib, test, example);
+`import basoma_vid` in the example's `AppDelegate.swift` and the 3 iOS test files; RunnerTests `-framework basoma_vid`
+in the example's Xcode project; `customModule` in `VideoPlayerViewController.xib` (ignored at build time, see
+[10 #2](10-open-questions.md)). `Extension.swift:5` is `org.cocoapods.basoma-vid`: CocoaPods writes the pod name's `_`
+as `-` in the bundle id (seen in the built framework), and with `basoma_vid` the player would not find its xibs and
+images. The plugin's `linux/`, `macos/` and `windows/` stubs and their `pubspec.yaml` entries were removed (owner's
+decision); the example keeps its own desktop folders. Not renamed: the `Dowplay` class, the `lib/dowplay.dart` file,
+the channel `"dowplay"`, the Android package `com.dowplay.dowplay`, `DowplayPlugin`, `android/settings.gradle`,
+storage names, log strings. Checks: Dart tests 19/19, iOS tests 36/36, Android on-device tests 6/6, both example
+builds, `flutter analyze` with no error or warning; the built nibs name `basoma_vid` classes; upgrade run 19.
 
 ## Phase 1b: Dead code removal
 

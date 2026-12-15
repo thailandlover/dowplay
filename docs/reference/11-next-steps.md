@@ -107,7 +107,7 @@ forwarding functions and do not `export` the new files.
 | top-level `movieMediaFromJson` / `movieMediaToJson` (and the 3 other pairs) | `standaloneItemMediaFromJson` / `...ToJson` | old function kept, `@Deprecated`, calling the new one |
 
 Facts that make this safe: class typedefs (and calling constructors through them) need Dart 2.13; the package needs
-`>=2.19.2` (`pubspec.yaml:7`). JSON keys and channel method names do not change, so the bytes that reach native code
+`>=2.19.2` (`pubspec.yaml:10`). JSON keys and channel method names do not change, so the bytes that reach native code
 are the same. Proof: a Dart test that records every channel call made with old and with new names and compares them;
 the example, left on the old names, must still build (it then shows deprecation warnings only).
 
@@ -151,7 +151,7 @@ owner's decision: the enum cases and the `MediaGroup` properties (stored keys).
 | `androidx.appcompat` | 1.6.1 | 1.8.0 (2026-08-12) | compileSdk requirement to check | low |
 | `material` | 1.9.0 | 1.14.0 (GitHub releases; year not shown) | minSdk 23 (ours 26: fine). The 1.14.0 betas moved compileSdk to 35, ours is 34 (`android/build.gradle:30`), so a compileSdk bump likely comes with it | low-medium |
 | `constraintlayout` | 2.1.4 | 2.2.2 (2026-07-29) | maintenance mode; 2.2.x is a parity release, no API change noted | low |
-| `plugin_platform_interface` (Dart) | ^2.1.8 | 2.1.8 (no newer) | 2.1.7 set Dart 3.0 as its minimum while `pubspec.yaml:7` says `>=2.19.2 <3.0.0`. FACT: it resolves today, `example/pubspec.lock:156` has 2.1.8 with Dart 3.13.5, because Dart 3 reads an upper bound of `<3.0.0` (lower bound ≥2.12) as `<4.0.0`. So the real minimum is already Dart 3.x (plugin_platform_interface needs 3.0; `flutter_lints ^6.0.0` is a dev dependency only). Proposal: set `sdk: '>=3.0.0 <4.0.0'` to state the truth; no host that builds today is affected (INFERENCE, to confirm with a build) | low |
+| `plugin_platform_interface` (Dart) | ^2.1.8 | 2.1.8 (no newer) | 2.1.7 set Dart 3.0 as its minimum while `pubspec.yaml:10` says `>=2.19.2 <3.0.0`. FACT: it resolves today, `example/pubspec.lock:156` has 2.1.8 with Dart 3.13.5, because Dart 3 reads an upper bound of `<3.0.0` (lower bound ≥2.12) as `<4.0.0`. So the real minimum is already Dart 3.x (plugin_platform_interface needs 3.0; `flutter_lints ^6.0.0` is a dev dependency only). Proposal: set `sdk: '>=3.0.0 <4.0.0'` to state the truth; no host that builds today is affected (INFERENCE, to confirm with a build) | low |
 
 **Done 2026-12-14 as one batch** ([PLAN](PLAN.md#phase-3-library-upgrades) 3.1, owner's decision: all at once, split only if
 a fault shows up): every row above except PRDownloader (kept). The Dart `sdk` line is not changed yet.
