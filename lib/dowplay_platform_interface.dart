@@ -1,5 +1,5 @@
-import 'package:dowplay/ItemMedia.dart';
-import 'package:dowplay/StandaloneItemMedia.dart';
+import 'package:basoma_vid/ItemMedia.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'dowplay_method_channel.dart';

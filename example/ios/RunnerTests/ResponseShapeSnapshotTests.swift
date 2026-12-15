@@ -12,7 +12,7 @@
 //
 
 import XCTest
-@testable import dowplay
+@testable import basoma_vid
 
 final class ResponseShapeSnapshotTests: XCTestCase {
 

@@ -1,4 +1,4 @@
-import 'package:dowplay/StandaloneItemMedia.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
 
 @Deprecated('Use StandaloneItemMedia instead.')
 typedef MovieMedia = StandaloneItemMedia;

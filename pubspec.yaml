@@ -1,4 +1,4 @@
-name: dowplay
+name: basoma_vid
 description: DowPlay plugin project.
 version: 0.1.0
 # Blocks an accidental publish to the public pub.dev. Replaced by the private repository URL
@@ -29,9 +29,3 @@ flutter:
         pluginClass: DowplayPlugin
       ios:
         pluginClass: DowplayPlugin
-      linux:
-        pluginClass: DowplayPlugin
-      macos:
-        pluginClass: DowplayPlugin
-      windows:
-        pluginClass: DowplayPluginCApi

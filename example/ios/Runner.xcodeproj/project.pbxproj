@@ -683,7 +683,7 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
-					dowplay,
+					basoma_vid,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.dowplay.dowplayExample.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -713,7 +713,7 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
-					dowplay,
+					basoma_vid,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.dowplay.dowplayExample.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -744,7 +744,7 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
-					dowplay,
+					basoma_vid,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.dowplay.dowplayExample.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";

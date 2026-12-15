@@ -1,4 +1,4 @@
-import 'package:dowplay/ItemMedia.dart';
+import 'package:basoma_vid/ItemMedia.dart';
 
 @Deprecated('Use ItemMedia instead.')
 typedef EpisodeMedia = ItemMedia;

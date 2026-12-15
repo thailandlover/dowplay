@@ -2,15 +2,15 @@
 // ignore_for_file: deprecated_member_use_from_same_package
 import 'dart:convert';
 
-import 'package:dowplay/DownloadEpisode.dart';
-import 'package:dowplay/DownloadMovie.dart';
-import 'package:dowplay/EpisodeMedia.dart';
-import 'package:dowplay/ItemDownload.dart';
-import 'package:dowplay/ItemMedia.dart';
-import 'package:dowplay/MovieMedia.dart';
-import 'package:dowplay/StandaloneItemDownload.dart';
-import 'package:dowplay/StandaloneItemMedia.dart';
-import 'package:dowplay/dowplay.dart';
+import 'package:basoma_vid/DownloadEpisode.dart';
+import 'package:basoma_vid/DownloadMovie.dart';
+import 'package:basoma_vid/EpisodeMedia.dart';
+import 'package:basoma_vid/ItemDownload.dart';
+import 'package:basoma_vid/ItemMedia.dart';
+import 'package:basoma_vid/MovieMedia.dart';
+import 'package:basoma_vid/StandaloneItemDownload.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
+import 'package:basoma_vid/dowplay.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

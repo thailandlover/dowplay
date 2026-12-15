@@ -1,11 +1,11 @@
 // The channel contract: each public Dowplay method must send this exact method name and these exact
 // arguments, and hand the native answer back unchanged. The native sides (Android and iOS) read these
 // names and keys, so a change here breaks them. See docs/reference/03-channel-contract.md.
-import 'package:dowplay/ItemDownload.dart';
-import 'package:dowplay/ItemMedia.dart';
-import 'package:dowplay/StandaloneItemDownload.dart';
-import 'package:dowplay/StandaloneItemMedia.dart';
-import 'package:dowplay/dowplay.dart';
+import 'package:basoma_vid/ItemDownload.dart';
+import 'package:basoma_vid/ItemMedia.dart';
+import 'package:basoma_vid/StandaloneItemDownload.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
+import 'package:basoma_vid/dowplay.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

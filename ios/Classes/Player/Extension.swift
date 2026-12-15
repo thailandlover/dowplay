@@ -2,7 +2,7 @@
 
 import UIKit
 
-let globalPackageBundle = "org.cocoapods.dowplay"
+let globalPackageBundle = "org.cocoapods.basoma-vid" // CocoaPods writes the pod name "basoma_vid" with "-" in bundle ids
 
 class SSBadgeButton: UIButton {
     

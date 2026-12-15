@@ -1,22 +1,22 @@
 PODS:
-  - dowplay (0.0.4):
+  - basoma_vid (0.0.4):
     - Flutter
   - Flutter (1.0.0)
 
 DEPENDENCIES:
-  - dowplay (from `.symlinks/plugins/dowplay/ios`)
+  - basoma_vid (from `.symlinks/plugins/basoma_vid/ios`)
   - Flutter (from `Flutter`)
 
 EXTERNAL SOURCES:
-  dowplay:
-    :path: ".symlinks/plugins/dowplay/ios"
+  basoma_vid:
+    :path: ".symlinks/plugins/basoma_vid/ios"
   Flutter:
     :path: Flutter
 
 SPEC CHECKSUMS:
-  dowplay: e46d354636e9104686f5409ca11f2631433bccae
+  basoma_vid: e803401908898d2dc7d60db457afe4eafca5c7c9
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
 
-PODFILE CHECKSUM: 93698e2ea9f3e0688d09d84d0378ecda43dd7017
+PODFILE CHECKSUM: 777d4c004d1d8c0c153ad04b390f73bcba730b1a
 
 COCOAPODS: 1.17.0

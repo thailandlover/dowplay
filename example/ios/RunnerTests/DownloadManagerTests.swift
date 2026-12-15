@@ -11,7 +11,7 @@
 import XCTest
 import Network
 import Flutter
-@testable import dowplay
+@testable import basoma_vid
 
 final class DownloadManagerTests: XCTestCase {
 

@@ -8,7 +8,7 @@
 
 import XCTest
 import AVFoundation
-@testable import dowplay
+@testable import basoma_vid
 
 final class VideoPlayerSeekTests: XCTestCase {
 

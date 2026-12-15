@@ -1,15 +1,15 @@
 import 'dart:convert';
 
-import 'package:dowplay/EpisodeMedia.dart';
-import 'package:dowplay/MovieMedia.dart';
-import 'package:dowplay/DownloadMovie.dart';
-import 'package:dowplay/DownloadEpisode.dart';
+import 'package:basoma_vid/EpisodeMedia.dart';
+import 'package:basoma_vid/MovieMedia.dart';
+import 'package:basoma_vid/DownloadMovie.dart';
+import 'package:basoma_vid/DownloadEpisode.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:dowplay/dowplay.dart';
+import 'package:basoma_vid/dowplay.dart';
 
 import 'local_config.dart';
 

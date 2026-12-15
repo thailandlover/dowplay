@@ -1,4 +1,4 @@
-import 'package:dowplay/StandaloneItemDownload.dart';
+import 'package:basoma_vid/StandaloneItemDownload.dart';
 
 @Deprecated('Use StandaloneItemDownload instead.')
 typedef DownloadMovie = StandaloneItemDownload;

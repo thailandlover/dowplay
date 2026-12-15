@@ -1,9 +1,9 @@
 #
 # To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html.
-# Run `pod lib lint dowplay.podspec` to validate before publishing.
+# Run `pod lib lint basoma_vid.podspec` to validate before publishing.
 #
 Pod::Spec.new do |s|
-  s.name             = 'dowplay'
+  s.name             = 'basoma_vid'
   s.version          = '0.0.4'
   s.summary          = 'A new Flutter plugin project.'
   s.description      = <<-DESC

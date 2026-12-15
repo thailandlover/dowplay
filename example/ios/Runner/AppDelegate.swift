@@ -1,6 +1,6 @@
 import UIKit
 import Flutter
-import dowplay
+import basoma_vid
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {

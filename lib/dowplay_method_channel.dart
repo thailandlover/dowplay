@@ -1,5 +1,5 @@
-import 'package:dowplay/ItemMedia.dart';
-import 'package:dowplay/StandaloneItemMedia.dart';
+import 'package:basoma_vid/ItemMedia.dart';
+import 'package:basoma_vid/StandaloneItemMedia.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
