@@ -136,7 +136,11 @@ with the private repository URL only when publishing. `.pubignore` repeats the r
 `local_config*.dart`. `README.md` and `CHANGELOG.md` are empty on purpose (private package; the changes are in
 [MIGRATION.md](../MIGRATION.md)). `LICENSE` is a proprietary all-rights-reserved notice (holder chosen by the
 owner). `ios/basoma_vid.podspec` (`0.0.4`) and `android/build.gradle` (`0.0.3`) keep their own version strings, untouched.
-Still open: the publish itself (the owner runs `onepub pub private`, then a dry run, then the publish).
+Published 2026-12-15 by the owner: `basoma_vid` 0.1.0 on OnePub (private). The dry run listed 113 files (100 KB), the
+expected list: no `example/`, `docs/`, `test/`, hidden files or `local_config*.dart`. Its warnings were the ones chosen
+on purpose (no homepage, empty CHANGELOG) plus the uncommitted `publish_to` line. Each publish: `onepub pub private`
+writes the repository URL into `publish_to`, the owner publishes, then `publish_to` goes back to `none` uncommitted,
+so the URL never reaches git. A published version cannot be replaced; the next publish needs a new version number.
 
 Package rename to `basoma_vid` (2026-12-15, owner's decision): `pubspec.yaml` `name`; the podspec renamed to
 `ios/basoma_vid.podspec` with `s.name = 'basoma_vid'`; every `package:dowplay/` import (lib, test, example);
