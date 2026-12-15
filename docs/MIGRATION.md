@@ -1,6 +1,16 @@
-# Moving to the generic names
+# Moving to basoma_vid 0.1.0
 
-dowplay now has generic names for its public types: a **standalone item** (was *movie*), an
+What a host app does, in order:
+
+1. **Required:** switch the dependency and imports to `basoma_vid`
+   ([Package name in 0.1.0](#package-name-in-010-required)).
+2. **Read:** the fixes that change behaviour ([Behaviour changes in 0.1.0](#behaviour-changes-in-010)),
+   including the Android `compileSdk` 36 requirement.
+3. **Optional:** move to the generic names below, at any time.
+
+## Generic names (optional)
+
+The package now has generic names for its public types: a **standalone item** (was *movie*), an
 **item** (was *episode*), an **item group** (was *season*) and an **item collection** (was
 *series* / *TV show*).
 
@@ -11,9 +21,9 @@ did not change.
 
 You can move one file at a time, and a project can mix old and new names while it moves.
 
-## Dart
+### Dart
 
-### Types
+#### Types
 
 | Old (deprecated) | New | New import |
 | --- | --- | --- |
@@ -24,7 +34,7 @@ You can move one file at a time, and a project can mix old and new names while i
 
 The fields, constructor parameters, `fromJson` / `toJson` and JSON keys are the same.
 
-### JSON helpers
+#### JSON helpers
 
 | Old (deprecated) | New |
 | --- | --- |
@@ -33,14 +43,14 @@ The fields, constructor parameters, `fromJson` / `toJson` and JSON keys are the 
 | `downloadMovieFromJson` / `downloadMovieToJson` | `standaloneItemDownloadFromJson` / `standaloneItemDownloadToJson` |
 | `downloadEpisodeFromJson` / `downloadEpisodeToJson` | `itemDownloadFromJson` / `itemDownloadToJson` |
 
-### What stays the same
+#### What stays the same
 
 - The `Dowplay` class and its 13 methods (`playMovie`, `playEpisode`, `startDownloadMovie`, ...).
   `playMovie` now takes a `StandaloneItemMedia` and `playEpisode` an `ItemMedia`; the old types are the
   same types, so existing calls are fine.
 - The maps you pass to `config`, `startDownloadMovie`, `startDownloadEpisode`, and the maps you get back.
 
-### Example
+#### Example
 
 Before:
 
@@ -68,7 +78,7 @@ final media = StandaloneItemMedia(
 await Dowplay().playMovie(media);
 ```
 
-### Notes
+#### Notes
 
 - The old import files do not bring the new names with them. Use the new import when you use a new name.
 - `media.runtimeType.toString()` now returns the new name (for example `StandaloneItemMedia`). Code
@@ -77,7 +87,7 @@ await Dowplay().playMovie(media);
   errors, for example `deprecated_member_use: error` in `analysis_options.yaml` or
   `flutter analyze --fatal-infos` in CI.
 
-## Swift (iOS)
+### Swift (iOS)
 
 Only matters if your iOS code calls dowplay directly. The usual `AppDelegate` hooks did not change:
 `DownloadManager.shared`, `DownloadManager.backgroundCompletionHandler`, `saveDownloadStatus()` and
@@ -115,30 +125,59 @@ Not renamed: the `MediaManager.MediaType` cases (`.movie`, `.series`), `MediaSor
 
 ## Package name in 0.1.0 (required)
 
-From 0.1.0 the package is `basoma_vid` (was `dowplay`) and comes from a private pub repository, not
-from git. Unlike the generic names above, this change is not optional. Ask the package owner for the
-repository URL and how to sign in to it.
+From 0.1.0 the package is `basoma_vid` (was `dowplay`) and comes from a private pub repository on
+OnePub, not from git. Unlike the generic names above, this change is not optional.
+
+### Before you start: access
+
+The package owner adds you to the OnePub organisation and sends you the repository URL. Then, once
+per machine:
+
+```bash
+dart pub global activate onepub
+onepub login
+```
+
+After that, `flutter pub get` downloads the package with no further sign-in. A CI machine also needs
+access; ask the package owner how to set it up there.
+
+### Steps
 
 1. `pubspec.yaml`: replace the `dowplay` git dependency with:
 
    ```yaml
    dependencies:
      basoma_vid:
-       hosted: <private repository URL>
+       hosted: <repository URL from the package owner>
        version: ^0.1.0
    ```
 
 2. Dart: every import `package:dowplay/...` becomes `package:basoma_vid/...`. The file names after the
    slash and the class names stay the same (`package:basoma_vid/dowplay.dart` still declares `Dowplay`).
+   A search and replace of `package:dowplay/` with `package:basoma_vid/` is enough.
 3. iOS native code: `import dowplay` becomes `import basoma_vid` (usually only in `AppDelegate.swift`).
-4. Run `flutter pub get`, then `pod install` in `ios/`. Flutter regenerates `GeneratedPluginRegistrant`
-   by itself; `Podfile.lock` changes from `dowplay` to `basoma_vid`.
+   `DownloadManager`, `VideoPlayerViewController` and their members keep their names.
+4. Run `flutter clean`, then `flutter pub get`, then `pod install` in `ios/`. Flutter regenerates
+   `GeneratedPluginRegistrant` by itself; in `Podfile.lock` the `dowplay` pod becomes `basoma_vid`.
+   Without `flutter clean`, an old `dowplay.framework` can stay inside `build/`; it is not used, but
+   it is cleaner to remove it.
+5. Android needs no change beyond steps 1 and 2: the plugin still registers as
+   `com.dowplay.dowplay.DowplayPlugin`.
 
-What did not change, so saved downloads are kept: the `Dowplay` class and its methods, the channel
-name, the Android package `com.dowplay.dowplay`, the plugin class `DowplayPlugin`, every storage name
-and path, and the iOS background download session id (it comes from the host app's bundle id). This
-was checked by installing the new version over a production build that had downloads, on Android and
-iOS: the downloads were all there and played.
+### What does not change
+
+The `Dowplay` class and its methods, the channel name, the Android package `com.dowplay.dowplay`, the
+plugin class `DowplayPlugin`, every storage name and path, and the iOS background download session id
+(it comes from the host app's bundle id). So users keep their downloads.
+
+How this was checked:
+
+- On the plugin's example app, Android and iOS: the new version installed over a production build
+  that had downloads; the downloads were all there and played.
+- On a production host app (2026-12-15): a movie and an episode were downloaded with the current
+  release, then the app was moved to `basoma_vid` (pubspec, 16 imports in 12 files, `AppDelegate.swift`)
+  and installed over it on the iOS simulator. Both downloads were still listed as finished, their files
+  were byte-identical, and both played from where they had stopped. The Android build also succeeded.
 
 The plugin no longer declares macOS, Linux or Windows. Those were template stubs that only answered
 `getPlatformVersion`; no download or player feature ever ran there.
