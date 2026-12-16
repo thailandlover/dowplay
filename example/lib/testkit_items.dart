@@ -53,15 +53,15 @@ class TestkitItem {
 }
 
 const List<TestkitItem> testkitItems = [
-  TestkitItem.movie('ciao', 'Ciao Alberto', 377514),
-  TestkitItem.episode('larva_s02e12', 'Larva Island S02E12', 34351,
-      showId: 365, showTitle: 'Larva Island', seasonId: 798, seasonNumber: 2, order: 12),
-  TestkitItem.episode('larva_s02e13', 'Larva Island S02E13', 2001,
-      showId: 365, showTitle: 'Larva Island', seasonId: 798, seasonNumber: 2, order: 13),
-  TestkitItem.episode('larva_s01e08', 'Larva Island S01E08', 34342,
-      showId: 365, showTitle: 'Larva Island', seasonId: 797, seasonNumber: 1, order: 8),
-  TestkitItem.episode('tom_jerry_s03e147', 'Tom and Jerry S03E147', 199934,
-      showId: 4104, showTitle: 'Tom and Jerry', seasonId: 7694, seasonNumber: 3, order: 147),
+  TestkitItem.movie('standalone_1', 'Standalone 1', 377514),
+  TestkitItem.episode('collection_a_g2_i12', 'Collection A G2 I12', 34351,
+      showId: 365, showTitle: 'Collection A', seasonId: 798, seasonNumber: 2, order: 12),
+  TestkitItem.episode('collection_a_g2_i13', 'Collection A G2 I13', 2001,
+      showId: 365, showTitle: 'Collection A', seasonId: 798, seasonNumber: 2, order: 13),
+  TestkitItem.episode('collection_a_g1_i8', 'Collection A G1 I8', 34342,
+      showId: 365, showTitle: 'Collection A', seasonId: 797, seasonNumber: 1, order: 8),
+  TestkitItem.episode('collection_b_g3_i147', 'Collection B G3 I147', 199934,
+      showId: 4104, showTitle: 'Collection B', seasonId: 7694, seasonNumber: 3, order: 147),
 ];
 
 // Any image works here; the plugin only stores and shows it.

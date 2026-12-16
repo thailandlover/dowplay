@@ -29,10 +29,10 @@ class LocalConfig {
 
   /// Test kit links, keyed by the item keys in testkit_items.dart. Signed links expire.
   static const Map<String, String> testkitUrls = {
-    'ciao': 'https://example.invalid/ciao.mp4',
-    'larva_s02e12': 'https://example.invalid/larva_s02e12.mp4',
-    'larva_s02e13': 'https://example.invalid/larva_s02e13.mp4',
-    'larva_s01e08': 'https://example.invalid/larva_s01e08.mp4',
-    'tom_jerry_s03e147': 'https://example.invalid/tom_jerry_s03e147.mp4',
+    'standalone_1': 'https://example.invalid/standalone_1.mp4',
+    'collection_a_g2_i12': 'https://example.invalid/collection_a_g2_i12.mp4',
+    'collection_a_g2_i13': 'https://example.invalid/collection_a_g2_i13.mp4',
+    'collection_a_g1_i8': 'https://example.invalid/collection_a_g1_i8.mp4',
+    'collection_b_g3_i147': 'https://example.invalid/collection_b_g3_i147.mp4',
   };
 }
