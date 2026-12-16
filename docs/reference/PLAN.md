@@ -12,7 +12,7 @@ machine without it.
 
 | Phase | What | Status |
 | --- | --- | --- |
-| 0 | Baseline: the example drives every channel method on both platforms; results saved in [baseline/](baseline/ios-simulator.md) | done (tag `baseline-verified` not created yet: [Next](#next)) |
+| 0 | Baseline: the example drives every channel method on both platforms; results saved in [baseline/](baseline/ios-simulator.md) | done (tag `baseline-verified`) |
 | 1 | Internal renames, one name per batch (1.1 to 1.14) | done |
 | 1b | Dead code removal (1b.1 to 1b.5) | done |
 | 2 | Generic public Dart and Swift names, old names kept as deprecated aliases (2.1, 2.2) | done |
@@ -64,17 +64,17 @@ images. The plugin's `linux/`, `macos/` and `windows/` stubs and their `pubspec.
 decision); the example keeps its own desktop folders. Not renamed: the `Dowplay` class, the `lib/dowplay.dart` file,
 the channel `"dowplay"`, the Android package `com.dowplay.dowplay`, `DowplayPlugin`, `android/settings.gradle`,
 storage names, log strings. Checks: Dart tests 19/19, iOS tests 36/36, Android on-device tests 6/6, both example
-builds, `flutter analyze` with no error or warning; the built nibs name `basoma_vid` classes; upgrade run 19.
+builds, `flutter analyze` with no error or warning; the built nibs name `basoma_vid` classes; upgrade run 19. Tag `basoma_vid-0.1.0`
+is on `528d95f`: the last commit that touches shipped files before the publish was logged (INFERENCE from the times).
 
 ## Next
 
 Each item needs the owner's decision before work starts.
 
-1. Tag `baseline-verified` on `941eccc` (phase 0 step 0.9; the owner runs the command).
-2. Open backlog items ([BACKLOG.md](BACKLOG.md)): B3 (token at rest on iOS), B7 (iOS group keys never removed),
+1. Open backlog items ([BACKLOG.md](BACKLOG.md)): B3 (token at rest on iOS), B7 (iOS group keys never removed),
    B14 and B15 (example buttons), B18 (iOS pause → resume, deferred), B21 (Dart SDK line), B22 (Android download
    cap), B23 (iOS list not filtered by user), B24 (iOS list read on the main thread).
-3. Names left on purpose, to revisit only if wanted:
+2. Names left on purpose, to revisit only if wanted:
    - The 13 `Dowplay` methods keep their movie/episode words (owner, 2026-12-14: keep for now). Renaming them
      means keeping the old ones as deprecated wrappers.
    - Swift enum cases (`MediaType.movie` / `.series`, `MediaSortKey.seasonNumber`) and the `MediaGroup` properties
@@ -85,7 +85,7 @@ Each item needs the owner's decision before work starts.
      `DownloadManager.pauseDownloadForAllMedia`, `MediaManager.getDownloadingList`,
      `MediaManager.mediaPlayerApplyAction`, `VideoPlayerViewController.getPlayingMediaInfo`, the `UOAnimator`
      functions, and the `jsonData` / `jsonFormattedString` dictionary extension.
-4. Open questions that block some of the above: [10-open-questions.md](10-open-questions.md).
+3. Open questions that block some of the above: [10-open-questions.md](10-open-questions.md).
 
 ## Commits
 
