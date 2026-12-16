@@ -19,7 +19,7 @@ before they change.
 | Item | Value | Line | Used by | Upgrade risk |
 | --- | --- | --- | --- | --- |
 | AGP (buildscript classpath) | `8.4.1` | :13 | build | INFERENCE: the host's AGP is what actually builds the app |
-| Kotlin plugin | no version here | :26 | build | The version comes from the host (example: `1.9.23`, `example/android/build.gradle:2`) |
+| Kotlin plugin | no version here | :26 | build | The version comes from the host (example: `2.2.20`, `example/android/settings.gradle:23`) |
 | `compileSdk` | `36` (was `34`; raised in batch 3.1 because media3 1.11.1 needs 36 and `androidx.core` 1.16.0 needs 35) | :30 | build only; `minSdk 26` unchanged | |
 | `minSdk` | `26` | :45 | build | **Raising it breaks hosts with a lower minSdk** |
 | Java / JVM target | `17` | :37-41 | build | |
@@ -48,5 +48,5 @@ No third-party pods. System frameworks only (UIKit, AVKit, AVFoundation, MediaPl
 
 ## Example app (not shipped to hosts)
 
-- AGP `8.4.1`, Kotlin `1.9.23` (`example/android/build.gradle:2`, `:11-12`), Gradle `8.6`
+- AGP `8.11.1`, Kotlin `2.2.20` (`example/android/settings.gradle:22-23`), Gradle `8.14.3`
   (`example/android/gradle/wrapper/gradle-wrapper.properties:5`).

@@ -97,7 +97,7 @@ plugin's files change.
 | `flutter clean`, build | Flutter ran `pod install` itself; built |
 
 No host code changes. The host runs `flutter clean` once after updating dowplay
-(see the release notes in [PLAN.md](PLAN.md#release-notes-for-010)). Android has no such
+(step 4 in [MIGRATION.md](../MIGRATION.md#2-steps)). Android has no such
 step: Gradle compiles every file in the source folder.
 
 ## Practical rule

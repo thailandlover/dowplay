@@ -12,7 +12,7 @@ Unsafe:  private const val seasons_table = "seasons_table"   →  ... = "groups_
 ## 1. Dart (host apps compile against these)
 
 - Package name `basoma_vid` (`pubspec.yaml:1`). Renamed from `dowplay` in 0.1.0 (owner's decision,
-  2026-12-15); host apps change their dependency and imports once ([MIGRATION.md](../MIGRATION.md#package-name-in-010-required)).
+  2026-12-15); host apps change their dependency and imports once ([MIGRATION.md](../MIGRATION.md#2-steps)).
 - Import paths and class names listed in [02-dart-public-api.md](02-dart-public-api.md).
 - Every `Dowplay` method name and parameter list (`lib/dowplay.dart:7-61`).
 - Model field names and the JSON keys they map to.
