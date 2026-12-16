@@ -10,7 +10,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:basoma_vid/dowplay.dart';
-
+import 'testkit_items.dart';
 import 'local_config.dart';
 
 void main() {
@@ -716,6 +716,31 @@ class _MyAppState extends State<MyApp> {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
+  Future<void> testkitDownload(TestkitItem item) async {
+    dynamic result;
+    try {
+      result = item.isMovie
+          ? await _dowplayPlugin
+              .startDownloadMovie(testkitDownloadMovie(item, movieObject).toJson())
+          : await _dowplayPlugin
+              .startDownloadEpisode(testkitDownloadEpisode(item).toJson());
+    } on PlatformException {
+      result = false;
+    }
+    if (kDebugMode) {
+      printWrapped("Testkit download ${item.key} result : ${jsonEncode(result)}");
+    }
+  }
+
+  Future<void> testkitPlay(TestkitItem item) async {
+    dynamic result = item.isMovie
+        ? await invokePlayMovie(testkitMovieMedia(item, movieObject))
+        : await invokePlayEpisode(testkitEpisodeMedia(item));
+    if (kDebugMode) {
+      printWrapped("Testkit play ${item.key} result : $result");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -804,6 +829,25 @@ class _MyAppState extends State<MyApp> {
                   onPressed: getDownloadEpisode,
                   child: const Text("Get Download Episode"),
                 ),
+                const Padding(
+                  padding: EdgeInsets.only(top: 24, bottom: 8),
+                  child: Text("Test kit downloads"),
+                ),
+                for (final item in testkitItems)
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () => testkitDownload(item),
+                        child: Text("Download ${item.label}"),
+                      ),
+                      ElevatedButton(
+                        onPressed: () => testkitPlay(item),
+                        child: Text("Play ${item.label}"),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
